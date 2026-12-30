@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -8,24 +8,27 @@ import { SERVICES } from "@/data/homepage";
 import { TisLogo } from "@/components/brand/TisLogo";
 import { cn } from "@/lib/utils";
 
-/**
- * Coordinates for the 11 technology domains arranged evenly around (50, 50)
- * inside a 100×100 coordinate space. Tuned slightly wider horizontally so
- * pill labels never collide on desktop.
- */
 const RADIUS_X = 41.5;
 const RADIUS_Y = 39.5;
 
+// Round coordinates cleanly to avoid SSR/client floating-point hydration mismatches
 function getNodePos(index: number, total: number) {
   const angle = -Math.PI / 2 + (2 * Math.PI * index) / total;
   return {
-    x: 50 + RADIUS_X * Math.cos(angle),
-    y: 50 + RADIUS_Y * Math.sin(angle),
+    x: Number((50 + RADIUS_X * Math.cos(angle)).toFixed(2)),
+    y: Number((50 + RADIUS_Y * Math.sin(angle)).toFixed(2)),
   };
 }
 
+/**
+ * Compact, single-fold Connected Infrastructure Ecosystem section.
+ * Features counter-rotating orbital rings, pulsing central hub, multi-spoke
+ * live signal pulses, and a crisp zero-clutter typographic inspector panel.
+ */
 export function EcosystemSection() {
-  const [selectedId, setSelectedId] = useState<string>(SERVICES[4].id); // Default: HPC & AI Infrastructure
+  const [selectedId, setSelectedId] = useState<string>(SERVICES[4].id); // Default: HPC & AI
+  const [paused, setPaused] = useState(false);
+
   const selectedIdx = Math.max(
     0,
     SERVICES.findIndex((s) => s.id === selectedId)
@@ -37,57 +40,86 @@ export function EcosystemSection() {
     setSelectedId(SERVICES[nextIdx].id);
   };
 
+  // Gentle auto-progression through ecosystem domains when user isn't interacting
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setSelectedId((curr) => {
+        const idx = SERVICES.findIndex((s) => s.id === curr);
+        return SERVICES[(idx + 1) % SERVICES.length].id;
+      });
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [paused]);
+
   return (
     <section
       id="ecosystem"
-      className="relative overflow-hidden bg-[#061527] text-white border-b border-white/10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative overflow-hidden bg-[#061527] text-white border-b border-white/10 py-10 sm:py-12 lg:min-h-[calc(100svh-4rem)] lg:max-h-[700px] flex items-center"
     >
-      {/* Subtle architectural grid & ambient brand lighting */}
+      {/* Subtle architectural grid & dynamic atmospheric lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-45"
+        className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-40"
+      />
+      <motion.div
+        aria-hidden="true"
+        animate={{ scale: [1, 1.12, 1], opacity: [0.65, 0.95, 0.65] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute top-1/2 left-[28%] -translate-x-1/2 -translate-y-1/2 h-[460px] w-[460px] rounded-full bg-[#00D4FF]/14 blur-[110px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 52% 62% at 32% 54%, rgba(0, 212, 255, 0.12) 0%, transparent 65%), radial-gradient(ellipse 46% 52% at 82% 28%, rgba(49, 51, 124, 0.28) 0%, transparent 65%)",
-        }}
+        className="pointer-events-none absolute -top-20 right-[6%] h-[360px] w-[360px] rounded-full bg-[#31337C]/30 blur-[110px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-        {/* Section Header — consistent with CredibilitySection eyebrow & typography */}
-        <div className="max-w-3xl mb-12 md:mb-14">
-          <div className="flex items-center gap-3 mb-4">
-            <span
-              aria-hidden="true"
-              className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
-            />
-            <span className="text-[13px] font-semibold tracking-[0.04em] text-[#00D4FF]">
-              Connected Infrastructure Ecosystem
-            </span>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12">
+        {/* Compact Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 lg:mb-7">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+              />
+              <span className="font-display text-[13px] font-semibold tracking-[0.02em] text-[#00D4FF]">
+                Connected Ecosystem
+              </span>
+            </div>
+
+            <h2 className="font-display text-[28px] sm:text-[36px] lg:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-white">
+              One infrastructure. Endless possibilities.
+            </h2>
           </div>
 
-          <h2 className="text-[32px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.12] tracking-[-0.03em] text-white">
-            One infrastructure. Endless possibilities.
-          </h2>
-
-          <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.6] text-slate-300/90 max-w-2xl">
-            Bring your computing, cloud, storage, security and enterprise
-            environments together through integrated solutions designed to work
-            across your organization. From open-source technologies to
-            enterprise platforms, TIS Labs connects the systems that power your
-            business.
+          <p className="text-[14.5px] sm:text-[15px] leading-[1.55] text-slate-300 max-w-md md:text-right">
+            Open-source flexibility and enterprise platforms unified across
+            every layer of your IT environment.
           </p>
         </div>
 
-        {/* Main Interactive Diagram + Inspector Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Desktop Radial Hub-and-Spoke Ecosystem Map */}
+        {/* Main Interactive Diagram + Clean Inspector Panel */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Desktop Animated Radial Hub-and-Spoke Map */}
           <div className="lg:col-span-7 hidden md:block">
-            <div className="relative w-full aspect-[1.12/1] max-w-[680px] mx-auto">
-              {/* Architectural Rings, Spokes & Animated Signal Pulse */}
+            <div className="relative w-full aspect-[1.2/1] max-w-[540px] lg:max-w-[560px] mx-auto">
+              {/* Counter-rotating orbital rings */}
+              <motion.div
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 64, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute inset-[10%] rounded-full border border-dashed border-[#00D4FF]/18"
+              />
+              <motion.div
+                aria-hidden="true"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+                className="pointer-events-none absolute inset-[24%] rounded-full border border-white/10"
+              />
+
+              {/* SVG Rings, Spokes & Multi-Spoke Live Data Pulses */}
               <svg
                 viewBox="0 0 100 100"
                 className="absolute inset-0 h-full w-full pointer-events-none"
@@ -101,43 +133,23 @@ export function EcosystemSection() {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#0284C7" stopOpacity="0.45" />
+                    <stop offset="0%" stopColor="#0284C7" stopOpacity="0.4" />
                     <stop offset="100%" stopColor="#00D4FF" stopOpacity="1" />
                   </linearGradient>
                 </defs>
 
-                {/* Outer dashed orbital ring */}
                 <ellipse
                   cx="50"
                   cy="50"
                   rx={RADIUS_X}
                   ry={RADIUS_Y}
                   fill="none"
-                  stroke="rgba(255,255,255,0.09)"
-                  strokeWidth="0.28"
+                  stroke="rgba(255,255,255,0.08)"
+                  strokeWidth="0.26"
                   strokeDasharray="1.1 1.4"
                 />
-                {/* Middle precision ring */}
-                <ellipse
-                  cx="50"
-                  cy="50"
-                  rx="27.5"
-                  ry="26"
-                  fill="none"
-                  stroke="rgba(0,212,255,0.14)"
-                  strokeWidth="0.25"
-                />
-                {/* Inner hub glow ring */}
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="17"
-                  fill="none"
-                  stroke="rgba(2,132,199,0.22)"
-                  strokeWidth="0.25"
-                />
 
-                {/* Adjacent subtle neighbor arc links for the active node */}
+                {/* Highlighted neighbor links around active node */}
                 {(() => {
                   const prevPos = getNodePos(
                     (selectedIdx - 1 + SERVICES.length) % SERVICES.length,
@@ -149,15 +161,15 @@ export function EcosystemSection() {
                     SERVICES.length
                   );
                   return (
-                    <g opacity="0.45">
+                    <g opacity="0.55">
                       <line
                         x1={prevPos.x}
                         y1={prevPos.y}
                         x2={currPos.x}
                         y2={currPos.y}
                         stroke="#00D4FF"
-                        strokeWidth="0.22"
-                        strokeDasharray="0.8 1.2"
+                        strokeWidth="0.26"
+                        strokeDasharray="0.9 1.2"
                       />
                       <line
                         x1={currPos.x}
@@ -165,17 +177,18 @@ export function EcosystemSection() {
                         x2={nextPos.x}
                         y2={nextPos.y}
                         stroke="#00D4FF"
-                        strokeWidth="0.22"
-                        strokeDasharray="0.8 1.2"
+                        strokeWidth="0.26"
+                        strokeDasharray="0.9 1.2"
                       />
                     </g>
                   );
                 })()}
 
-                {/* 11 Spoke Lines */}
+                {/* 11 Spokes with live ambient + active traveling signals */}
                 {SERVICES.map((service, idx) => {
                   const pos = getNodePos(idx, SERVICES.length);
                   const isActive = service.id === selected.id;
+                  const showAmbientPulse = !isActive && idx % 3 === 0;
                   return (
                     <g key={service.id}>
                       <line
@@ -186,17 +199,35 @@ export function EcosystemSection() {
                         stroke={
                           isActive
                             ? "url(#tisActiveSpoke)"
-                            : "rgba(255,255,255,0.13)"
+                            : "rgba(255,255,255,0.12)"
                         }
-                        strokeWidth={isActive ? "0.65" : "0.26"}
+                        strokeWidth={isActive ? "0.7" : "0.24"}
                         strokeLinecap="round"
                         style={{ transition: "all 280ms ease" }}
                       />
-                      {/* Animated signal pulse traveling along active spoke */}
                       {isActive && (
-                        <circle r="0.85" fill="#00D4FF">
+                        <>
+                          <circle r="1.05" fill="#00D4FF">
+                            <animateMotion
+                              dur="1.7s"
+                              repeatCount="indefinite"
+                              path={`M 50 50 L ${pos.x} ${pos.y}`}
+                            />
+                          </circle>
+                          <circle r="0.65" fill="#FFFFFF">
+                            <animateMotion
+                              dur="1.7s"
+                              begin="0.85s"
+                              repeatCount="indefinite"
+                              path={`M ${pos.x} ${pos.y} L 50 50`}
+                            />
+                          </circle>
+                        </>
+                      )}
+                      {showAmbientPulse && (
+                        <circle r="0.48" fill="#0284C7" opacity="0.75">
                           <animateMotion
-                            dur="2.2s"
+                            dur={`${3.4 + (idx % 4) * 0.6}s`}
                             repeatCount="indefinite"
                             path={`M 50 50 L ${pos.x} ${pos.y}`}
                           />
@@ -207,26 +238,37 @@ export function EcosystemSection() {
                 })}
               </svg>
 
-              {/* Central Hub — Official TIS Labs Symbol Mark */}
+              {/* Pulsing Halo Rings behind Central Hub */}
+              <motion.div
+                aria-hidden="true"
+                animate={{ scale: [1, 1.42], opacity: [0.42, 0] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[126px] w-[126px] rounded-full border border-[#00D4FF]/60"
+              />
+              <motion.div
+                aria-hidden="true"
+                animate={{ scale: [1, 1.42], opacity: [0.42, 0] }}
+                transition={{
+                  duration: 2.8,
+                  delay: 1.4,
+                  repeat: Infinity,
+                  ease: "easeOut",
+                }}
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[126px] w-[126px] rounded-full border border-[#0284C7]/60"
+              />
+
+              {/* Central Hub — Clean Official Symbol */}
               <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-[176px] w-[176px] flex-col items-center justify-center rounded-full border border-[#00D4FF]/45 p-5 text-center shadow-[0_0_64px_-10px_rgba(0,212,255,0.38)]"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex h-[124px] w-[124px] flex-col items-center justify-center rounded-full border border-[#00D4FF]/55 shadow-[0_0_54px_-8px_rgba(0,212,255,0.5)]"
                 style={{
                   background:
-                    "radial-gradient(circle at 30% 25%, #00527A 0%, #013163 58%, #0A2540 100%)",
+                    "radial-gradient(circle at 30% 25%, #00527A 0%, #013163 60%, #0A2540 100%)",
                 }}
               >
-                <div className="mb-2 opacity-95">
-                  <TisLogo variant="light" layout="symbol" size="md" />
-                </div>
-                <p className="font-mono text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#00D4FF]">
-                  TIS Labs
-                </p>
-                <p className="mt-1 text-[12px] font-medium leading-snug text-white/95">
-                  Engineering Connected Infrastructure
-                </p>
+                <TisLogo variant="light" layout="symbol" size="md" />
               </div>
 
-              {/* 11 Interactive Technology Domain Nodes */}
+              {/* 11 Clean Domain Node Pills (no robotic numbers) */}
               {SERVICES.map((service, idx) => {
                 const pos = getNodePos(idx, SERVICES.length);
                 const isActive = service.id === selected.id;
@@ -238,68 +280,12 @@ export function EcosystemSection() {
                     aria-pressed={isActive}
                     style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                     className={cn(
-                      "absolute -translate-x-1/2 -translate-y-1/2 z-20 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 whitespace-nowrap cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]",
+                      "absolute -translate-x-1/2 -translate-y-1/2 z-20 inline-flex items-center rounded-full border px-3 py-1.5 text-[11.5px] font-medium whitespace-nowrap cursor-pointer transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]",
                       isActive
-                        ? "bg-gradient-to-r from-[#013163] to-[#0284C7] border-[#00D4FF] text-white shadow-[0_0_26px_-4px_rgba(0,212,255,0.7)] scale-105"
-                        : "bg-[#0B223B]/95 border-white/15 text-slate-200/90 hover:border-[#00D4FF]/55 hover:text-white hover:bg-[#0F2D4D]"
+                        ? "bg-gradient-to-r from-[#013163] to-[#0284C7] border-[#00D4FF] text-white shadow-[0_0_24px_-4px_rgba(0,212,255,0.75)] scale-105"
+                        : "bg-[#0B223B]/92 border-white/15 text-slate-200/90 hover:border-[#00D4FF]/55 hover:text-white hover:bg-[#0F2D4D]"
                     )}
                   >
-                    <span
-                      className={cn(
-                        "font-mono text-[10px] font-semibold tracking-[0.04em]",
-                        isActive ? "text-[#00D4FF]" : "text-slate-400"
-                      )}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[11.5px] font-medium tracking-[-0.005em]">
-                      {service.shortTitle}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Mobile / Tablet Compact Hub + Selector */}
-          <div className="md:hidden space-y-4">
-            <div
-              className="rounded-2xl border border-[#00D4FF]/35 p-5 flex items-center gap-4"
-              style={{
-                background:
-                  "linear-gradient(125deg, #013163 0%, #00527A 65%, #0A2540 100%)",
-              }}
-            >
-              <TisLogo variant="light" layout="symbol" size="md" />
-              <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#00D4FF]">
-                  Central Ecosystem Hub
-                </p>
-                <p className="text-[15px] font-medium text-white leading-snug mt-0.5">
-                  TIS Labs — Engineering Connected Infrastructure
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {SERVICES.map((service, idx) => {
-                const isActive = service.id === selected.id;
-                return (
-                  <button
-                    key={service.id}
-                    type="button"
-                    onClick={() => setSelectedId(service.id)}
-                    aria-pressed={isActive}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
-                      isActive
-                        ? "bg-[#0284C7] border-[#00D4FF] text-white"
-                        : "bg-white/[0.05] border-white/15 text-slate-200 hover:bg-white/10"
-                    )}
-                  >
-                    <span className="font-mono text-[10px] opacity-75">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
                     {service.shortTitle}
                   </button>
                 );
@@ -307,73 +293,74 @@ export function EcosystemSection() {
             </div>
           </div>
 
-          {/* Right: Editorial Domain Specification Panel (clean typography, zero decorative icons) */}
+          {/* Mobile / Tablet Compact Selector */}
+          <div className="md:hidden flex flex-wrap gap-2">
+            {SERVICES.map((service) => {
+              const isActive = service.id === selected.id;
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => setSelectedId(service.id)}
+                  aria-pressed={isActive}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                    isActive
+                      ? "bg-[#0284C7] border-[#00D4FF] text-white"
+                      : "bg-white/[0.05] border-white/15 text-slate-200 hover:bg-white/10"
+                  )}
+                >
+                  {service.shortTitle}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right: Clean, Compact Glassmorphic Inspector Panel */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl border border-white/12 bg-[#081A2E]/90 backdrop-blur-xl overflow-hidden shadow-[0_24px_60px_-16px_rgba(0,0,0,0.45)]">
+            <div className="relative rounded-2xl border border-white/12 bg-[#081A2E]/88 backdrop-blur-xl overflow-hidden shadow-[0_24px_60px_-16px_rgba(0,0,0,0.45)]">
               <div
                 aria-hidden="true"
                 className="h-[2px] w-full bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF]"
               />
 
-              <div className="p-7 sm:p-8">
+              <div className="p-6 sm:p-7">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={selected.id}
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    {/* Top index & technical tag hairline row */}
-                    <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
-                      <span className="font-mono text-[11px] font-medium tracking-[0.08em] text-[#00D4FF]">
-                        {String(selectedIdx + 1).padStart(2, "0")}{" "}
-                        <span className="text-slate-500">
-                          / {String(SERVICES.length).padStart(2, "0")}
-                        </span>
-                      </span>
-                      <span className="font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-slate-400">
-                        {selected.tag}
-                      </span>
-                    </div>
+                    <h3 className="font-display text-[23px] sm:text-[26px] font-bold leading-[1.16] tracking-[-0.02em] text-white">
+                      {selected.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14.5px] leading-[1.58] text-slate-300">
+                      {selected.ecosystemRole}
+                    </p>
 
-                    {/* Pure typographic heading & ecosystem role */}
-                    <div className="py-6">
-                      <h3 className="text-[26px] sm:text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-white">
-                        {selected.title}
-                      </h3>
-                      <p className="mt-3.5 text-[15px] leading-[1.65] text-slate-300/95">
-                        {selected.ecosystemRole}
-                      </p>
-                    </div>
+                    <ul className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+                      {selected.associatedServices.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 text-[13.5px] text-slate-100/95"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shrink-0"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    {/* Numbered architectural associated services table */}
-                    <div className="border-t border-white/10 pt-5">
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400 mb-2">
-                        Associated Services
-                      </p>
-                      <ol className="divide-y divide-white/[0.07]">
-                        {selected.associatedServices.map((item, idx) => (
-                          <li
-                            key={item}
-                            className="flex items-baseline gap-4 py-3 text-[14px] leading-snug text-slate-100/90"
-                          >
-                            <span className="font-mono text-[11px] text-[#00D4FF]/75 tabular-nums shrink-0">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-
-                    {/* Clean footer action row */}
-                    <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                       <Link
-                        href={`#service-${selected.id}`}
-                        className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
+                        href="/ecosystem"
+                        className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
                       >
-                        <span>Explore Our Solutions</span>
+                        <span>Explore Our Ecosystem</span>
                         <ArrowRight
                           className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                           strokeWidth={1.75}
@@ -385,7 +372,7 @@ export function EcosystemSection() {
                           type="button"
                           onClick={() => handleStep(-1)}
                           aria-label="Previous domain"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#00D4FF]/55 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-300 hover:border-[#00D4FF]/55 hover:text-white transition-colors cursor-pointer"
                         >
                           <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
                         </button>
@@ -393,7 +380,7 @@ export function EcosystemSection() {
                           type="button"
                           onClick={() => handleStep(1)}
                           aria-label="Next domain"
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.03] text-slate-300 hover:border-[#00D4FF]/55 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-slate-300 hover:border-[#00D4FF]/55 hover:text-white transition-colors cursor-pointer"
                         >
                           <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                         </button>

@@ -397,7 +397,7 @@ export const FOOTER_COLUMNS = {
     { label: "Why TIS Labs", href: "/about" },
     { label: "Leadership", href: "/about#leadership" },
     { label: "Our Delivery Approach", href: "/#delivery-model" },
-    { label: "Our Ecosystem", href: "/#ecosystem" },
+    { label: "Our Ecosystem", href: "/ecosystem" },
     { label: "Careers", href: "#contact" },
     { label: "Contact Us", href: "#contact" },
   ],

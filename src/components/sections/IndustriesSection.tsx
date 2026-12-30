@@ -16,6 +16,8 @@ type IndustryDetail = {
   detail: string;
   image: string;
   imageAlt: string;
+  spotlightImage: string;
+  spotlightImageAlt: string;
   focusAreas: string[];
 };
 
@@ -30,8 +32,10 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Purpose-built supercomputing clusters, high-throughput parallel storage and workload orchestration engineered for universities, national laboratories and computational science teams.",
     image: "/images/industries/research.jpg",
-    imageAlt:
-      "High-performance computing research laboratory behind architectural glass",
+    imageAlt: "Scientific research laboratory glassware in cool monochrome lighting",
+    spotlightImage: "/images/industries/research-spotlight.jpg",
+    spotlightImageAlt:
+      "High-performance computing cleanroom data center floor and server cabinets",
     focusAreas: [
       "Petascale HPC & Slurm Cluster Design",
       "GPU & AI Research Acceleration Fabrics",
@@ -48,7 +52,9 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Resilient, sovereign and compliance-ready IT foundations supporting defence organizations, public utilities and citizen-scale digital platforms with continuous operational continuity.",
     image: "/images/industries/government.jpg",
-    imageAlt: "Modern public infrastructure operations center",
+    imageAlt: "Illuminated legislative parliament building at dusk",
+    spotlightImage: "/images/industries/government-spotlight.jpg",
+    spotlightImageAlt: "Monumental national parliament headquarters exterior",
     focusAreas: [
       "Air-Gapped & Sovereign Data Center Builds",
       "Continuous Security Hardening & VAPT",
@@ -65,7 +71,9 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Unified Linux, virtualization, container platforms and enterprise integration architectures built to eliminate operational bottlenecks and scale cleanly across regions.",
     image: "/images/industries/enterprise.jpg",
-    imageAlt: "Modern enterprise technology engineering campus",
+    imageAlt: "Software engineers collaborating at a multi-screen workstation",
+    spotlightImage: "/images/industries/enterprise-spotlight.jpg",
+    spotlightImageAlt: "Modern enterprise technology team in a collaborative session",
     focusAreas: [
       "Hybrid Cloud & KVM Virtualization Platforms",
       "Kubernetes & Cloud-Native Enablement",
@@ -82,7 +90,9 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Low-latency networks, resilient edge computing and automated monitoring architectures connecting shop-floor systems with enterprise ERP and analytics platforms.",
     image: "/images/industries/manufacturing.jpg",
-    imageAlt: "Automated modern smart factory floor with precision robotics",
+    imageAlt: "Automated modern smart factory floor with industrial machinery",
+    spotlightImage: "/images/industries/manufacturing-spotlight.jpg",
+    spotlightImageAlt: "Robotic arms operating on an automated industrial assembly line",
     focusAreas: [
       "High-Availability Plant & Edge Infrastructure",
       "Secure OT/IT Network Segmentation",
@@ -99,7 +109,9 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Zero-trust security controls, clustered database platforms and immutable backup architectures designed for regulated, always-on financial environments.",
     image: "/images/industries/bfsi.jpg",
-    imageAlt: "Modern financial district headquarters interior",
+    imageAlt: "Modern dark glass financial architecture against a dusk sky",
+    spotlightImage: "/images/industries/bfsi-spotlight.jpg",
+    spotlightImageAlt: "Illuminated glass financial headquarters building at night",
     focusAreas: [
       "HA Database Mesh & Core System Resilience",
       "Proactive VAPT & Compliance Governance",
@@ -116,7 +128,9 @@ const INDUSTRIES: IndustryDetail[] = [
     detail:
       "Scalable compute and protected data storage platforms tailored for bioinformatics, life sciences research institutions and mission-critical clinical environments.",
     image: "/images/industries/healthcare.jpg",
-    imageAlt: "Pristine modern genomics and life sciences research laboratory",
+    imageAlt: "Life sciences researcher preparing samples with a precision pipette",
+    spotlightImage: "/images/industries/healthcare-spotlight.jpg",
+    spotlightImageAlt: "Biomedical scientist analyzing specimens under a microscope",
     focusAreas: [
       "Bioinformatics & Genomics Compute Clusters",
       "Protected High-Capacity Research Storage",
@@ -185,8 +199,8 @@ export function IndustriesSection() {
                 className="absolute inset-0"
               >
                 <Image
-                  src={active.image}
-                  alt={active.imageAlt}
+                  src={active.spotlightImage}
+                  alt={active.spotlightImageAlt}
                   fill
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="object-cover object-center"

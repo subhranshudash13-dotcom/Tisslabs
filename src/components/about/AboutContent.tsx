@@ -4,12 +4,12 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STATS = [
   { value: "7+", label: "Years of experience" },
-  { value: "135+", label: "Certified and expert IT engineers" },
+  { value: "135+", label: "Certified IT engineers" },
   { value: "601+", label: "Projects completed" },
   { value: "222+", label: "Clients served" },
   { value: "24/7", label: "Infrastructure support" },
@@ -18,144 +18,132 @@ const STATS = [
 
 const CORE_VALUES = [
   {
-    index: "01",
     title: "Engineering Excellence",
     description:
-      "We maintain high technical standards across every solution we design, implement and manage.",
+      "High technical standards across every solution we design, implement and manage.",
+    image: "/images/about/val-excellence.jpg",
   },
   {
-    index: "02",
     title: "Customer First",
     description:
-      "We place our clients' requirements, objectives and success at the center of everything we do.",
+      "Our clients' objectives and long-term success sit at the center of everything we do.",
+    image: "/images/about/val-customer.jpg",
   },
   {
-    index: "03",
     title: "Innovation",
     description:
-      "We continuously explore emerging technologies and adopt solutions that deliver meaningful business value.",
+      "Continuously adopting emerging technologies that deliver measurable business value.",
+    image: "/images/about/val-innovation.jpg",
   },
   {
-    index: "04",
     title: "Integrity",
     description:
-      "We build relationships based on honesty, transparency and accountability.",
+      "Relationships built on honesty, transparency and clear accountability.",
+    image: "/images/about/val-integrity.jpg",
   },
   {
-    index: "05",
     title: "Collaboration",
     description:
-      "We work closely with our clients, partners and teams to achieve shared goals.",
+      "Working closely with clients, partners and engineering teams toward shared outcomes.",
+    image: "/images/about/val-collaboration.jpg",
   },
   {
-    index: "06",
     title: "Continuous Improvement",
     description:
-      "We constantly develop our skills, processes and capabilities to deliver better outcomes.",
+      "Constantly advancing our skills, processes and capabilities to deliver better results.",
+    image: "/images/about/val-improvement.jpg",
   },
 ] as const;
 
 const APPROACH_STEPS = [
   {
-    step: "01",
     title: "Understand",
     description:
       "We assess your business objectives, technical requirements and existing IT environment.",
+    image: "/images/about/approach-understand.jpg",
   },
   {
-    step: "02",
     title: "Design",
     description:
-      "We develop infrastructure solutions aligned with your performance, security and scalability requirements.",
+      "We develop infrastructure architectures aligned with performance, security and scalability goals.",
+    image: "/images/about/approach-design.jpg",
   },
   {
-    step: "03",
     title: "Implement",
     description:
-      "We deploy and integrate solutions with minimal disruption to your operations.",
+      "We deploy and integrate enterprise systems with minimal disruption to your operations.",
+    image: "/images/about/approach-implement.jpg",
   },
   {
-    step: "04",
     title: "Manage",
     description:
-      "We provide ongoing monitoring, maintenance and technical support.",
+      "We provide round-the-clock monitoring, lifecycle maintenance and responsive technical support.",
+    image: "/images/about/approach-manage.jpg",
   },
   {
-    step: "05",
     title: "Optimize",
     description:
-      "We continuously improve your infrastructure to support changing business requirements.",
+      "We continuously tune and evolve your infrastructure as business demands change.",
+    image: "/images/about/approach-optimize.jpg",
   },
 ] as const;
 
 const INDUSTRIES_SERVED = [
-  "Government and public sector",
-  "Research and academic institutions",
-  "Manufacturing",
-  "Banking and financial services",
-  "Information technology",
-  "Healthcare",
-  "Artificial intelligence and technology companies",
-  "Enterprise organizations",
+  { name: "Government & Public Sector", image: "/images/about/ind-govt.jpg" },
+  { name: "Research & Academia", image: "/images/about/ind-research.jpg" },
+  { name: "Manufacturing", image: "/images/about/ind-mfg.jpg" },
+  { name: "Banking & Financial Services", image: "/images/about/ind-bfsi.jpg" },
+  { name: "Information Technology", image: "/images/about/ind-it.jpg" },
+  { name: "Healthcare", image: "/images/about/ind-health.jpg" },
+  { name: "AI & Technology Companies", image: "/images/about/ind-ai.jpg" },
+  { name: "Enterprise Organizations", image: "/images/about/ind-enterprise.jpg" },
 ] as const;
 
 const LEADERSHIP = [
   {
     id: "ashish-kumar",
-    index: "01",
     photo: "/images/leadership/ashish-kumar.png",
     name: "Ashish Kumar",
     role: "CFO & Director",
     responsibility:
-      "Responsible for financial management, strategic planning and sustainable organizational growth.",
-    gradient:
-      "linear-gradient(155deg, #013163 0%, #0A2540 58%, #00527A 100%)",
+      "Financial management, strategic planning and sustainable organizational growth.",
   },
   {
     id: "sreeram-pa",
-    index: "02",
     photo: "/images/leadership/sreeram-pa.png",
     name: "Sreeram P. A.",
     role: "CEO & Director",
     responsibility:
-      "Responsible for the company's strategic vision, business direction and technology initiatives.",
-    gradient:
-      "linear-gradient(155deg, #0A2540 0%, #013163 52%, #0284C7 100%)",
+      "Company strategic vision, business direction and technology initiatives.",
   },
   {
     id: "souradip-banerjee",
-    index: "03",
     photo: "/images/leadership/souradip-banerjee.png",
     name: "Souradip Banerjee",
     role: "COO & Director",
     responsibility:
-      "Responsible for business operations, organizational efficiency and operational excellence.",
-    gradient:
-      "linear-gradient(155deg, #1B1C5E 0%, #0A2540 58%, #31337C 100%)",
+      "Business operations, organizational efficiency and operational excellence.",
   },
   {
     id: "chitwan-bansal",
-    index: "04",
     photo: "/images/leadership/chitwan-bansal.png",
     name: "Chitwan Bansal",
     role: "National Head – Delivery & Operations",
     responsibility:
-      "Responsible for project delivery, infrastructure operations and customer satisfaction.",
-    gradient:
-      "linear-gradient(155deg, #00527A 0%, #0A2540 58%, #013163 100%)",
+      "Project delivery, infrastructure operations and customer satisfaction.",
   },
 ] as const;
 
 type RegionFilter = "ALL" | "INDIA" | "INTERNATIONAL";
 
 const OFFICES = [
-  { city: "Kolkata", type: "Head Office", region: "INDIA" as const, code: "IN · HQ" },
-  { city: "Bengaluru", type: "Branch Office", region: "INDIA" as const, code: "IN · SOUTH" },
-  { city: "Mumbai", type: "Branch Office", region: "INDIA" as const, code: "IN · WEST" },
-  { city: "Delhi", type: "Branch Office", region: "INDIA" as const, code: "IN · NORTH" },
-  { city: "Dubai", type: "Branch Office", region: "INTERNATIONAL" as const, code: "UAE" },
-  { city: "Sarjah", type: "Branch Office", region: "INTERNATIONAL" as const, code: "UAE" },
-  { city: "Singapore", type: "Branch Office", region: "INTERNATIONAL" as const, code: "SG" },
+  { city: "Kolkata", type: "Head Office · India", region: "INDIA" as const, image: "/images/offices/kolkata.jpg" },
+  { city: "Bengaluru", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/bengaluru.jpg" },
+  { city: "Mumbai", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/mumbai.jpg" },
+  { city: "Delhi", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/delhi.jpg" },
+  { city: "Dubai", type: "Branch Office · UAE", region: "INTERNATIONAL" as const, image: "/images/offices/dubai.jpg" },
+  { city: "Sharjah", type: "Branch Office · UAE", region: "INTERNATIONAL" as const, image: "/images/offices/sharjah.jpg" },
+  { city: "Singapore", type: "Branch Office · Singapore", region: "INTERNATIONAL" as const, image: "/images/offices/singapore.jpg" },
 ];
 
 const WHY_CHOOSE = [
@@ -170,29 +158,23 @@ const WHY_CHOOSE = [
 ] as const;
 
 const PARTNER_LOGOS = [
-  { id: "hpe", name: "HPE", src: "/images/partners/hpe.svg", width: 140, height: 40, className: "h-7 sm:h-8 w-auto" },
-  { id: "dell-emc", name: "Dell EMC", src: "/images/partners/dell-emc.svg", width: 196, height: 36, className: "h-7 sm:h-8 w-auto" },
-  { id: "lenovo", name: "Lenovo", src: "/images/partners/lenovo.svg", width: 150, height: 44, className: "h-8 sm:h-9 w-auto" },
-  { id: "red-hat", name: "Red Hat", src: "/images/partners/redhat.svg", width: 156, height: 44, className: "h-8 sm:h-9 w-auto" },
+  { id: "hpe", name: "HPE", src: "/images/partners/hpe.svg", width: 140, height: 40, className: "h-7 w-auto" },
+  { id: "dell-emc", name: "Dell EMC", src: "/images/partners/dell-emc.svg", width: 196, height: 36, className: "h-6 w-auto" },
+  { id: "lenovo", name: "Lenovo", src: "/images/partners/lenovo.svg", width: 150, height: 44, className: "h-7 w-auto" },
+  { id: "red-hat", name: "Red Hat", src: "/images/partners/redhat.svg", width: 156, height: 44, className: "h-7 w-auto" },
 ] as const;
 
-function SectionEyebrow({
-  label,
-  dark = false,
-}: {
-  label: string;
-  dark?: boolean;
-}) {
+function SectionLabel({ label, dark = false }: { label: string; dark?: boolean }) {
   return (
-    <div className="flex items-center gap-3 mb-4">
+    <div className="flex items-center gap-2.5 mb-2.5">
       <span
         aria-hidden="true"
-        className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+        className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
       />
       <span
         className={cn(
-          "text-[13px] font-semibold tracking-[0.04em]",
-          dark ? "text-[#00D4FF]" : "text-[#013163]"
+          "font-display text-[13px] font-semibold tracking-[0.02em]",
+          dark ? "text-[#00D4FF]" : "text-[#0284C7]"
         )}
       >
         {label}
@@ -211,320 +193,375 @@ export function AboutContent() {
       : OFFICES.filter((o) => o.region === regionFilter);
 
   return (
-    <>
-      {/* 1. ABOUT HERO */}
-      <section className="relative mt-16 overflow-hidden bg-[#061527] text-white border-b border-white/10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-45"
+    <div className="bg-white">
+      {/* 1. FULL-BLEED PHOTO HERO + INTEGRATED STATS — Fits under ONE fold */}
+      <section className="relative mt-16 overflow-hidden bg-[#0A2540] text-white min-h-[calc(100svh-4rem)] lg:max-h-[700px] flex flex-col justify-between">
+        <Image
+          src="/images/about/office-architecture.jpg"
+          alt="Modern enterprise architecture symbolizing TIS Labs"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 58% 72% at 85% 20%, rgba(0, 212, 255, 0.16) 0%, transparent 65%), radial-gradient(ellipse 50% 60% at 15% 85%, rgba(49, 51, 124, 0.35) 0%, transparent 65%)",
+              "linear-gradient(105deg, rgba(10,37,64,0.95) 0%, rgba(1,49,99,0.82) 48%, rgba(10,37,64,0.48) 100%)",
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
-          <div className="max-w-4xl">
-            <SectionEyebrow label="About Us" dark />
-            <h1 className="text-[36px] sm:text-[48px] lg:text-[58px] font-medium leading-[1.06] tracking-[-0.035em] text-white">
-              Engineering the Technology Foundation for a Better Tomorrow
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 pt-14 sm:pt-20 pb-10 flex-1 flex items-center">
+          <div className="max-w-3xl">
+            <SectionLabel label="About TIS Labs" dark />
+            <h1 className="font-display text-[34px] sm:text-[46px] lg:text-[56px] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+              Engineering the technology foundation for a better tomorrow.
             </h1>
-            <div className="mt-7 space-y-4 max-w-2xl text-[16.5px] sm:text-[18px] leading-[1.6] text-slate-300/95">
-              <p>
-                TIS Labs is an IT infrastructure and technology solutions
-                company helping organizations design, build, manage and secure
-                their technology environments.
-              </p>
-              <p className="text-slate-300/80 text-[16px]">
-                We combine technical expertise, industry experience and a
-                customer-centric approach to deliver reliable, scalable and
-                future-ready infrastructure solutions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. WHO WE ARE — Asymmetric Editorial Split */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <SectionEyebrow label="Who We Are" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
-                At TIS Labs, we believe technology should enable progress, not
-                limit it.
-              </h2>
-              <div className="space-y-4 text-[15.5px] sm:text-[16px] leading-[1.68] text-[#475569]">
-                <p>
-                  We work with organizations to solve complex IT challenges
-                  through high-performance computing, AI infrastructure, cloud
-                  computing, enterprise storage, networking, information
-                  security and managed IT services.
-                </p>
-                <p>
-                  Our team of experienced engineers and technology professionals
-                  works closely with clients to understand their requirements
-                  and deliver solutions that support their operational and
-                  business objectives.
-                </p>
-                <p className="text-[#334155]">
-                  From initial consultation and infrastructure design to
-                  implementation and ongoing support, we help organizations
-                  build technology environments that are secure, efficient and
-                  ready for the future.
-                </p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-md border border-[#E2E8F0] bg-[#0A2540]">
-                <Image
-                  src="/images/about/office-architecture.jpg"
-                  alt="Modern enterprise architecture symbolizing TIS Labs infrastructure foundations"
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. TIS LABS IN NUMBERS — 6-Column Architectural Hairline Strip */}
-      <section className="bg-[#FAFBFD] border-b border-[#94A3B8]/50">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-14 sm:py-16">
-          <div className="mb-10">
-            <SectionEyebrow label="TIS Labs in Numbers" />
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border border-[#E2E8F0] bg-white divide-y md:divide-y-0 md:divide-x divide-[#E2E8F0]">
-            {STATS.map((stat, idx) => (
-              <div
-                key={`${stat.value}-${idx}`}
-                className="p-6 sm:p-7 flex flex-col justify-between min-h-[144px] hover:bg-[#F6F9FC] transition-colors"
+            <p className="mt-5 max-w-2xl text-[16px] sm:text-[18px] leading-[1.6] text-slate-200">
+              TIS Labs helps organizations design, build, manage and secure
+              mission-critical IT environments — combining deep engineering
+              experience with reliable, scalable and future-ready solutions.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="#leadership"
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
               >
-                <span className="font-mono text-[10px] text-[#0284C7] tracking-[0.08em]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <div className="mt-5">
-                  <p className="text-[32px] sm:text-[36px] font-medium tracking-[-0.03em] leading-none text-[#0A2540]">
-                    {stat.value}
-                  </p>
-                  <p className="mt-2.5 text-[12.5px] leading-snug text-[#475569]">
-                    {stat.label}
-                  </p>
-                </div>
+                <span>Meet Our Leadership</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
+              </Link>
+              <Link
+                href="/services"
+                className="group inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
+              >
+                <span>Explore Services</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Integrated Compact Stats Bar right inside the hero fold */}
+        <div className="relative z-10 border-t border-white/15 bg-[#0A2540]/65 backdrop-blur-md">
+          <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-white/10">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="px-4 py-4 sm:py-5 text-center sm:text-left first:pl-0">
+                <p className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-none text-white">
+                  {stat.value}
+                </p>
+                <p className="mt-1.5 text-[12px] text-slate-300 leading-snug">
+                  {stat.label}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. OUR VISION & OUR MISSION — Dark Architectural Diptych */}
-      <section className="bg-[#040D19] text-white border-b border-white/10">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 border-x border-white/[0.08] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
-          <div className="px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
-            <SectionEyebrow label="Our Vision" dark />
-            <p className="mt-4 text-[24px] sm:text-[29px] font-normal leading-[1.32] tracking-[-0.025em] text-white">
-              To become a trusted global technology partner that enables
-              organizations to innovate, grow and achieve more through reliable
-              and intelligent infrastructure.
-            </p>
+      {/* 2. WHO WE ARE + VISION & MISSION — Compact Photo Collage + Dual Image Cards */}
+      <section className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-3.5">
+              <SectionLabel label="Who We Are" />
+              <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
+                Technology should enable progress, not limit it.
+              </h2>
+              <p className="text-[15px] sm:text-[15.5px] leading-[1.62] text-[#475569]">
+                We solve complex IT challenges across high-performance
+                computing, AI infrastructure, cloud, enterprise storage,
+                networking, cybersecurity and managed IT services — partnering
+                closely from consultation and design through deployment and
+                ongoing operations.
+              </p>
+            </div>
+
+            {/* Dual Photo Collage */}
+            <div className="lg:col-span-6 grid grid-cols-12 gap-3 h-[210px] sm:h-[235px]">
+              <div className="col-span-7 relative overflow-hidden rounded-2xl bg-[#0A2540]">
+                <Image
+                  src="/images/about/engineering-team.jpg"
+                  alt="TIS Labs engineers collaborating"
+                  fill
+                  sizes="(min-width: 1024px) 28vw, 60vw"
+                  className="object-cover object-center hover:scale-[1.04] transition-transform duration-700"
+                />
+              </div>
+              <div className="col-span-5 relative overflow-hidden rounded-2xl bg-[#0A2540]">
+                <Image
+                  src="/images/about/who-datacenter.jpg"
+                  alt="Enterprise data center racks"
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 40vw"
+                  className="object-cover object-center hover:scale-[1.04] transition-transform duration-700"
+                />
+              </div>
+            </div>
           </div>
-          <div className="px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
-            <SectionEyebrow label="Our Mission" dark />
-            <p className="mt-4 text-[24px] sm:text-[29px] font-normal leading-[1.32] tracking-[-0.025em] text-white">
-              To deliver secure, scalable and efficient technology solutions
-              that simplify complex IT challenges and create long-term value for
-              our clients.
-            </p>
+
+          {/* Vision & Mission — Compact Full-Bleed Image Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <article className="group relative overflow-hidden rounded-2xl min-h-[195px] flex items-end bg-[#0A2540]">
+              <Image
+                src="/images/about/vision-horizon.jpg"
+                alt="Global connected horizon representing TIS Labs vision"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/65 to-[#0A2540]/25"
+              />
+              <div className="relative z-10 p-6 sm:p-7">
+                <p className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00D4FF] mb-2">
+                  Our Vision
+                </p>
+                <p className="font-display text-[18px] sm:text-[20px] font-semibold leading-[1.35] text-white">
+                  To become a trusted global technology partner enabling
+                  organizations to innovate, grow and achieve more through
+                  reliable, intelligent infrastructure.
+                </p>
+              </div>
+            </article>
+
+            <article className="group relative overflow-hidden rounded-2xl min-h-[195px] flex items-end bg-[#0A2540]">
+              <Image
+                src="/images/about/mission-connect.jpg"
+                alt="Digital connectivity representing TIS Labs mission"
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/65 to-[#0A2540]/25"
+              />
+              <div className="relative z-10 p-6 sm:p-7">
+                <p className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00D4FF] mb-2">
+                  Our Mission
+                </p>
+                <p className="font-display text-[18px] sm:text-[20px] font-semibold leading-[1.35] text-white">
+                  To deliver secure, scalable and efficient technology solutions
+                  that simplify complex IT challenges and create long-term value
+                  for our clients.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* 5. OUR CORE VALUES — 3x2 Sharp Editorial Matrix */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionEyebrow label="Our Core Values" />
-            <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
+      {/* 3. CORE VALUES — 6 Full-Bleed Photographic Cards (One Scroll) */}
+      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="max-w-2xl mb-7">
+            <SectionLabel label="Our Core Values" />
+            <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
               Principles that guide every architecture we deliver.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CORE_VALUES.map((val) => (
-              <div
-                key={val.index}
-                className="group relative border-r border-b border-[#E2E8F0] p-7 sm:p-8 hover:bg-[#FAFBFD] transition-colors"
+              <article
+                key={val.title}
+                className="group relative overflow-hidden rounded-2xl min-h-[190px] sm:min-h-[205px] flex items-end bg-[#0A2540]"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#013163] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
+                <Image
+                  src={val.image}
+                  alt={val.title}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.05]"
                 />
-                <span className="font-mono text-[11px] font-semibold text-[#0284C7] tracking-[0.08em]">
-                  {val.index}
-                </span>
-                <h3 className="mt-4 text-[20px] font-medium tracking-[-0.015em] text-[#0A2540]">
-                  {val.title}
-                </h3>
-                <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#475569]">
-                  {val.description}
-                </p>
-              </div>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/55 to-[#0A2540]/15"
+                />
+                <div className="relative z-10 p-5 sm:p-6">
+                  <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-white">
+                    {val.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13.5px] leading-[1.5] text-slate-200">
+                    {val.description}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 6. OUR APPROACH — Interactive 5-Step Bar */}
-      <section className="bg-[#FAFBFD] border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionEyebrow label="Our Approach" />
-            <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
+      {/* 4. OUR APPROACH — Compact Interactive Photographic Showcase */}
+      <section className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="max-w-2xl mb-7">
+            <SectionLabel label="Our Approach" />
+            <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
               Structured delivery from assessment to optimization.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#E2E8F0] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
-            {APPROACH_STEPS.map((item, idx) => {
-              const isActive = idx === activeApproach;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  onClick={() => setActiveApproach(idx)}
-                  onMouseEnter={() => setActiveApproach(idx)}
-                  className={cn(
-                    "relative text-left p-6 sm:p-7 flex flex-col justify-between min-h-[210px] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]",
-                    isActive ? "bg-[#061527] text-white" : "hover:bg-[#F6F9FC]"
-                  )}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="about-approach-top"
-                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                      className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
-                    />
-                  )}
-                  <span
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-5 flex flex-col divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
+              {APPROACH_STEPS.map((item, idx) => {
+                const isActive = idx === activeApproach;
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setActiveApproach(idx)}
+                    onMouseEnter={() => setActiveApproach(idx)}
                     className={cn(
-                      "font-mono text-[11px] font-semibold tracking-[0.08em]",
-                      isActive ? "text-[#00D4FF]" : "text-[#0284C7]"
+                      "group text-left py-4 px-3 flex items-start gap-4 transition-colors cursor-pointer",
+                      isActive ? "bg-[#F6F9FC]" : "hover:bg-[#F6F9FC]/60"
                     )}
                   >
-                    {item.step}
-                  </span>
-                  <div className="mt-8">
-                    <h3
+                    <span
                       className={cn(
-                        "text-[20px] font-medium tracking-[-0.015em]",
-                        isActive ? "text-white" : "text-[#0A2540]"
+                        "mt-2 h-2 w-2 rounded-full shrink-0 transition-colors",
+                        isActive ? "bg-[#0284C7]" : "bg-[#E2E8F0] group-hover:bg-[#0284C7]/50"
                       )}
-                    >
-                      {item.title}
+                    />
+                    <div>
+                      <h3
+                        className={cn(
+                          "font-display text-[17px] font-bold tracking-[-0.015em] transition-colors",
+                          isActive ? "text-[#013163]" : "text-[#0A2540]"
+                        )}
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-[13.5px] leading-[1.5] text-[#475569]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="lg:col-span-7 relative min-h-[280px] lg:min-h-[360px] overflow-hidden rounded-2xl bg-[#0A2540]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={APPROACH_STEPS[activeApproach].title}
+                  initial={{ opacity: 0.35, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.35 }}
+                  transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={APPROACH_STEPS[activeApproach].image}
+                    alt={APPROACH_STEPS[activeApproach].title}
+                    fill
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    className="object-cover object-center"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/88 via-[#013163]/20 to-transparent"
+                  />
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <h3 className="font-display text-[24px] sm:text-[28px] font-bold text-white">
+                      {APPROACH_STEPS[activeApproach].title}
                     </h3>
-                    <p
-                      className={cn(
-                        "mt-2.5 text-[13.5px] leading-[1.58]",
-                        isActive ? "text-slate-300" : "text-[#475569]"
-                      )}
-                    >
-                      {item.description}
+                    <p className="mt-1.5 max-w-lg text-[15px] text-slate-200 leading-[1.55]">
+                      {APPROACH_STEPS[activeApproach].description}
                     </p>
                   </div>
-                </button>
-              );
-            })}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 7. INDUSTRIES WE SERVE — 4x2 Clean Hairline Grid */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      {/* 5. INDUSTRIES (8 Photo Tiles) + OUR PEOPLE Banner — One Scroll */}
+      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <SectionEyebrow label="Industries We Serve" />
-              <h2 className="text-[28px] sm:text-[34px] font-medium leading-[1.15] tracking-[-0.03em] text-[#0A2540]">
+              <SectionLabel label="Industries We Serve" />
+              <h2 className="font-display text-[26px] sm:text-[34px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
                 Supporting mission-critical sectors across Asia.
               </h2>
             </div>
             <Link
               href="/#industries"
-              className="group inline-flex items-center gap-2 text-[14px] font-medium text-[#0284C7] hover:text-[#013163] transition-colors shrink-0"
+              className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0284C7] hover:text-[#013163] transition-colors shrink-0"
             >
               <span>Explore Industries</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E2E8F0]">
-            {INDUSTRIES_SERVED.map((sector, idx) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+            {INDUSTRIES_SERVED.map((sector) => (
               <div
-                key={sector}
-                className="border-r border-b border-[#E2E8F0] p-6 hover:bg-[#FAFBFD] transition-colors"
+                key={sector.name}
+                className="group relative overflow-hidden rounded-xl h-[132px] sm:h-[146px] flex items-end bg-[#0A2540]"
               >
-                <span className="font-mono text-[10px] text-[#0284C7] tracking-[0.08em]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="mt-2.5 text-[15.5px] font-medium text-[#0A2540] leading-snug">
-                  {sector}
+                <Image
+                  src={sector.image}
+                  alt={sector.name}
+                  fill
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/90 via-[#013163]/35 to-transparent"
+                />
+                <p className="relative z-10 p-3.5 font-display text-[13.5px] sm:text-[14.5px] font-semibold leading-snug text-white">
+                  {sector.name}
                 </p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 8. OUR PEOPLE — Photographic Editorial Feature */}
-      <section className="bg-[#FAFBFD] border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-[#E2E8F0] bg-[#0A2540]">
-                <Image
-                  src="/images/about/engineering-team.jpg"
-                  alt="TIS Labs engineering and technology professionals collaborating"
-                  fill
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  className="object-cover object-center"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
-              <SectionEyebrow label="Our People" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
-                Our strength lies in our people.
-              </h2>
-              <p className="text-[16px] leading-[1.68] text-[#475569]">
-                At TIS Labs, our engineers, consultants and technology
-                specialists bring together their knowledge and experience to
-                solve complex infrastructure challenges.
+          {/* Full-Bleed Our People Feature Banner */}
+          <div className="relative overflow-hidden rounded-2xl min-h-[190px] sm:min-h-[210px] flex items-center bg-[#0A2540]">
+            <Image
+              src="/images/about/our-people.jpg"
+              alt="TIS Labs engineering and technology professionals"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center sm:object-[70%_center]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(95deg, rgba(10,37,64,0.95) 0%, rgba(1,49,99,0.82) 48%, rgba(10,37,64,0.28) 100%)",
+              }}
+            />
+            <div className="relative z-10 p-7 sm:p-9 max-w-2xl">
+              <p className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00D4FF] mb-2">
+                Our People
               </p>
-              <p className="text-[16px] leading-[1.68] text-[#334155]">
-                We believe in continuous learning, teamwork and technical
-                excellence. Our people are committed to delivering reliable
-                solutions and building long-term relationships with our clients.
+              <h3 className="font-display text-[24px] sm:text-[28px] font-bold tracking-[-0.02em] text-white">
+                Our strength lies in our people.
+              </h3>
+              <p className="mt-2 text-[14.5px] sm:text-[15.5px] leading-[1.58] text-slate-200">
+                Over 135 certified engineers, consultants and specialists driven
+                by continuous learning, teamwork and technical excellence —
+                delivering dependable outcomes and lasting client relationships.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. OUR LEADERSHIP — Dignified Executive Portrait Plates */}
-      <section id="leadership" className="bg-white border-b border-[#E2E8F0] scroll-mt-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionEyebrow label="Our Leadership" />
-            <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
+      {/* 6. OUR LEADERSHIP — Dignified Portrait Gallery (One Scroll) */}
+      <section id="leadership" className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14 scroll-mt-20">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="max-w-2xl mb-8">
+            <SectionLabel label="Our Leadership" />
+            <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
               Guided by experience, accountability and technical depth.
             </h2>
           </div>
@@ -533,45 +570,29 @@ export function AboutContent() {
             {LEADERSHIP.map((leader) => (
               <article
                 key={leader.id}
-                className="group flex flex-col border border-[#E2E8F0] rounded-md overflow-hidden bg-white hover:border-[#0284C7]/55 hover:shadow-[0_18px_40px_-14px_rgba(1,49,99,0.18)] transition-all duration-300"
+                className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#0284C7]/45 hover:shadow-[0_18px_40px_-14px_rgba(1,49,99,0.16)] transition-all duration-300 flex flex-col"
               >
-                {/* Official Leadership Portrait Frame */}
-                <div
-                  className="relative aspect-[4/4.2] w-full flex flex-col justify-between p-5 text-white overflow-hidden"
-                  style={{ background: leader.gradient }}
-                >
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-gradient-to-br from-[#013163] via-[#0A2540] to-[#00527A]">
+                  <Image
+                    src={leader.photo}
+                    alt={`${leader.name} — ${leader.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 tis-grid-overlay opacity-40 pointer-events-none"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/75 via-transparent to-transparent"
                   />
-                  <span className="relative z-10 font-mono text-[10.5px] tracking-[0.12em] text-[#00D4FF]/90">
-                    {leader.index} / 04
-                  </span>
-
-                  <div className="relative z-10 flex items-center justify-center flex-1 py-2">
-                    <div className="relative h-[196px] w-[196px] rounded-full overflow-hidden ring-2 ring-white/25 group-hover:ring-[#00D4FF]/75 shadow-[0_16px_40px_-10px_rgba(0,0,0,0.55)] transition-all duration-300 bg-[#0A2540]">
-                      <Image
-                        src={leader.photo}
-                        alt={`${leader.name} — ${leader.role}`}
-                        fill
-                        sizes="220px"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 h-[2px] w-10 bg-gradient-to-r from-[#00D4FF] to-transparent group-hover:w-20 transition-all duration-300" />
                 </div>
-
-                {/* Details */}
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-[19px] font-medium tracking-[-0.015em] text-[#0A2540]">
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="font-display text-[18px] font-bold tracking-[-0.015em] text-[#0A2540]">
                     {leader.name}
                   </h3>
-                  <p className="mt-1 text-[13px] font-medium text-[#0284C7]">
+                  <p className="mt-0.5 text-[13px] font-semibold text-[#0284C7]">
                     {leader.role}
                   </p>
-                  <p className="mt-3.5 text-[13.5px] leading-[1.6] text-[#475569]">
+                  <p className="mt-2.5 text-[13.5px] leading-[1.52] text-[#475569]">
                     {leader.responsibility}
                   </p>
                 </div>
@@ -581,22 +602,22 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* 10. OUR PRESENCE — Interactive Regional Filter & Office Matrix */}
-      <section className="bg-[#061527] text-white border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      {/* 7. OUR PRESENCE — Photographic Global Office Gallery (One Scroll) */}
+      <section className="bg-[#0A2540] text-white border-b border-white/10 py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
             <div className="max-w-2xl">
-              <SectionEyebrow label="Our Presence" dark />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-white">
+              <SectionLabel label="Our Presence" dark />
+              <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-white">
                 Headquartered in Kolkata, connected across Asia.
               </h2>
-              <p className="mt-3 text-[16px] leading-[1.6] text-slate-300/90">
-                Headquartered in Kolkata, TIS Labs operates through three
-                offices across India.
+              <p className="mt-2 text-[15px] leading-[1.58] text-slate-300">
+                Four offices across India and three international branches
+                serving enterprise clients across the region.
               </p>
             </div>
 
-            <div className="flex items-center gap-5 border-b border-white/15 pb-0.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {(
                 [
                   { id: "ALL", label: "All (7)" },
@@ -611,50 +632,60 @@ export function AboutContent() {
                     type="button"
                     onClick={() => setRegionFilter(tab.id)}
                     className={cn(
-                      "relative pb-2.5 text-[13px] font-medium transition-colors cursor-pointer",
+                      "rounded-lg px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer",
                       isActive
-                        ? "text-white"
-                        : "text-slate-400 hover:text-slate-200"
+                        ? "bg-[#0284C7] text-white"
+                        : "bg-white/8 text-slate-300 hover:bg-white/16 hover:text-white"
                     )}
                   >
                     {tab.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="about-region-tab"
-                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                        className="absolute bottom-[-1px] inset-x-0 h-[2px] bg-[#00D4FF]"
-                      />
-                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <AnimatePresence mode="popLayout">
               {visibleOffices.map((office) => (
                 <motion.div
                   key={office.city}
                   layout
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.22 }}
                   className={cn(
-                    "border-r border-b border-white/12 p-7 transition-colors hover:bg-white/[0.04]",
-                    office.type === "Head Office" && "bg-[#0B223B]/80"
+                    "group relative overflow-hidden rounded-2xl h-[175px] flex items-end bg-[#013163]",
+                    office.city === "Kolkata" && regionFilter === "ALL" && "lg:col-span-2"
                   )}
                 >
-                  <span className="font-mono text-[10px] tracking-[0.1em] text-[#00D4FF]">
-                    {office.code}
-                  </span>
-                  <h3 className="mt-3 text-[22px] font-medium tracking-[-0.02em] text-white">
-                    {office.city}
-                  </h3>
-                  <p className="mt-1 text-[13.5px] text-slate-300/85">
-                    {office.type}
-                  </p>
+                  <Image
+                    src={office.image}
+                    alt={`${office.city} skyline`}
+                    fill
+                    sizes={
+                      office.city === "Kolkata"
+                        ? "(min-width: 1024px) 50vw, 100vw"
+                        : "(min-width: 1024px) 25vw, 50vw"
+                    }
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.06]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#0A2540]/38 to-transparent"
+                  />
+                  <div className="relative z-10 p-5 flex items-end justify-between w-full">
+                    <div>
+                      <h3 className="font-display text-[20px] font-bold tracking-[-0.015em] text-white">
+                        {office.city}
+                      </h3>
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-slate-200">
+                        <MapPin className="h-3.5 w-3.5 text-[#00D4FF]" strokeWidth={1.75} />
+                        {office.type}
+                      </p>
+                    </div>
+                  </div>
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -662,143 +693,122 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* 11. WHY CHOOSE TIS LABS? — 8-Point Hairline Grid */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="max-w-2xl mb-12">
-            <SectionEyebrow label="Why Choose TIS Labs?" />
-            <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
-              Built for reliability, scale and lasting partnerships.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#E2E8F0]">
-            {WHY_CHOOSE.map((point, idx) => (
+      {/* 8. WHY CHOOSE + PARTNERS + FINAL CTA — Compact Wrap-Up */}
+      <section className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 space-y-10">
+          {/* Why Choose Split with Photo */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[300px] overflow-hidden rounded-2xl bg-[#0A2540]">
+              <Image
+                src="/images/about/why-choose.jpg"
+                alt="Modern enterprise workspace reflecting TIS Labs reliability"
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover object-center"
+              />
               <div
-                key={point}
-                className="flex items-baseline gap-5 border-r border-b border-[#E2E8F0] p-6 sm:p-7 hover:bg-[#FAFBFD] transition-colors"
-              >
-                <span className="font-mono text-[11px] font-semibold text-[#0284C7] tabular-nums shrink-0">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[16px] font-medium text-[#0A2540] leading-snug">
-                  {point}
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/80 via-transparent to-transparent"
+              />
+              <div className="relative z-10 h-full flex flex-col justify-end p-6">
+                <p className="font-display text-[22px] font-bold text-white leading-snug">
+                  Why Choose TIS Labs?
+                </p>
+                <p className="mt-1 text-[14px] text-slate-200">
+                  Built for reliability, scale and lasting partnerships.
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
+            </div>
 
-      {/* 12. OUR TECHNOLOGY PARTNERS — Narrative + Official 4 Logos */}
-      <section className="bg-[#FAFBFD] border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start mb-12">
-            <div className="lg:col-span-5">
-              <SectionEyebrow label="Our Technology Partners" />
-              <h2 className="text-[30px] sm:text-[36px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
-                Backed by leading global technology providers.
-              </h2>
-              <div className="mt-7">
-                <Link
-                  href="/services"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {WHY_CHOOSE.map((point) => (
+                <div
+                  key={point}
+                  className="flex items-start gap-3 rounded-xl bg-[#F6F9FC] border border-[#E2E8F0] px-4 py-3.5"
                 >
-                  <span>Explore Our Services</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-4 text-[15.5px] leading-[1.68] text-[#475569]">
-              <p>
-                We collaborate with leading global technology providers to
-                deliver reliable, scalable and industry-leading solutions to our
-                clients.
-              </p>
-              <p>
-                Our technology partnerships enable us to bring together the
-                right hardware, software and expertise to address diverse
-                infrastructure requirements. By working with established
-                technology providers, we ensure that our clients have access to
-                proven technologies, technical expertise and continuous
-                innovation.
-              </p>
-              <p className="text-[#334155]">
-                These partnerships strengthen our capabilities across
-                high-performance computing, AI infrastructure, cloud computing,
-                enterprise storage, networking, cybersecurity and managed IT
-                services.
-              </p>
+                  <Check
+                    className="h-4 w-4 text-[#0284C7] shrink-0 mt-0.5"
+                    strokeWidth={2}
+                  />
+                  <span className="text-[14px] font-medium text-[#0A2540] leading-snug">
+                    {point}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 border border-[#E2E8F0] bg-white divide-x divide-y md:divide-y-0 divide-[#E2E8F0]">
-            {PARTNER_LOGOS.map((partner) => (
-              <div
-                key={partner.id}
-                className="flex h-28 items-center justify-center p-6 hover:bg-[#F6F9FC] transition-colors"
-              >
-                <Image
-                  src={partner.src}
-                  alt={partner.name}
-                  width={partner.width}
-                  height={partner.height}
-                  unoptimized={partner.src.endsWith(".svg")}
-                  className={`object-contain ${partner.className}`}
-                />
-              </div>
-            ))}
+          {/* Technology Partners Bar */}
+          <div className="pt-8 border-t border-[#E2E8F0]">
+            <p className="text-center font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#475569] mb-6">
+              Backed by leading global technology providers
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-items-center">
+              {PARTNER_LOGOS.map((partner) => (
+                <Link
+                  key={partner.id}
+                  href="/ecosystem#partners"
+                  aria-label={`View ${partner.name} in our ecosystem`}
+                  className="transition-transform hover:scale-[1.06]"
+                >
+                  <Image
+                    src={partner.src}
+                    alt={partner.name}
+                    width={partner.width}
+                    height={partner.height}
+                    unoptimized={partner.src.endsWith(".svg")}
+                    className={`object-contain ${partner.className}`}
+                  />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 13. FINAL CTA — Let's Build the Future Together */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white py-20 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-40"
+      {/* FINAL PHOTOGRAPHIC CTA */}
+      <section className="relative overflow-hidden bg-[#0A2540] text-white py-14 sm:py-16">
+        <Image
+          src="/images/about/final-cta.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-45"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 70% at 50% 50%, rgba(2, 132, 199, 0.22) 0%, transparent 68%)",
+              "linear-gradient(120deg, rgba(10,37,64,0.92) 0%, rgba(1,49,99,0.82) 55%, rgba(27,28,94,0.88) 100%)",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-4xl px-6 md:px-8 text-center">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D4FF] mb-4">
-            Get Started
-          </p>
-          <h2 className="text-[34px] sm:text-[44px] font-medium leading-[1.08] tracking-[-0.03em] text-white">
-            Let&apos;s Build the Future Together
+        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center">
+          <h2 className="font-display text-[30px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-white">
+            Let&apos;s build the future together.
           </h2>
-          <p className="mt-5 text-[16.5px] sm:text-[17.5px] leading-[1.6] text-slate-300/90 max-w-2xl mx-auto">
-            Whether you are looking to modernize your existing infrastructure,
-            deploy new technology or manage your IT operations, TIS Labs is here
-            to help. Connect with our team to discuss your technology
-            requirements and explore how we can support your organization.
+          <p className="mt-4 text-[16px] leading-[1.6] text-slate-200 max-w-2xl mx-auto">
+            Whether you are modernizing existing infrastructure, deploying new
+            technology or managing IT operations, connect with our team to
+            explore how TIS Labs can support your organization.
           </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
+              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
             >
-              <span>Book an Appointment</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <span>Book a Consultation</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
             </Link>
             <Link
               href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.04] px-7 py-3 text-[14.5px] font-medium text-white hover:bg-white/12 transition-colors"
+              className="group inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
             >
               <span>Contact Us</span>
-              <ArrowRight className="h-4 w-4 opacity-80 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

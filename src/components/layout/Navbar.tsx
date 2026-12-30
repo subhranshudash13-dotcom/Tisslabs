@@ -39,7 +39,7 @@ const SOLUTIONS_MENU = [
   {
     title: "Connected Infrastructure Ecosystem",
     desc: "How all 11 domains unify into one resilient architecture",
-    href: "/#ecosystem",
+    href: "/ecosystem",
   },
   {
     title: "5-Stage Delivery Model",
