@@ -2,90 +2,83 @@
 
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
-import {
-  ArrowRight,
-  CheckCircle2,
-  ClipboardCheck,
-  Cpu,
-  FileText,
-  MessageSquare,
-  Rocket,
-  Send,
-  TrendingUp,
-  Upload,
-  Users,
-  X,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
-import { CareersHeroCanvas } from "@/components/careers/CareersHeroCanvas";
-import {
-  IndiaFlagCircle,
-  SingaporeFlagCircle,
-  UaeFlagCircle,
-} from "@/components/careers/CountryFlags";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, CheckCircle2, FileText, Upload, X } from "lucide-react";
 import { TisLogo } from "@/components/brand/TisLogo";
 import { cn } from "@/lib/utils";
 
-const WHY_CARDS: {
-  title: string;
-  description: string;
-  image: string;
-  icon: LucideIcon;
-}[] = [
+const WHY_CARDS = [
   {
+    index: "01",
+    tag: "AI · HPC · Cloud · Security",
     title: "Work with Emerging Technology",
     description:
       "Get exposure to AI infrastructure, high-performance computing, cloud, security and enterprise technologies.",
     image: "/images/careers/why-tech.jpg",
-    icon: Cpu,
   },
   {
+    index: "02",
+    tag: "Hands-on Mastery",
     title: "Keep Growing",
     description:
       "Develop your skills through hands-on experience and challenging projects.",
     image: "/images/careers/why-grow.jpg",
-    icon: TrendingUp,
   },
   {
+    index: "03",
+    tag: "Collaborative Culture",
     title: "Work Together",
     description:
       "Be part of a collaborative team where ideas, initiative and problem-solving matter.",
     image: "/images/careers/why-together.jpg",
-    icon: Users,
   },
   {
+    index: "04",
+    tag: "Enterprise Scale",
     title: "Make an Impact",
     description:
       "Work on technology solutions that help organisations achieve more.",
     image: "/images/careers/why-impact.jpg",
-    icon: Zap,
   },
-];
+] as const;
 
 const COUNTRY_CARDS = [
   {
     id: "india",
     name: "India",
-    image: "/images/careers/country-india.jpg",
-    Flag: IndiaFlagCircle,
+    cities: "Kolkata (HQ) · Bengaluru · Mumbai · Delhi",
+    flag: "/images/flags/in.svg",
+    maskUrl: "/images/maps/india.svg?v=2",
+    gradient: "linear-gradient(125deg, #00D4FF 0%, #0284C7 55%, #1B1C5E 100%)",
+    width: 140,
+    height: 150,
+    roleCount: "Engineering · Delivery · Sales",
   },
   {
     id: "uae",
     name: "United Arab Emirates",
-    image: "/images/careers/country-uae.jpg",
-    Flag: UaeFlagCircle,
+    cities: "Dubai · Sharjah",
+    flag: "/images/flags/ae.svg",
+    maskUrl: "/images/maps/uae.svg?v=4",
+    gradient: "linear-gradient(125deg, #00D4FF 0%, #00B4D8 48%, #31337C 100%)",
+    width: 190,
+    height: 150,
+    roleCount: "Solutions · Cloud · Account Growth",
   },
   {
     id: "singapore",
     name: "Singapore",
-    image: "/images/careers/country-singapore.jpg",
-    Flag: SingaporeFlagCircle,
+    cities: "Regional Office · Singapore",
+    flag: "/images/flags/sg.svg",
+    maskUrl: "/images/maps/singapore.svg?v=2",
+    gradient: "linear-gradient(125deg, #0284C7 0%, #00D4FF 55%, #059669 100%)",
+    width: 190,
+    height: 150,
+    roleCount: "Regional Strategy · Enterprise",
   },
 ] as const;
 
-const AREAS_OF_INTEREST = [
+const AREA_OF_INTEREST_OPTIONS = [
   "High-Performance Computing and AI",
   "Cloud and Virtualisation",
   "Linux and Open-Source Technologies",
@@ -106,41 +99,35 @@ const EXPERIENCE_OPTIONS = [
   "10+ Years",
 ] as const;
 
-const HIRING_STEPS: {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}[] = [
+const HIRING_STEPS = [
   {
+    step: "01",
+    label: "Step 1",
     title: "Apply",
     description: "Submit your application through our careers page.",
-    icon: Send,
   },
   {
+    step: "02",
+    label: "Step 2",
     title: "Connect",
     description: "Get to know us through an initial conversation.",
-    icon: MessageSquare,
   },
   {
+    step: "03",
+    label: "Step 3",
     title: "Assess",
     description: "Participate in role-specific discussions and assessments.",
-    icon: ClipboardCheck,
   },
   {
+    step: "04",
+    label: "Step 4",
     title: "Join",
     description: "Take the next step in your professional journey with TIS Labs.",
-    icon: Rocket,
   },
-];
+] as const;
 
 const MAX_RESUME_BYTES = 5 * 1024 * 1024;
-const ALLOWED_EXTS = [".pdf", ".docx"];
-
-function formatBytes(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
+const ACCEPTED_EXTENSIONS = [".pdf", ".docx"];
 
 function SectionEyebrow({
   label,
@@ -150,15 +137,15 @@ function SectionEyebrow({
   dark?: boolean;
 }) {
   return (
-    <div className="flex items-center gap-2.5 mb-3">
+    <div className="flex items-center gap-3 mb-4">
       <span
         aria-hidden="true"
-        className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+        className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
       />
       <span
         className={cn(
-          "font-display text-[13px] font-semibold tracking-[0.02em]",
-          dark ? "text-[#00D4FF]" : "text-[#0284C7]"
+          "text-[13px] font-semibold tracking-[0.04em]",
+          dark ? "text-[#00D4FF]" : "text-[#013163]"
         )}
       >
         {label}
@@ -168,388 +155,363 @@ function SectionEyebrow({
 }
 
 export function CareersContent() {
-  const heroRef = useRef<HTMLElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroParallaxY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.25]);
-
-  // Form state
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [location, setLocation] = useState("");
-  const [interest, setInterest] = useState("");
+  const [area, setArea] = useState("");
   const [experience, setExperience] = useState("");
-  const [portfolio, setPortfolio] = useState("");
+  const [portfolioUrl, setPortfolioUrl] = useState("");
   const [about, setAbout] = useState("");
-  const [resume, setResume] = useState<File | null>(null);
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [resumeError, setResumeError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [formError, setFormError] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
+  const [activeWhy, setActiveWhy] = useState(0);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const scrollToApply = (preselectedLocation?: string) => {
-    if (preselectedLocation) {
-      setLocation(preselectedLocation);
-    }
-    const el = document.getElementById("apply");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const validateAndSetResume = (file: File | null) => {
+  const validateAndSetFile = (file: File | undefined) => {
     setResumeError("");
-    if (!file) {
-      setResume(null);
-      return;
-    }
+    if (!file) return;
+
     const lower = file.name.toLowerCase();
-    const validExt = ALLOWED_EXTS.some((ext) => lower.endsWith(ext));
+    const validExt = ACCEPTED_EXTENSIONS.some((ext) => lower.endsWith(ext));
     if (!validExt) {
-      setResume(null);
-      setResumeError("Supported Formats: PDF or DOCX, maximum 5 MB.");
+      setResumeFile(null);
+      setResumeError("Unsupported format. Please upload a PDF or DOCX file.");
       return;
     }
+
     if (file.size > MAX_RESUME_BYTES) {
-      setResume(null);
-      setResumeError("Supported Formats: PDF or DOCX, maximum 5 MB.");
+      setResumeFile(null);
+      setResumeError("File exceeds the 5 MB maximum size limit.");
       return;
     }
-    setResume(file);
+
+    setResumeFile(file);
   };
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setIsDragging(false);
-    const file = e.dataTransfer.files?.[0] ?? null;
-    validateAndSetResume(file);
+    const file = e.dataTransfer.files?.[0];
+    validateAndSetFile(file);
+  };
+
+  const scrollToForm = (prefillCountry?: string) => {
+    if (prefillCountry) {
+      setLocation(prefillCountry);
+    }
+    setSubmitted(false);
+    const target = document.getElementById("apply-form");
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!resume) {
-      setResumeError("Supported Formats: PDF or DOCX, maximum 5 MB.");
+    setFormError("");
+
+    if (!fullName.trim() || !email.trim() || !phone.trim() || !area || !experience) {
+      setFormError("Please complete all required fields marked with *.");
       return;
     }
-    setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      setSubmitted(true);
-    }, 550);
+    if (!resumeFile) {
+      setResumeError("Please upload your resume (PDF or DOCX, max 5 MB).");
+      return;
+    }
+
+    setSubmitted(true);
+  };
+
+  const resetForm = () => {
+    setFullName("");
+    setEmail("");
+    setPhone("");
+    setLocation("");
+    setArea("");
+    setExperience("");
+    setPortfolioUrl("");
+    setAbout("");
+    setResumeFile(null);
+    setResumeError("");
+    setFormError("");
+    setSubmitted(false);
   };
 
   return (
-    <div className="overflow-x-clip">
+    <>
       {/* 1. HERO SECTION */}
-      <section
-        ref={heroRef}
-        className="relative mt-16 overflow-hidden bg-[#061527] text-white border-b border-white/10 min-h-[calc(100svh-4rem)] lg:max-h-[680px] flex items-center"
-      >
-        {/* Dynamic mesh gradients */}
-        <motion.div
+      <section className="relative mt-16 overflow-hidden bg-[#040D19] text-white border-b border-white/10 min-h-[480px] flex items-center">
+        <div
           aria-hidden="true"
-          animate={{ scale: [1, 1.12, 1], opacity: [0.65, 0.95, 0.65] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-24 right-[4%] h-[480px] w-[520px] rounded-full bg-[#00D4FF]/18 blur-[120px]"
-        />
-        <motion.div
-          aria-hidden="true"
-          animate={{ scale: [1.05, 0.95, 1.05], opacity: [0.55, 0.85, 0.55] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -bottom-24 left-[8%] h-[420px] w-[460px] rounded-full bg-[#31337C]/40 blur-[120px]"
-        />
+          className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[62%]"
+        >
+          <Image
+            src="/images/careers/hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 62vw, 100vw"
+            className="object-cover object-center opacity-55"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, #040D19 0%, rgba(4,13,25,0.88) 34%, rgba(1,49,99,0.34) 100%)",
+            }}
+          />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-35"
         />
 
-        {/* Kinetic Constellation & Orbit Canvas */}
-        <CareersHeroCanvas />
-
-        <motion.div
-          style={{ y: heroParallaxY, opacity: heroOpacity }}
-          className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-8"
-            >
-              <SectionEyebrow label="Careers" dark />
-              <h1 className="font-display text-[38px] sm:text-[54px] lg:text-[64px] font-bold leading-[1.05] tracking-[-0.03em] text-white">
-                Build the technology behind tomorrow.
-              </h1>
-              <p className="mt-6 max-w-2xl text-[17px] sm:text-[19px] leading-[1.6] text-slate-200/95">
-                Work on meaningful infrastructure, solve complex technology
-                challenges and grow alongside a team that is building what comes
-                next.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => scrollToApply()}
-                  className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all cursor-pointer"
-                >
-                  <span>Apply Now</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
-                  />
-                </button>
-                <a
-                  href="#global-team"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[15px] font-medium text-white hover:bg-white/20 transition-colors"
-                >
-                  Explore Opportunities
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Right: Floating Circular Brand & Country Emblem Constellation */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden lg:flex lg:col-span-4 items-center justify-center relative h-[320px]"
-            >
-              {/* Spinning dashed rings */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-                className="absolute h-[260px] w-[260px] rounded-full border border-dashed border-[#00D4FF]/25"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-                className="absolute h-[190px] w-[190px] rounded-full border border-white/15"
-              />
-
-              {/* Central glowing TIS Labs symbol hub */}
-              <motion.div
-                animate={{ scale: [1, 1.32], opacity: [0.45, 0] }}
-                transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
-                className="absolute h-28 w-28 rounded-full border border-[#00D4FF]/60"
-              />
-              <div
-                className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border border-[#00D4FF]/55 shadow-[0_0_60px_-8px_rgba(0,212,255,0.55)]"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 25%, #00527A 0%, #013163 65%, #0A2540 100%)",
-                }}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-20 sm:py-24">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl"
+          >
+            <SectionEyebrow label="Careers" dark />
+            <h1 className="text-[36px] sm:text-[48px] lg:text-[54px] font-medium leading-[1.06] tracking-[-0.035em] text-white">
+              Build the technology behind tomorrow.
+            </h1>
+            <p className="mt-6 text-[16px] sm:text-[17.5px] leading-[1.6] text-slate-200/95">
+              Work on meaningful infrastructure, solve complex technology
+              challenges and grow alongside a team that is building what comes
+              next.
+            </p>
+            <div className="mt-8">
+              <button
+                type="button"
+                onClick={() => scrollToForm()}
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all cursor-pointer"
               >
-                <TisLogo variant="light" layout="symbol" size="md" />
-              </div>
-
-              {/* 3 Orbiting Circular Country Flags */}
-              {[
-                { Flag: IndiaFlagCircle, className: "top-2 left-1/2 -translate-x-1/2", delay: 0 },
-                { Flag: UaeFlagCircle, className: "bottom-7 left-7", delay: 0.7 },
-                { Flag: SingaporeFlagCircle, className: "bottom-7 right-7", delay: 1.4 },
-              ].map(({ Flag, className, delay }, idx) => (
-                <motion.div
-                  key={idx}
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{ duration: 4.4, repeat: Infinity, ease: "easeInOut", delay }}
-                  className={cn(
-                    "absolute z-20 rounded-full p-1 bg-[#0A2540]/85 border border-white/25 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)] backdrop-blur-sm",
-                    className
-                  )}
-                >
-                  <Flag className="h-11 w-11" />
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </motion.div>
+                <span>Apply Now</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </button>
+            </div>
+          </motion.div>
+        </div>
       </section>
 
-      {/* 2. WHY TIS LABS? */}
-      <section className="relative bg-white border-b border-[#E2E8F0] py-14 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:max-h-[720px] flex items-center">
-        <div className="mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9"
-          >
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Why TIS Labs?" />
-              <h2 className="font-display text-[30px] sm:text-[38px] font-bold leading-[1.1] tracking-[-0.025em] text-[#0A2540]">
-                Good work. Meaningful challenges. Real growth.
-              </h2>
+      {/* 2. WHY TIS LABS? — Clean Interactive Photo Spotlight + Editorial Index */}
+      <section className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="max-w-3xl mb-11">
+            <SectionEyebrow label="Why TIS Labs?" />
+            <h2 className="text-[30px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
+              Good work. Meaningful challenges. Real growth.
+            </h2>
+            <div className="mt-4 space-y-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.62] text-[#475569]">
+              <p>
+                At TIS Labs, we bring together people who are curious about
+                technology, passionate about solving problems and willing to
+                keep learning.
+              </p>
+              <p>
+                Whether your expertise lies in engineering, infrastructure,
+                cybersecurity or business, there is always something meaningful
+                to build.
+              </p>
             </div>
-            <p className="max-w-xl text-[15px] sm:text-[15.5px] leading-[1.6] text-[#475569]">
-              At TIS Labs, we bring together people who are curious about
-              technology, passionate about solving problems and willing to keep
-              learning. Whether your expertise lies in engineering,
-              infrastructure, cybersecurity or business, there is always
-              something meaningful to build.
-            </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {WHY_CARDS.map((card, idx) => {
-              const Icon = card.icon;
-              return (
-                <motion.article
-                  key={card.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{
-                    delay: idx * 0.08,
-                    duration: 0.48,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={{ y: -6 }}
-                  className="group relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#061527] min-h-[300px] sm:min-h-[325px] flex flex-col justify-end shadow-[0_18px_40px_-20px_rgba(1,49,99,0.28)]"
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden border border-[#E2E8F0] bg-white">
+            {/* Left Clean Crossfading Photograph (no cluttered overlay text) */}
+            <div className="relative lg:col-span-5 min-h-[280px] sm:min-h-[340px] lg:min-h-[420px] overflow-hidden bg-[#061527]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={WHY_CARDS[activeWhy].image}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
                 >
                   <Image
-                    src={card.image}
-                    alt={card.title}
+                    src={WHY_CARDS[activeWhy].image}
+                    alt={WHY_CARDS[activeWhy].title}
                     fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                    sizes="(min-width: 1024px) 42vw, 100vw"
+                    className="object-cover object-center"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#061527]/96 via-[#013163]/65 to-[#0A2540]/20"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
-                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
 
-                  <div className="relative z-10 p-5 sm:p-6">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/12 text-[#00D4FF] backdrop-blur-md border border-white/20 mb-4 group-hover:bg-[#0284C7] group-hover:text-white transition-colors">
-                      <Icon className="h-5 w-5" strokeWidth={1.75} />
-                    </span>
-                    <h3 className="font-display text-[19px] font-bold leading-[1.2] tracking-[-0.015em] text-white">
+            {/* Right Interactive 4-Row Editorial Index */}
+            <div className="lg:col-span-7 divide-y divide-[#E2E8F0] border-t lg:border-t-0 lg:border-l border-[#E2E8F0] flex flex-col">
+              {WHY_CARDS.map((card, idx) => {
+                const isActive = idx === activeWhy;
+                return (
+                  <button
+                    key={card.title}
+                    type="button"
+                    onMouseEnter={() => setActiveWhy(idx)}
+                    onClick={() => setActiveWhy(idx)}
+                    className={cn(
+                      "relative flex-1 text-left px-7 sm:px-9 py-6 transition-colors cursor-pointer",
+                      isActive ? "bg-[#F6F9FC]" : "hover:bg-[#FAFBFD]"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="careers-why-bar"
+                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                        className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-[#013163] to-[#00D4FF]"
+                      />
+                    )}
+                    <div className="flex items-center justify-between gap-4 mb-1.5">
+                      <span
+                        className={cn(
+                          "font-mono text-[11px] font-semibold tracking-[0.08em]",
+                          isActive ? "text-[#0284C7]" : "text-slate-400"
+                        )}
+                      >
+                        {card.index}
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#64748B]">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <h3
+                      className={cn(
+                        "text-[20px] sm:text-[21px] font-medium tracking-[-0.015em] transition-colors",
+                        isActive ? "text-[#0A2540]" : "text-[#334155]"
+                      )}
+                    >
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-[13.5px] leading-[1.52] text-slate-200/92">
+                    <p className="mt-1.5 text-[14.5px] leading-[1.58] text-[#475569] max-w-xl">
                       {card.description}
                     </p>
-                  </div>
-                </motion.article>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. OUR GLOBAL TEAM — HPE Careers-Inspired Country Cards */}
-      <section
-        id="global-team"
-        className="relative overflow-hidden bg-[#F6F9FC] border-b border-[#E2E8F0] py-14 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:max-h-[720px] flex items-center scroll-mt-16"
-      >
+      {/* 3. OUR GLOBAL TEAM — Signature HPE-Style Country Map Silhouette Cards */}
+      <section className="relative overflow-hidden bg-[#061527] text-white border-b border-white/10 py-16 sm:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-20 right-[6%] h-[360px] w-[360px] rounded-full bg-[#0284C7]/10 blur-[100px]"
+          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-35"
         />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9"
-          >
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Our Global Team" />
-              <h2 className="font-display text-[30px] sm:text-[38px] font-bold leading-[1.1] tracking-[-0.025em] text-[#0A2540]">
-                Different locations. One shared vision.
-              </h2>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 50% 60% at 50% 60%, rgba(0, 212, 255, 0.1) 0%, transparent 70%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="max-w-3xl mb-12">
+            <SectionEyebrow label="Our Global Team" dark />
+            <h2 className="text-[30px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.12] tracking-[-0.03em] text-white">
+              Different locations. One shared vision.
+            </h2>
+            <div className="mt-4 space-y-2.5 text-[15.5px] sm:text-[16.5px] leading-[1.62] text-slate-300/95">
+              <p>
+                Great technology is built by bringing different perspectives,
+                experiences and ideas together. At TIS Labs, we believe in
+                creating opportunities for talented people to collaborate,
+                innovate and make an impact.
+              </p>
+              <p className="text-slate-300/80">
+                Wherever you are, your next opportunity could start here.
+              </p>
             </div>
-            <p className="max-w-xl text-[15px] sm:text-[15.5px] leading-[1.6] text-[#475569]">
-              Great technology is built by bringing different perspectives,
-              experiences and ideas together. At TIS Labs, we believe in
-              creating opportunities for talented people to collaborate,
-              innovate and make an impact. Wherever you are, your next
-              opportunity could start here.
-            </p>
-          </motion.div>
+          </div>
 
-          {/* 3 Country Cards — horizontal on desktop, vertical on mobile */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {COUNTRY_CARDS.map(({ id, name, image, Flag }, idx) => (
-              <motion.button
-                key={id}
-                type="button"
-                onClick={() => scrollToApply(name)}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  delay: idx * 0.1,
-                  duration: 0.5,
-                  ease: [0.22, 1, 0.36, 1],
+            {COUNTRY_CARDS.map((country) => (
+              <div
+                key={country.id}
+                onClick={() => scrollToForm(country.name)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    scrollToForm(country.name);
+                  }
                 }}
-                whileHover={{ y: -8 }}
-                className="group relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#061527] text-left h-[340px] sm:h-[360px] flex flex-col justify-between p-6 sm:p-7 shadow-[0_22px_50px_-22px_rgba(1,49,99,0.34)] hover:border-[#00D4FF]/60 hover:shadow-[0_28px_60px_-20px_rgba(2,132,199,0.42)] transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-md border border-white/15 bg-[#0A1D33]/90 backdrop-blur-sm p-7 hover:border-[#00D4FF]/65 hover:-translate-y-1 hover:shadow-[0_24px_54px_-16px_rgba(0,212,255,0.28)] transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00D4FF]"
               >
-                {/* Full-bleed country photo */}
-                <Image
-                  src={image}
-                  alt={name}
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-                />
-                {/* Scrim */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#061527]/95 via-[#013163]/55 to-[#061527]/45 group-hover:via-[#013163]/45 transition-colors duration-300"
-                />
-                {/* Animated top cyan shine */}
+                {/* Hover top accent line */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-500"
+                  className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0284C7] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
                 />
 
                 {/* Top row: Circular Country Flag + Official TIS Labs Logo */}
-                <div className="relative z-10 flex items-center justify-between gap-4 w-full">
-                  <div className="flex items-center gap-3">
-                    <motion.div
-                      whileHover={{ rotate: [0, -6, 6, 0] }}
-                      transition={{ duration: 0.45 }}
-                      className="rounded-full p-1 bg-white/15 backdrop-blur-md border border-white/30 shadow-lg"
-                    >
-                      <Flag className="h-12 w-12" />
-                    </motion.div>
+                <div className="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
+                  <div className="relative h-11 w-11 shrink-0 rounded-full overflow-hidden ring-2 ring-white/25 shadow-lg bg-white">
+                    <Image
+                      src={country.flag}
+                      alt={`${country.name} flag`}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
                   </div>
-
-                  <div className="rounded-lg bg-[#0A2540]/65 backdrop-blur-md border border-white/20 px-3 py-1.5 shadow-sm">
-                    <TisLogo variant="light" layout="horizontal" size="sm" />
-                  </div>
+                  <TisLogo variant="light" layout="horizontal" size="sm" />
                 </div>
 
-                {/* Bottom row: Country name + Explore Opportunities button */}
-                <div className="relative z-10 w-full">
-                  <h3 className="font-display text-[26px] sm:text-[28px] font-bold tracking-[-0.025em] text-white leading-tight">
-                    {name}
-                  </h3>
+                {/* Center: Glowing Gradient Country Silhouette Map */}
+                <div className="relative flex items-center justify-center py-9 min-h-[210px]">
+                  <div
+                    aria-hidden="true"
+                    className="shrink-0 transition-all duration-500 group-hover:scale-[1.07]"
+                    style={{
+                      width: `${country.width}px`,
+                      height: `${country.height}px`,
+                      background: country.gradient,
+                      WebkitMaskImage: `url(${country.maskUrl})`,
+                      maskImage: `url(${country.maskUrl})`,
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
+                      maskMode: "alpha",
+                      filter: "drop-shadow(0 0 22px rgba(0, 212, 255, 0.25))",
+                    }}
+                  />
+                </div>
 
-                  <span className="mt-4 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/20 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] group-hover:from-white group-hover:to-white group-hover:text-[#0A2540] transition-all">
+                {/* Bottom Details + Explore CTA */}
+                <div className="pt-5 border-t border-white/10">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#00D4FF]/90 mb-1.5">
+                    {country.roleCount}
+                  </p>
+                  <h3 className="text-[24px] font-medium tracking-[-0.02em] text-white">
+                    {country.name}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-slate-300/85">
+                    {country.cities}
+                  </p>
+                  <div className="mt-5 inline-flex items-center gap-2 text-[14px] font-medium text-white group-hover:text-[#00D4FF] transition-colors">
                     <span>Explore Opportunities</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-1"
                       strokeWidth={1.75}
                     />
-                  </span>
+                  </div>
                 </div>
-              </motion.button>
+              </div>
             ))}
           </div>
         </div>
@@ -557,408 +519,395 @@ export function CareersContent() {
 
       {/* 4. APPLICATION FORM */}
       <section
-        id="apply"
-        className="relative bg-white border-b border-[#E2E8F0] py-14 sm:py-16 scroll-mt-16"
+        id="apply-form"
+        className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20 scroll-mt-20"
       >
-        <div className="mx-auto max-w-4xl px-6 md:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="text-center max-w-2xl mx-auto mb-9"
-          >
-            <div className="flex justify-center">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Intro */}
+            <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
               <SectionEyebrow label="Application Form" />
+              <h2 className="text-[30px] sm:text-[36px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
+                Let&apos;s build something together.
+              </h2>
+              <p className="text-[15.5px] leading-[1.65] text-[#475569]">
+                Interested in working with us? Share your details and tell us a
+                little about yourself.
+              </p>
+
+              <div className="pt-5 border-t border-[#E2E8F0] space-y-2.5 text-[13.5px] text-[#334155]">
+                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#0284C7]">
+                  Hiring Hubs
+                </p>
+                <p>India — Kolkata, Bengaluru, Mumbai, Delhi</p>
+                <p>UAE — Dubai, Sharjah</p>
+                <p>Singapore</p>
+              </div>
             </div>
-            <h2 className="font-display text-[30px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.025em] text-[#0A2540]">
-              Let&apos;s build something together.
-            </h2>
-            <p className="mt-3 text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#475569]">
-              Interested in working with us? Share your details and tell us a
-              little about yourself.
-            </p>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5 }}
-            className="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_-24px_rgba(1,49,99,0.18)]"
-          >
-            <div
-              aria-hidden="true"
-              className="h-[3px] w-full bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF]"
-            />
-
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div
-                  key="submitted"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  className="p-10 sm:p-14 text-center"
-                >
+            {/* Right Form */}
+            <div className="lg:col-span-8">
+              <div className="rounded-md border border-[#E2E8F0] bg-[#FAFBFD] p-6 sm:p-9">
+                {submitted ? (
                   <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 20, delay: 0.1 }}
-                    className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#059669]/12 text-[#059669] mb-5"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="py-10 text-center max-w-lg mx-auto"
                   >
-                    <CheckCircle2 className="h-9 w-9" strokeWidth={1.75} />
+                    <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#059669]/12 text-[#059669]">
+                      <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
+                    </div>
+                    <h3 className="text-[22px] font-medium text-[#0A2540]">
+                      Application Received
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-[#475569]">
+                      Thank you for your interest in TIS Labs. Your application
+                      has been submitted successfully.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={resetForm}
+                      className="mt-7 inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#013163] hover:border-[#0284C7] transition-colors cursor-pointer"
+                    >
+                      Submit another application
+                    </button>
                   </motion.div>
-                  <p className="font-display text-[20px] sm:text-[22px] font-bold text-[#0A2540] max-w-lg mx-auto leading-snug">
-                    Thank you for your interest in TIS Labs. Your application
-                    has been submitted successfully.
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  onSubmit={handleSubmit}
-                  className="p-6 sm:p-9 space-y-5"
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                    {formError && (
+                      <div className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700">
+                        {formError}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="full-name"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Full Name<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <input
+                          id="full-name"
+                          type="text"
+                          required
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          placeholder="Your full name"
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Email Address<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <input
+                          id="email"
+                          type="email"
+                          required
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@company.com"
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="phone"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Phone Number<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <input
+                          id="phone"
+                          type="tel"
+                          required
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          placeholder="+91 98765 43210"
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="location"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Current Location
+                        </label>
+                        <input
+                          id="location"
+                          type="text"
+                          value={location}
+                          onChange={(e) => setLocation(e.target.value)}
+                          placeholder="City, Country"
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="area"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Area of Interest<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <select
+                          id="area"
+                          required
+                          value={area}
+                          onChange={(e) => setArea(e.target.value)}
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 cursor-pointer"
+                        >
+                          <option value="">Select an area of interest</option>
+                          {AREA_OF_INTEREST_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="experience"
+                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                        >
+                          Years of Experience<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <select
+                          id="experience"
+                          required
+                          value={experience}
+                          onChange={(e) => setExperience(e.target.value)}
+                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 cursor-pointer"
+                        >
+                          <option value="">Select experience level</option>
+                          {EXPERIENCE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
                     <div>
                       <label
-                        htmlFor="full-name"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
+                        htmlFor="portfolio"
+                        className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
                       >
-                        Full Name<span className="text-[#0284C7]">*</span>
+                        LinkedIn / Portfolio URL
                       </label>
                       <input
-                        id="full-name"
-                        type="text"
-                        required
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
+                        id="portfolio"
+                        type="url"
+                        value={portfolioUrl}
+                        onChange={(e) => setPortfolioUrl(e.target.value)}
+                        placeholder="https://linkedin.com/in/yourprofile"
+                        className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
                       />
                     </div>
 
+                    {/* Drag & Drop Resume Upload */}
                     <div>
-                      <label
-                        htmlFor="email"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                      >
-                        Email Address<span className="text-[#0284C7]">*</span>
+                      <label className="block text-[13px] font-medium text-[#0A2540] mb-1.5">
+                        Upload Your Resume<span className="text-[#0284C7]">*</span>
                       </label>
-                      <input
-                        id="email"
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                      >
-                        Phone Number<span className="text-[#0284C7]">*</span>
-                      </label>
-                      <input
-                        id="phone"
-                        type="tel"
-                        required
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="location"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                      >
-                        Current Location
-                      </label>
-                      <input
-                        id="location"
-                        type="text"
-                        value={location}
-                        onChange={(e) => setLocation(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="area-of-interest"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                      >
-                        Area of Interest<span className="text-[#0284C7]">*</span>
-                      </label>
-                      <select
-                        id="area-of-interest"
-                        required
-                        value={interest}
-                        onChange={(e) => setInterest(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                      >
-                        <option value="" disabled>
-                          Select an option
-                        </option>
-                        {AREAS_OF_INTEREST.map((item) => (
-                          <option key={item} value={item}>
-                            {item}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="experience"
-                        className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                      >
-                        Years of Experience
-                        <span className="text-[#0284C7]">*</span>
-                      </label>
-                      <select
-                        id="experience"
-                        required
-                        value={experience}
-                        onChange={(e) => setExperience(e.target.value)}
-                        className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                      >
-                        <option value="" disabled>
-                          Select an option
-                        </option>
-                        {EXPERIENCE_OPTIONS.map((item) => (
-                          <option key={item} value={item}>
-                            {item}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="portfolio"
-                      className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                    >
-                      LinkedIn / Portfolio URL
-                    </label>
-                    <input
-                      id="portfolio"
-                      type="url"
-                      value={portfolio}
-                      onChange={(e) => setPortfolio(e.target.value)}
-                      className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all"
-                    />
-                  </div>
-
-                  {/* Drag-and-Drop Resume Upload */}
-                  <div>
-                    <label
-                      htmlFor="resume-upload"
-                      className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                    >
-                      Upload Your Resume<span className="text-[#0284C7]">*</span>
-                    </label>
-                    <div
-                      onDragOver={(e) => {
-                        e.preventDefault();
-                        setIsDragging(true);
-                      }}
-                      onDragLeave={() => setIsDragging(false)}
-                      onDrop={handleDrop}
-                      onClick={() => fileInputRef.current?.click()}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
+                      <div
+                        onDragOver={(e) => {
                           e.preventDefault();
-                          fileInputRef.current?.click();
-                        }
-                      }}
-                      className={cn(
-                        "relative flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-7 text-center transition-all cursor-pointer",
-                        isDragging
-                          ? "border-[#0284C7] bg-[#0284C7]/6"
-                          : resume
-                            ? "border-[#059669]/50 bg-[#059669]/[0.04]"
-                            : "border-[#CBD5E1] bg-[#FAFBFD] hover:border-[#0284C7]/65 hover:bg-[#F6F9FC]"
-                      )}
-                    >
-                      <input
-                        ref={fileInputRef}
-                        id="resume-upload"
-                        type="file"
-                        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                        onChange={(e) =>
-                          validateAndSetResume(e.target.files?.[0] ?? null)
-                        }
-                        className="sr-only"
-                      />
-
-                      {resume ? (
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#059669]/12 text-[#059669]">
-                            <FileText className="h-5 w-5" strokeWidth={1.75} />
-                          </span>
-                          <div className="text-left">
-                            <p className="text-[14px] font-semibold text-[#0A2540]">
-                              {resume.name}
+                          setIsDragging(true);
+                        }}
+                        onDragLeave={() => setIsDragging(false)}
+                        onDrop={handleDrop}
+                        onClick={() => fileInputRef.current?.click()}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            fileInputRef.current?.click();
+                          }
+                        }}
+                        className={cn(
+                          "rounded-sm border border-dashed px-5 py-6 text-center transition-colors cursor-pointer",
+                          isDragging
+                            ? "border-[#0284C7] bg-[#0284C7]/6"
+                            : resumeError
+                              ? "border-red-400 bg-red-50/40"
+                              : "border-[#94A3B8] bg-white hover:border-[#0284C7]"
+                        )}
+                      >
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept=".pdf,.docx"
+                          className="hidden"
+                          onChange={(e) =>
+                            validateAndSetFile(e.target.files?.[0])
+                          }
+                        />
+                        {resumeFile ? (
+                          <div className="inline-flex items-center gap-3 text-[13.5px] text-[#0A2540]">
+                            <FileText className="h-4 w-4 text-[#0284C7]" />
+                            <span className="font-medium">{resumeFile.name}</span>
+                            <span className="font-mono text-[11px] text-slate-500">
+                              ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setResumeFile(null);
+                                if (fileInputRef.current) fileInputRef.current.value = "";
+                              }}
+                              aria-label="Remove resume"
+                              className="p-0.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="space-y-1">
+                            <Upload className="h-5 w-5 text-[#0284C7] mx-auto mb-1.5" strokeWidth={1.75} />
+                            <p className="text-[14px] font-medium text-[#0A2540]">
+                              Click to upload or drag and drop your resume.
                             </p>
-                            <p className="text-[12.5px] text-[#475569]">
-                              {formatBytes(resume.size)}
+                            <p className="text-[12px] text-[#64748B]">
+                              Supported Formats: PDF or DOCX, maximum 5 MB.
                             </p>
                           </div>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setResume(null);
-                              if (fileInputRef.current) {
-                                fileInputRef.current.value = "";
-                              }
-                            }}
-                            aria-label="Remove resume"
-                            className="ml-2 rounded-full p-1.5 text-[#475569] hover:bg-white hover:text-[#0A2540] cursor-pointer"
-                          >
-                            <X className="h-4 w-4" strokeWidth={1.75} />
-                          </button>
-                        </div>
-                      ) : (
-                        <>
-                          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#013163] to-[#0284C7] text-white shadow-sm mb-3">
-                            <Upload className="h-5 w-5" strokeWidth={1.75} />
-                          </span>
-                          <p className="text-[14.5px] font-semibold text-[#0A2540]">
-                            Click to upload or drag and drop your resume.
-                          </p>
-                          <p className="mt-1 text-[13px] text-[#475569]">
-                            Supported Formats: PDF or DOCX, maximum 5 MB.
-                          </p>
-                        </>
+                        )}
+                      </div>
+                      {resumeError && (
+                        <p className="mt-1.5 text-[12.5px] text-red-600">
+                          {resumeError}
+                        </p>
                       )}
                     </div>
-                    {resumeError && (
-                      <p className="mt-1.5 text-[13px] font-medium text-[#D97706]">
-                        {resumeError}
-                      </p>
-                    )}
-                  </div>
 
-                  <div>
-                    <label
-                      htmlFor="about"
-                      className="block text-[13.5px] font-semibold text-[#0A2540] mb-1.5"
-                    >
-                      Tell Us About Yourself
-                    </label>
-                    <textarea
-                      id="about"
-                      rows={4}
-                      value={about}
-                      onChange={(e) => setAbout(e.target.value)}
-                      placeholder="Tell us about your skills, experience and what interests you about TIS Labs."
-                      className="w-full rounded-lg border border-[#E2E8F0] bg-[#FAFBFD] px-3.5 py-2.5 text-[14.5px] text-[#0A2540] placeholder:text-[#94A3B8] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 transition-all resize-none"
-                    />
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-8 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-[#0A2540] hover:to-[#013163] disabled:opacity-70 transition-all cursor-pointer"
-                    >
-                      <span>Submit Application</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        strokeWidth={1.75}
+                    <div>
+                      <label
+                        htmlFor="about"
+                        className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
+                      >
+                        Tell Us About Yourself
+                      </label>
+                      <textarea
+                        id="about"
+                        rows={4}
+                        value={about}
+                        onChange={(e) => setAbout(e.target.value)}
+                        placeholder="Tell us about your skills, experience and what interests you about TIS Labs."
+                        className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 resize-y"
                       />
-                    </button>
-                  </div>
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </motion.div>
+                    </div>
+
+                    <div className="pt-2">
+                      <button
+                        type="submit"
+                        className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all cursor-pointer"
+                      >
+                        <span>Submit Application</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                          strokeWidth={1.75}
+                        />
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. WHAT HAPPENS NEXT? — Animated Horizontal Process Rail */}
-      <section className="relative bg-[#F6F9FC] border-b border-[#E2E8F0] py-14 sm:py-16">
+      {/* 5. WHAT HAPPENS NEXT? */}
+      <section className="bg-[#FAFBFD] border-b border-[#E2E8F0] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className="text-center max-w-2xl mx-auto mb-12"
-          >
-            <div className="flex justify-center">
-              <SectionEyebrow label="What Happens Next?" />
-            </div>
-            <h2 className="font-display text-[30px] sm:text-[38px] font-bold leading-[1.1] tracking-[-0.025em] text-[#0A2540]">
+          <div className="max-w-2xl mb-11">
+            <SectionEyebrow label="What Happens Next?" />
+            <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
               A simple hiring process.
             </h2>
-          </motion.div>
-
-          <div className="relative">
-            {/* Animated connecting rail line (desktop) */}
-            <div
-              aria-hidden="true"
-              className="hidden md:block absolute top-8 left-[12%] right-[12%] h-[2px] bg-[#CBD5E1]/70 overflow-hidden rounded-full"
-            >
-              <motion.div
-                animate={{ x: ["-100%", "100%"] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: "linear" }}
-                className="h-full w-1/3 bg-gradient-to-r from-transparent via-[#0284C7] to-transparent"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 relative z-10">
-              {HIRING_STEPS.map((step, idx) => {
-                const Icon = step.icon;
-                const isActive = idx === activeStep;
-                return (
-                  <motion.div
-                    key={step.title}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ delay: idx * 0.1, duration: 0.45 }}
-                    onMouseEnter={() => setActiveStep(idx)}
-                    className="group flex flex-col items-center text-center"
-                  >
-                    <motion.div
-                      whileHover={{ scale: 1.08 }}
-                      className={cn(
-                        "relative flex h-16 w-16 items-center justify-center rounded-2xl border transition-all duration-300 mb-5",
-                        isActive
-                          ? "bg-gradient-to-br from-[#013163] to-[#0284C7] border-transparent text-white shadow-[0_14px_30px_-10px_rgba(2,132,199,0.5)]"
-                          : "bg-white border-[#E2E8F0] text-[#013163] shadow-sm group-hover:border-[#0284C7]/60"
-                      )}
-                    >
-                      <Icon className="h-7 w-7" strokeWidth={1.75} />
-                    </motion.div>
-
-                    <div className="w-full rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6 h-full shadow-[0_12px_28px_-18px_rgba(1,49,99,0.12)] group-hover:border-[#0284C7]/45 transition-all">
-                      <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-[#0A2540]">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 text-[14px] leading-[1.55] text-[#475569]">
-                        {step.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
           </div>
 
-          <p className="mt-8 text-center text-[13.5px] leading-[1.5] text-[#475569]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#E2E8F0] bg-white divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+            {HIRING_STEPS.map((item, idx) => {
+              const isActive = idx === activeStep;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onMouseEnter={() => setActiveStep(idx)}
+                  onClick={() => setActiveStep(idx)}
+                  className={cn(
+                    "relative text-left p-7 flex flex-col justify-between min-h-[195px] transition-colors cursor-pointer",
+                    isActive ? "bg-[#061527] text-white" : "hover:bg-[#F6F9FC]"
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="careers-step-top"
+                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                    />
+                  )}
+                  <div className="flex items-center justify-between">
+                    <span
+                      className={cn(
+                        "font-mono text-[11px] font-semibold tracking-[0.08em]",
+                        isActive ? "text-[#00D4FF]" : "text-[#0284C7]"
+                      )}
+                    >
+                      {item.label}
+                    </span>
+                    <span
+                      className={cn(
+                        "font-mono text-[10px]",
+                        isActive ? "text-slate-400" : "text-slate-400"
+                      )}
+                    >
+                      {item.step}
+                    </span>
+                  </div>
+                  <div className="mt-7">
+                    <h3
+                      className={cn(
+                        "text-[21px] font-medium tracking-[-0.02em]",
+                        isActive ? "text-white" : "text-[#0A2540]"
+                      )}
+                    >
+                      {item.title}
+                    </h3>
+                    <p
+                      className={cn(
+                        "mt-2 text-[14px] leading-[1.58]",
+                        isActive ? "text-slate-300" : "text-[#475569]"
+                      )}
+                    >
+                      {item.description}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mt-5 text-[13px] text-[#64748B]">
             Our hiring process may vary depending on the role and its
             requirements.
           </p>
@@ -966,59 +915,56 @@ export function CareersContent() {
       </section>
 
       {/* 6. FINAL CTA SECTION */}
-      <section className="relative overflow-hidden bg-[#061527] text-white py-16 sm:py-20">
+      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[420px] flex items-center">
         <Image
           src="/images/careers/cta-careers.jpg"
-          alt=""
+          alt="Collaborating engineers building enterprise infrastructure"
           fill
           sizes="100vw"
-          className="object-cover object-center opacity-35"
+          className="object-cover object-center scale-[1.02]"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(125deg, rgba(6,21,39,0.92) 0%, rgba(1,49,99,0.82) 55%, rgba(27,28,94,0.88) 100%)",
+              "linear-gradient(108deg, rgba(4, 13, 25, 0.94) 0%, rgba(1, 49, 99, 0.78) 54%, rgba(4, 13, 25, 0.88) 100%)",
           }}
         />
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={{ scale: [1, 1.15, 1], opacity: [0.35, 0.6, 0.35] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[520px] rounded-full bg-[#00D4FF]/15 blur-[110px]"
+          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-30"
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45 }}
-          className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center"
-        >
-          <h2 className="font-display text-[32px] sm:text-[44px] font-bold leading-[1.08] tracking-[-0.03em] text-white">
-            Your next chapter starts here.
-          </h2>
-          <p className="mt-4 text-[16.5px] sm:text-[18px] leading-[1.6] text-slate-200/95">
-            We are always interested in meeting people who want to learn, build
-            and make a difference.
-          </p>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-20 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div className="lg:col-span-8">
+              <SectionEyebrow label="Careers at TIS Labs" dark />
+              <h2 className="text-[36px] sm:text-[48px] font-medium leading-[1.06] tracking-[-0.035em] text-white max-w-[16ch]">
+                Your next chapter starts here.
+              </h2>
+              <p className="mt-5 text-[16px] sm:text-[17.5px] leading-[1.6] text-slate-200/90 max-w-xl">
+                We are always interested in meeting people who want to learn,
+                build and make a difference.
+              </p>
+            </div>
 
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={() => scrollToApply()}
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-8 py-3.5 text-[15px] font-medium text-white ring-1 ring-inset ring-white/20 shadow-[0_8px_22px_-6px_rgba(2,132,199,0.55)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all cursor-pointer"
-            >
-              <span>Apply Now</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </button>
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <button
+                type="button"
+                onClick={() => scrollToForm()}
+                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-[14.5px] font-medium text-[#040D19] hover:bg-[#E2E8F0] transition-colors shadow-xl cursor-pointer"
+              >
+                <span>Apply Now</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </button>
+            </div>
           </div>
-        </motion.div>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

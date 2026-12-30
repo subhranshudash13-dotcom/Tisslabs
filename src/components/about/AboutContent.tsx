@@ -153,23 +153,26 @@ const COUNTRY_MAPS = [
     count: "4 Offices · HQ Kolkata",
     maskUrl: "/images/maps/india.svg?v=2",
     gradient: "linear-gradient(125deg, #00D4FF 0%, #0284C7 55%, #1B1C5E 100%)",
-    sizeClass: "h-[168px] w-[156px]",
+    width: 156,
+    height: 168,
   },
   {
     id: "UAE" as const,
     name: "United Arab Emirates",
     count: "2 Offices · Dubai & Sharjah",
-    maskUrl: "/images/maps/uae.svg?v=3",
+    maskUrl: "/images/maps/uae.svg?v=4",
     gradient: "linear-gradient(125deg, #00D4FF 0%, #00B4D8 48%, #31337C 100%)",
-    sizeClass: "h-[168px] w-[205px]",
+    width: 205,
+    height: 168,
   },
   {
     id: "SINGAPORE" as const,
     name: "Singapore",
     count: "1 Office · Regional Hub",
-    maskUrl: "/images/maps/singapore.svg",
+    maskUrl: "/images/maps/singapore.svg?v=2",
     gradient: "linear-gradient(125deg, #0284C7 0%, #00D4FF 55%, #059669 100%)",
-    sizeClass: "h-[168px] w-[210px]",
+    width: 210,
+    height: 168,
   },
 ] as const;
 
@@ -671,11 +674,12 @@ export function AboutContent() {
                     <div
                       aria-hidden="true"
                       className={cn(
-                        country.sizeClass,
-                        "transition-transform duration-300 group-hover:scale-105",
+                        "shrink-0 transition-transform duration-300 group-hover:scale-105",
                         isSelected && "scale-105"
                       )}
                       style={{
+                        width: `${country.width}px`,
+                        height: `${country.height}px`,
                         background: country.gradient,
                         WebkitMaskImage: `url(${country.maskUrl})`,
                         maskImage: `url(${country.maskUrl})`,
@@ -685,6 +689,7 @@ export function AboutContent() {
                         maskRepeat: "no-repeat",
                         WebkitMaskPosition: "center",
                         maskPosition: "center",
+                        maskMode: "alpha",
                         filter: isSelected
                           ? "drop-shadow(0 0 22px rgba(0,212,255,0.45))"
                           : "none",
