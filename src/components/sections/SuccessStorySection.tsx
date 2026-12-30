@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { HpcClusterCanvas } from "@/components/sections/HpcClusterCanvas";
+import { LazyMount } from "@/components/ui/lazy-section";
 
 const HPC_SPECS = [
   {
@@ -37,8 +38,10 @@ export function SuccessStorySection() {
       id="success-story"
       className="relative overflow-hidden bg-[#040D19] text-white border-y border-white/10"
     >
-      {/* Live interactive HPC micro-node matrix background */}
-      <HpcClusterCanvas />
+      {/* Live interactive HPC micro-node matrix background (lazy-mounted near viewport) */}
+      <LazyMount className="absolute inset-0 pointer-events-none">
+        <HpcClusterCanvas />
+      </LazyMount>
 
       {/* Subtle directional gradient so left editorial text stays ultra-legible */}
       <div

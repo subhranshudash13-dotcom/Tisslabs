@@ -25,6 +25,7 @@ export function PartnersAndClients() {
                   alt={client.name}
                   width={client.width}
                   height={client.height}
+                  loading="lazy"
                   className="h-9 sm:h-10 w-auto max-w-[130px] object-contain mix-blend-multiply"
                 />
               </div>
