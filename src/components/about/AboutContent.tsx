@@ -99,7 +99,14 @@ const INDUSTRIES_SERVED = [
   { name: "Enterprise Organizations", image: "/images/about/ind-enterprise.jpg" },
 ] as const;
 
-const LEADERSHIP = [
+const LEADERSHIP: readonly {
+  id: string;
+  photo: string;
+  name: string;
+  role: string;
+  responsibility: string;
+  linkedin?: string;
+}[] = [
   {
     id: "ashish-kumar",
     photo: "/images/leadership/ashish-kumar.png",
@@ -107,6 +114,7 @@ const LEADERSHIP = [
     role: "CFO & Director",
     responsibility:
       "Financial management, strategic planning and sustainable organizational growth.",
+    linkedin: "https://www.linkedin.com/in/ashish-kumar-3b5a3016/",
   },
   {
     id: "sreeram-pa",
@@ -115,6 +123,7 @@ const LEADERSHIP = [
     role: "CEO & Director",
     responsibility:
       "Company strategic vision, business direction and technology initiatives.",
+    linkedin: "https://www.linkedin.com/in/sreerampa/",
   },
   {
     id: "souradip-banerjee",
@@ -573,34 +582,65 @@ export function AboutContent() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LEADERSHIP.map((leader) => (
+            {LEADERSHIP.map((leader, idx) => (
               <article
                 key={leader.id}
-                className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#0284C7]/45 hover:shadow-[0_18px_40px_-14px_rgba(1,49,99,0.16)] transition-all duration-300 flex flex-col"
+                className="group relative overflow-hidden rounded-sm border border-[#E2E8F0] bg-white hover:border-[#0284C7]/55 hover:shadow-[0_18px_40px_-16px_rgba(1,49,99,0.18)] transition-all duration-300 flex flex-col"
               >
-                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-gradient-to-br from-[#013163] via-[#0A2540] to-[#00527A]">
-                  <Image
-                    src={leader.photo}
-                    alt={`${leader.name} — ${leader.role}`}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                  <div
+                {/* Hover top accent hairline */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-0 z-10 h-[2px] bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
+                />
+
+                {/* Clean light portrait showcase with large circular photo */}
+                <div className="relative bg-[#F6F9FC] border-b border-[#E2E8F0] px-6 pt-8 pb-7 flex items-center justify-center">
+                  <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/75 via-transparent to-transparent"
-                  />
+                    className="absolute top-3.5 right-4 font-mono text-[10.5px] font-medium text-slate-400"
+                  >
+                    0{idx + 1}
+                  </span>
+                  <div className="rounded-full p-1 bg-white ring-1 ring-[#CBD5E1] group-hover:ring-[#0284C7]/60 shadow-[0_12px_28px_-12px_rgba(1,49,99,0.28)] transition-all duration-300">
+                    <Image
+                      src={leader.photo}
+                      alt={`${leader.name} — ${leader.role}`}
+                      width={176}
+                      height={176}
+                      className="h-[176px] w-[176px] rounded-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <h3 className="font-display text-[18px] font-bold tracking-[-0.015em] text-[#0A2540]">
+
+                {/* Executive bio block */}
+                <div className="p-5 flex-1 flex flex-col items-center text-center">
+                  <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-[#0A2540]">
                     {leader.name}
                   </h3>
-                  <p className="mt-0.5 text-[13px] font-semibold text-[#0284C7]">
+                  <p className="mt-1 font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0284C7]">
                     {leader.role}
                   </p>
-                  <p className="mt-2.5 text-[13.5px] leading-[1.52] text-[#475569]">
+                  <p className="mt-3 pt-3 border-t border-[#F1F5F9] text-[13.5px] leading-[1.58] text-[#475569] flex-1">
                     {leader.responsibility}
                   </p>
+                  {leader.linkedin && (
+                    <a
+                      href={leader.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${leader.name} on LinkedIn`}
+                      className="mt-4 inline-flex items-center gap-1.5 rounded-sm border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[12px] font-medium text-[#0A2540] hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-colors"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        className="h-3.5 w-3.5 fill-current"
+                      >
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                      </svg>
+                      <span>LinkedIn</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
