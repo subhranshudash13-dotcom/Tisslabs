@@ -67,7 +67,7 @@ const HELP_CARDS: {
     description:
       "Access technical articles, implementation guides, troubleshooting resources and case studies.",
     icon: BookOpen,
-    href: "/#resources",
+    href: "/resources",
     cta: "Visit Resource Center",
   },
 ];
@@ -1211,7 +1211,7 @@ export function CustomerSupportContent() {
               </p>
             </div>
             <Link
-              href="/#resources"
+              href="/resources"
               className="group shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
             >
               <span>Visit Resource Center</span>
@@ -1226,7 +1226,7 @@ export function CustomerSupportContent() {
             {RESOURCE_CARDS.map((res) => (
               <Link
                 key={res.title}
-                href="/#resources"
+                href="/resources"
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_18px_46px_-24px_rgba(10,37,64,0.16)] hover:border-[#0284C7]/55 hover:-translate-y-1 hover:shadow-[0_24px_56px_-22px_rgba(1,49,99,0.24)] transition-all duration-300"
               >
                 {/* Sliding brand gradient top bar */}

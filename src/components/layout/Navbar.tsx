@@ -100,7 +100,7 @@ const SUPPORT_MENU = [
   {
     title: "Knowledge Base",
     desc: "Technical guides, insights and FAQs",
-    href: "/customer-support#faqs",
+    href: "/resources?tab=guides",
   },
   {
     title: "Customer Login",
@@ -483,11 +483,19 @@ export function Navbar() {
                   </button>
 
                   <Link
-                    href="/#success-story"
+                    href="/resources?tab=case-studies"
                     onClick={closeDrawer}
                     className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                   >
                     Case Studies
+                  </Link>
+
+                  <Link
+                    href="/resources"
+                    onClick={closeDrawer}
+                    className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
+                  >
+                    Resource Centre
                   </Link>
 
                   <Link
