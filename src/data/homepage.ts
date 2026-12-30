@@ -393,11 +393,11 @@ export const RECENT_RESOURCES = [
 
 export const FOOTER_COLUMNS = {
   company: [
-    { label: "About TIS Labs", href: "#credibility" },
-    { label: "Why TIS Labs", href: "#credibility" },
-    { label: "Leadership", href: "#credibility" },
-    { label: "Our Delivery Approach", href: "#delivery-model" },
-    { label: "Our Ecosystem", href: "#ecosystem" },
+    { label: "About TIS Labs", href: "/about" },
+    { label: "Why TIS Labs", href: "/about" },
+    { label: "Leadership", href: "/about#leadership" },
+    { label: "Our Delivery Approach", href: "/#delivery-model" },
+    { label: "Our Ecosystem", href: "/#ecosystem" },
     { label: "Careers", href: "#contact" },
     { label: "Contact Us", href: "#contact" },
   ],
@@ -413,7 +413,7 @@ export const FOOTER_COLUMNS = {
     { label: "Automation & Observability", href: "#services" },
     { label: "Enterprise Applications & Integration", href: "#services" },
     { label: "Managed Services, Support & Enablement", href: "#services" },
-    { label: "View All Services", href: "#services", emphasize: true },
+    { label: "View All Services", href: "/services", emphasize: true },
   ],
   industries: [
     { label: "Government & Public Sector", href: "#industries" },

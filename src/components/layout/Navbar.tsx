@@ -21,26 +21,40 @@ import { cn } from "@/lib/utils";
 
 type DrawerPanel = "services" | "solutions" | "security" | "support" | null;
 
+const SERVICE_ANCHORS: Record<string, string> = {
+  security: "security-compliance",
+  linux: "linux-enterprise-systems",
+  virtualization: "virtualization-cloud",
+  "cloud-native": "cloud-native-containers",
+  "hpc-ai": "hpc-ai-infrastructure",
+  storage: "enterprise-storage",
+  network: "network-connectivity",
+  database: "database-data-platforms",
+  automation: "automation-observability",
+  "enterprise-apps": "enterprise-applications",
+  "managed-services": "managed-services",
+};
+
 const SOLUTIONS_MENU = [
   {
     title: "Connected Infrastructure Ecosystem",
     desc: "How all 11 domains unify into one resilient architecture",
-    href: "#ecosystem",
+    href: "/#ecosystem",
   },
   {
     title: "5-Stage Delivery Model",
     desc: "Understand, Architect, Build, Manage and Optimize",
-    href: "#delivery-model",
+    href: "/#delivery-model",
   },
   {
     title: "HPC & AI Infrastructure",
     desc: "1,300-node, 11 PF mission-critical computing",
-    href: "#success-story",
+    href: "/#success-story",
   },
   {
     title: "Industries",
     desc: "Research, Government, Enterprise, Manufacturing, BFSI & Healthcare",
-    href: "#industries",
+    href: "/#industries",
   },
 ];
 
@@ -48,22 +62,22 @@ const SECURITY_MENU = [
   {
     title: "Security Assessments & VAPT",
     desc: "Comprehensive vulnerability testing and remediation",
-    href: "#service-security",
+    href: "/services#security-compliance",
   },
   {
     title: "Infrastructure Hardening",
     desc: "Linux, cloud and network baseline security controls",
-    href: "#service-security",
+    href: "/services#security-compliance",
   },
   {
     title: "Zero-Trust & Compliance",
     desc: "Identity controls, segmentation and audit readiness",
-    href: "#service-security",
+    href: "/services#security-compliance",
   },
   {
     title: "Proactive Security Operations",
     desc: "Continuous monitoring and incident response",
-    href: "#service-managed-services",
+    href: "/services#managed-services",
   },
 ];
 
@@ -71,27 +85,27 @@ const SUPPORT_MENU = [
   {
     title: "Customer Support",
     desc: "Dedicated 24×7 enterprise support desk",
-    href: "#contact",
+    href: "/#contact",
   },
   {
     title: "Submit a Support Ticket",
     desc: "Log incidents or technical service requests",
-    href: "#contact",
+    href: "/#contact",
   },
   {
     title: "Support Escalation",
     desc: "Priority escalation matrix and SLA guidance",
-    href: "#contact",
+    href: "/#contact",
   },
   {
     title: "Knowledge Base",
     desc: "Technical guides, insights and FAQs",
-    href: "#resources",
+    href: "/#resources",
   },
   {
     title: "Customer Login",
     desc: "Access your managed services portal",
-    href: "#contact",
+    href: "/#contact",
   },
 ];
 
@@ -202,7 +216,7 @@ export function Navbar() {
             </button>
 
             <Link
-              href="#top"
+              href="/"
               aria-label="TIS Labs Home"
               className="flex items-center shrink-0"
             >
@@ -379,7 +393,7 @@ export function Navbar() {
               <div className="w-full lg:w-[320px] shrink-0 flex flex-col h-full bg-white px-6 py-7">
                 {/* Drawer Header: Logo + X */}
                 <div className="flex items-center justify-between mb-7 px-1">
-                  <Link href="#top" onClick={closeDrawer} className="flex items-center gap-2">
+                  <Link href="/" onClick={closeDrawer} className="flex items-center gap-2">
                     <TisLogo variant="color" layout="horizontal" size="sm" />
                   </Link>
                   <button
@@ -395,7 +409,7 @@ export function Navbar() {
                 {/* Drawer Items matching uploaded wireframe exactly */}
                 <nav className="flex-1 overflow-y-auto flex flex-col">
                   <Link
-                    href="#top"
+                    href="/"
                     onClick={closeDrawer}
                     className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                   >
@@ -469,24 +483,32 @@ export function Navbar() {
                   </button>
 
                   <Link
-                    href="#success-story"
+                    href="/#success-story"
                     onClick={closeDrawer}
                     className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                   >
                     Case Studies
                   </Link>
 
+                  <Link
+                    href="/about"
+                    onClick={closeDrawer}
+                    className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
+                  >
+                    About Us
+                  </Link>
+
                   <div className="h-7 shrink-0" />
 
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     onClick={closeDrawer}
                     className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                   >
                     Careers
                   </Link>
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     onClick={closeDrawer}
                     className="flex items-center rounded-lg px-2.5 py-2.5 text-[15px] text-[#334155] hover:text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                   >
@@ -505,7 +527,7 @@ export function Navbar() {
                           All 11 Service Categories
                         </h3>
                         <Link
-                          href="#services"
+                          href="/services"
                           onClick={closeDrawer}
                           className="text-xs font-medium text-[#0284C7] hover:text-[#013163] inline-flex items-center gap-1"
                         >
@@ -516,7 +538,7 @@ export function Navbar() {
                         {SERVICES.map((service) => (
                           <Link
                             key={service.id}
-                            href={`#service-${service.id}`}
+                            href={`/services#${SERVICE_ANCHORS[service.id] ?? service.id}`}
                             onClick={closeDrawer}
                             className="group flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white transition-colors"
                           >
