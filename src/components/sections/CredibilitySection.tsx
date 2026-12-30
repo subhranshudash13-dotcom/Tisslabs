@@ -18,7 +18,7 @@ export function CredibilitySection() {
   return (
     <section
       id="credibility"
-      className="relative bg-white border-b border-[#E2E8F0] overflow-hidden"
+      className="relative bg-white overflow-hidden"
     >
       {/* Full-width upper band: animation floats freely across the entire canvas */}
       <div className="relative overflow-hidden min-h-[480px] sm:min-h-[515px] lg:min-h-[540px] flex items-center">
@@ -80,7 +80,7 @@ export function CredibilitySection() {
       </div>
 
       {/* 4-Column Hairline Stats Bar */}
-      <div className="border-t border-[#E2E8F0] bg-white">
+      <div className="border-y border-[#64748B]/70 bg-white">
         <div className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-4">
           {CREDIBILITY_STATS.map((stat, idx) => {
             const isActive = idx === activeIdx;

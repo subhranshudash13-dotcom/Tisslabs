@@ -3,7 +3,7 @@ import { CLIENT_LOGOS } from "@/data/homepage";
 
 export function PartnersAndClients() {
   return (
-    <section className="relative bg-white border-b border-[#E2E8F0] overflow-hidden">
+    <section className="relative bg-white border-y border-[#94A3B8]/60 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-5 md:py-6">
         <p className="text-center font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-[#013163] mb-4">
           Trusted by mission-critical enterprises &amp; research leaders

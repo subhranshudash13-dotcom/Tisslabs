@@ -87,7 +87,7 @@ export function ServicesSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`group relative overflow-hidden rounded-2xl border border-[#013163]/20 bg-[#0A2540] min-h-[215px] sm:min-h-[230px] flex flex-col justify-end scroll-mt-24 hover:shadow-[0_18px_40px_-14px_rgba(1,49,99,0.34)] transition-shadow duration-500 ${extraClass}`}
+        className={`group relative overflow-hidden rounded-md border border-[#013163]/20 bg-[#0A2540] min-h-[215px] sm:min-h-[230px] flex flex-col justify-end scroll-mt-24 hover:shadow-[0_18px_40px_-14px_rgba(1,49,99,0.34)] transition-shadow duration-500 ${extraClass}`}
       >
         <Image
           src={img.src}
@@ -141,7 +141,7 @@ export function ServicesSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className={`group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white hover:border-[#0284C7]/45 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-14px_rgba(10,37,64,0.12)] transition-all duration-300 scroll-mt-24 ${extraClass}`}
+        className={`group flex flex-col overflow-hidden rounded-md border border-[#E2E8F0] bg-white hover:border-[#0284C7]/45 hover:-translate-y-0.5 hover:shadow-[0_16px_38px_-14px_rgba(10,37,64,0.12)] transition-all duration-300 scroll-mt-24 ${extraClass}`}
       >
         <div className="relative h-[120px] sm:h-[130px] w-full overflow-hidden bg-[#0A2540]">
           <Image
@@ -261,7 +261,7 @@ export function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="group md:col-span-2 lg:col-span-3 relative overflow-hidden rounded-2xl border border-[#013163]/40 bg-[#0A2540] min-h-[220px] sm:min-h-[245px] flex items-center scroll-mt-24 hover:shadow-[0_24px_56px_-18px_rgba(1,49,99,0.5)] transition-shadow duration-500"
+              className="group md:col-span-2 lg:col-span-3 relative overflow-hidden rounded-md border border-[#013163]/40 bg-[#0A2540] min-h-[220px] sm:min-h-[245px] flex items-center scroll-mt-24 hover:shadow-[0_24px_56px_-18px_rgba(1,49,99,0.5)] transition-shadow duration-500"
             >
               {/* Full-bleed background photography */}
               <Image

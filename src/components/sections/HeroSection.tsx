@@ -18,10 +18,10 @@ const PARTNER_LOGOS = [
   {
     id: "dell-emc",
     name: "Dell EMC",
-    src: "/images/partners/dell.png",
-    width: 140,
-    height: 48,
-    className: "h-10 sm:h-11 w-auto",
+    src: "/images/partners/dell-emc.svg",
+    width: 196,
+    height: 36,
+    className: "h-7 sm:h-8 w-auto",
   },
   {
     id: "lenovo",
@@ -73,7 +73,7 @@ export function HeroSection() {
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-[900px]"
         >
-          <h1 className="text-[30px] sm:text-[42px] lg:text-[50px] xl:text-[54px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0A2540]">
+          <h1 className="text-[26.5px] sm:text-[38.5px] lg:text-[46.5px] xl:text-[50.5px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0A2540]">
             Design, deploy and manage the intelligent IT infrastructure{" "}
             <span className="text-[#475569]/80 font-normal">
               that powers tomorrow&apos;s breakthroughs and drives enterprise
@@ -85,7 +85,7 @@ export function HeroSection() {
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
+              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[13px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
             >
               <span>Book a Consultation</span>
               <ArrowRight
@@ -96,7 +96,7 @@ export function HeroSection() {
 
             <Link
               href="#services"
-              className="group inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-6 py-3 text-[15px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
+              className="group inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-6 py-3 text-[13px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
             >
               <span>Explore Our Services</span>
               <ArrowRight
