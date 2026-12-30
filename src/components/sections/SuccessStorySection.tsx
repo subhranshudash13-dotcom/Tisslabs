@@ -88,7 +88,7 @@ export function SuccessStorySection() {
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
               <Link
-                href="#contact"
+                href="/contact-us#contact-form"
                 className="group inline-flex items-center gap-2.5 bg-white px-6 py-3.5 text-[14px] font-medium text-[#040D19] hover:bg-[#E2E8F0] transition-colors"
               >
                 <span>Explore the Success Story</span>

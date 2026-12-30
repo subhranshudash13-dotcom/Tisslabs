@@ -20,7 +20,7 @@ const RESOURCES = [
       "Architecting Petascale HPC Clusters for Research & Mission-Critical Workloads",
     excerpt:
       "Key engineering trade-offs across high-speed interconnects, parallel storage tiers and Slurm scheduling at 1,000+ node scale.",
-    href: "#contact",
+    href: "/customer-support#faqs",
     accent: "#0284C7",
   },
   {
@@ -34,7 +34,7 @@ const RESOURCES = [
       "Zero-Downtime Enterprise Linux Modernization & Lifecycle Governance",
     excerpt:
       "Practical migration blueprints, automated patch compliance and kernel lifecycle strategies for large enterprise Linux estates.",
-    href: "#contact",
+    href: "/customer-support#faqs",
     accent: "#31337C",
   },
   {
@@ -48,7 +48,7 @@ const RESOURCES = [
       "Strengthening Hybrid Infrastructure Resilience Through Continuous VAPT",
     excerpt:
       "Moving past periodic audits toward proactive vulnerability testing across cloud, network and on-premises infrastructure.",
-    href: "#contact",
+    href: "/customer-support#faqs",
     accent: "#00527A",
   },
 ];

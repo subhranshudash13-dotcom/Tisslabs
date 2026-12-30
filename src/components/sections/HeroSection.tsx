@@ -84,7 +84,7 @@ export function HeroSection() {
           {/* CTA Buttons */}
           <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
             <Link
-              href="#contact"
+              href="/contact-us#contact-form"
               className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[13px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
             >
               <span>Book a Consultation</span>
@@ -95,7 +95,7 @@ export function HeroSection() {
             </Link>
 
             <Link
-              href="#services"
+              href="/services"
               className="group inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-6 py-3 text-[13px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
             >
               <span>Explore Our Services</span>
@@ -112,7 +112,7 @@ export function HeroSection() {
       <div id="partners" className="relative z-20 w-full">
         <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 pt-4 pb-6 sm:pb-7">
           <p className="text-center font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-[#013163] mb-4 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
-            Built on technology you can trust
+            Our Partners
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-6 gap-x-10">
             {PARTNER_LOGOS.map((partner) => (

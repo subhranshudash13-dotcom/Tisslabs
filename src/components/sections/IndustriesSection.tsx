@@ -174,7 +174,7 @@ export function IndustriesSection() {
           </div>
 
           <Link
-            href="#contact"
+            href="/contact-us#contact-form"
             className="group shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
           >
             <span>Explore Industries</span>
@@ -266,7 +266,7 @@ export function IndustriesSection() {
 
             <div className="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-4">
               <Link
-                href="#contact"
+                href="/contact-us#contact-form"
                 className="group inline-flex items-center gap-2 text-[14px] font-medium text-[#00D4FF] hover:text-white transition-colors"
               >
                 <span>Discuss Your Sector</span>
