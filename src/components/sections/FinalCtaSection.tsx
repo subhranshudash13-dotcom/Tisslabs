@@ -60,7 +60,7 @@ export function FinalCtaSection() {
           <div className="lg:col-span-4 lg:flex lg:flex-col lg:items-end">
             <div className="flex flex-wrap lg:flex-col gap-3 w-full sm:w-auto lg:w-[240px]">
               <Link
-                href="#contact"
+                href="/contact-us#contact-form"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-[14.5px] font-medium text-[#040D19] hover:bg-[#E2E8F0] transition-colors shadow-xl"
               >
                 <span>Book a Consultation</span>
@@ -70,7 +70,7 @@ export function FinalCtaSection() {
                 />
               </Link>
               <Link
-                href="#contact"
+                href="/contact-us#contact-form"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/[0.08] backdrop-blur-md px-7 py-3.5 text-[14.5px] font-medium text-white hover:bg-white/18 transition-colors"
               >
                 <span>Contact Us</span>

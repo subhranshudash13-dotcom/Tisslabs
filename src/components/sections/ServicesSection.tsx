@@ -113,7 +113,7 @@ export function ServicesSection() {
               {service.description}
             </p>
             <Link
-              href="#contact"
+              href="/services"
               className="mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-white hover:text-[#00D4FF] transition-colors"
             >
               Learn More
@@ -163,7 +163,7 @@ export function ServicesSection() {
             </p>
           </div>
           <Link
-            href="#contact"
+            href="/services"
             className="mt-3.5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#0284C7] hover:text-[#013163] transition-colors"
           >
             Learn More
@@ -219,7 +219,7 @@ export function ServicesSection() {
             </div>
 
             <Link
-              href="#contact"
+              href="/services"
               className="group shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all self-start lg:self-end"
             >
               <span>Explore All Services</span>
@@ -298,7 +298,7 @@ export function ServicesSection() {
                     {managedService.description}
                   </p>
                   <Link
-                    href="#contact"
+                    href="/services#managed-services"
                     className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
                   >
                     <span>Learn More</span>

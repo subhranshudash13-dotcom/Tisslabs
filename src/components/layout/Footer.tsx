@@ -68,7 +68,7 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
-              href="#contact"
+              href="/contact-us#contact-form"
               className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-sm font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
             >
               <span>Book a Consultation</span>
@@ -96,10 +96,10 @@ export function Footer() {
             <span>
               © 2026 {COMPANY_INFO.legalName} ({COMPANY_INFO.domain}). All rights reserved.
             </span>
-            <Link href="#top" className="hover:text-white transition-colors">
+            <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
-            <Link href="#top" className="hover:text-white transition-colors">
+            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms &amp; Conditions
             </Link>
           </div>
@@ -111,7 +111,13 @@ export function Footer() {
             {COMPANY_INFO.socialChannels.map((channel) => (
               <Link
                 key={channel}
-                href="#contact"
+                href={
+                  channel === "LinkedIn"
+                    ? "https://www.linkedin.com/company/tislabs/"
+                    : "/contact-us"
+                }
+                target={channel === "LinkedIn" ? "_blank" : undefined}
+                rel={channel === "LinkedIn" ? "noopener noreferrer" : undefined}
                 className="rounded-full border border-white/15 px-3.5 py-1 text-xs text-slate-300 hover:border-[#00D4FF]/60 hover:text-white transition-colors"
               >
                 {channel}
