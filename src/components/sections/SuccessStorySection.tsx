@@ -5,7 +5,7 @@ export function SuccessStorySection() {
   return (
     <section
       id="success-story"
-      className="bg-[#F6F9FC] border-y border-[#E2E8F0] py-20 md:py-28"
+      className="bg-[#F6F9FC] border-y border-[#E2E8F0] py-14 md:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
         <div className="relative overflow-hidden rounded-3xl tis-cta-mesh border border-white/10 p-8 md:p-12 lg:p-14 text-white shadow-[0_24px_60px_-16px_rgba(1,49,99,0.38)]">
@@ -14,12 +14,12 @@ export function SuccessStorySection() {
           <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/35 bg-white/8 px-3.5 py-1">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#00D4FF]">
+                <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#00D4FF]">
                   Featured Project — High Performance Computing
                 </span>
               </div>
 
-              <h2 className="text-[30px] md:text-[38px] font-semibold leading-[1.15] tracking-[-0.02em] text-white">
+              <h2 className="text-[32px] md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-white">
                 When complex challenges demand extraordinary computing.
               </h2>
 

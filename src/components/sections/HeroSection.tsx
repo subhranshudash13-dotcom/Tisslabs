@@ -4,81 +4,134 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { HeroWaveCanvas } from "@/components/sections/HeroWaveCanvas";
+
+const PARTNER_LOGOS = [
+  {
+    id: "hpe",
+    name: "HPE",
+    src: "/images/partners/hpe.svg",
+    width: 140,
+    height: 40,
+    className: "h-7 sm:h-8 w-auto",
+  },
+  {
+    id: "dell-emc",
+    name: "Dell EMC",
+    src: "/images/partners/dell.png",
+    width: 140,
+    height: 48,
+    className: "h-10 sm:h-11 w-auto",
+  },
+  {
+    id: "lenovo",
+    name: "Lenovo",
+    src: "/images/partners/lenovo.svg",
+    width: 150,
+    height: 44,
+    className: "h-8 sm:h-9 w-auto",
+  },
+  {
+    id: "red-hat",
+    name: "Red Hat",
+    src: "/images/partners/redhat.svg",
+    width: 156,
+    height: 44,
+    className: "h-8 sm:h-9 w-auto",
+  },
+] as const;
 
 /**
- * Picture-perfect TIS Labs Hero Section matching the exact uploaded reference composition:
- * - Full-bleed clean white & diagonal brand-blue stripe background artwork (/images/hero-bg.jpg)
- * - No graph or floating card on the right — clean breathing room over the artwork
- * - Subtle pill eyebrow, bold #0A2540 two-line headline, royal-blue supporting copy block
- * - Solid dark navy pill primary CTA + clean underlined secondary arrow link
+ * TIS Labs Hero Section — Stripe-inspired minimal layout on pure white canvas
+ * with horizontal brand-palette flowing silk ribbon animation and partner logos
+ * floating directly over the wave.
  */
 export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative mt-16 w-full overflow-hidden bg-white min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex items-center"
+      className="relative mt-16 w-full overflow-hidden bg-white border-b border-[#E2E8F0] min-h-[460px] lg:min-h-[calc(100svh-12.5rem)] lg:max-h-[760px] flex flex-col justify-between"
     >
-      {/* Exact uploaded Stripe-style diagonal blue background artwork — toned & compact on the right */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-y-0 right-0 w-[75%] sm:w-[62%] lg:w-[48%] overflow-hidden"
-      >
-        <Image
-          src="/images/hero-bg.jpg"
-          alt=""
-          fill
-          priority
-          quality={95}
-          className="object-cover object-right-top opacity-85"
-        />
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-white via-white/80 to-transparent" />
-      </div>
+      {/* Horizontal Stripe-inspired brand-colored flowing silk ribbon animation */}
+      <HeroWaveCanvas />
 
-      {/* Soft bottom fade into pure white so it meets the partner strip seamlessly */}
+      {/* Soft top-left white veil to guarantee effortless headline contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 58% at 22% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.56) 52%, rgba(255,255,255,0) 100%)",
+        }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-12 py-16 md:py-20">
+      {/* Primary Hero Content */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 pt-10 sm:pt-12 lg:pt-14 pb-8">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[680px]"
+          className="max-w-[900px]"
         >
-          {/* Bold Two-Line Primary Headline */}
-          <h1 className="text-[42px] sm:text-[54px] lg:text-[62px] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A2540]">
-            Enterprise infrastructure
-            <br />
-            built for what&apos;s next.
+          <h1 className="text-[30px] sm:text-[42px] lg:text-[50px] xl:text-[54px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0A2540]">
+            Design, deploy and manage the intelligent IT infrastructure{" "}
+            <span className="text-[#475569]/80 font-normal">
+              that powers tomorrow&apos;s breakthroughs and drives enterprise
+              innovation.
+            </span>
           </h1>
 
-          {/* Signature Blue Supporting Statement */}
-          <p className="mt-6 text-[22px] sm:text-[26px] lg:text-[29px] font-normal leading-[1.3] tracking-[-0.02em] text-[#0148A6] max-w-[620px]">
-            Design, deploy and manage the intelligent IT infrastructure that
-            powers tomorrow&apos;s breakthroughs and drives enterprise innovation.
-          </p>
-
-          {/* Dual CTAs matching exact reference */}
-          <div className="mt-9 flex flex-wrap items-center gap-6">
+          {/* CTA Buttons */}
+          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
             <Link
               href="#contact"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#0A2540] px-7 py-3.5 text-[14.5px] font-medium text-white hover:bg-[#013163] transition-colors shadow-[0_8px_22px_-8px_rgba(10,37,64,0.45)]"
+              className="group inline-flex items-center gap-2 rounded-lg bg-[#0284C7] px-6 py-3 text-[15px] font-medium text-white hover:bg-[#013163] transition-colors shadow-[0_8px_20px_-8px_rgba(2,132,199,0.5)]"
             >
-              <span>Book an Appointment</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <span>Book a Consultation</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
             </Link>
 
             <Link
               href="#services"
-              className="group inline-flex items-center gap-2 pb-1 border-b border-[#0A2540]/70 text-[14.5px] font-medium text-[#0A2540] hover:text-[#0284C7] hover:border-[#0284C7] transition-colors"
+              className="group inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-6 py-3 text-[15px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
             >
               <span>Explore Our Services</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
             </Link>
           </div>
         </motion.div>
+      </div>
+
+      {/* Technology Partner Logos floating directly over the wave animation */}
+      <div id="partners" className="relative z-20 w-full">
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 pt-4 pb-6 sm:pb-7">
+          <p className="text-center font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-[#013163] mb-4 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
+            Built on technology you can trust
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-6 gap-x-10">
+            {PARTNER_LOGOS.map((partner) => (
+              <div
+                key={partner.id}
+                className="flex items-center justify-center transition-transform hover:scale-[1.04]"
+              >
+                <Image
+                  src={partner.src}
+                  alt={partner.name}
+                  width={partner.width}
+                  height={partner.height}
+                  unoptimized={partner.src.endsWith(".svg")}
+                  className={`object-contain drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)] ${partner.className}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

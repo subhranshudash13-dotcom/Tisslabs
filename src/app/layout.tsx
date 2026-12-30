@@ -19,10 +19,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "TIS Labs — Enterprise IT Infrastructure, HPC & AI",
   description:
-    "TIS Labs Pvt. Ltd. designs, deploys and manages enterprise IT infrastructure, Linux, High Performance Computing (HPC), AI/GenAI platforms, Cloud, Cybersecurity, and 24x7 Managed Services. Simplify The Complex.",
-  icons: {
-    icon: "/images/tislabs-logo.webp",
-  },
+    "TIS Labs Pvt. Ltd. is a specialized enterprise IT infrastructure company headquartered in Kolkata with a PAN India presence. Backed by 135+ certified engineers, we deliver Linux, HPC, AI/GenAI, Cloud, Cybersecurity, and 24x7 Managed Services — built on our promise to Consult, Create, Commit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

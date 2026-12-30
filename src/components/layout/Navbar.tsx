@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
-  Globe,
   MessageSquare,
   PanelLeft,
   Search,
@@ -102,8 +101,16 @@ export function Navbar() {
   const [activePanel, setActivePanel] = useState<DrawerPanel>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [query, setQuery] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const searchWrapRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -171,10 +178,17 @@ export function Navbar() {
 
   return (
     <>
-      {/* Enterprise HPE-style Top Bar: Panel toggle + Logo + Search bar ONLY on left; minimal actions on right */}
-      <header className="fixed top-0 inset-x-0 z-40 h-16 bg-[#0F151D] border-b border-white/[0.08]">
-        <div className="mx-auto h-full max-w-[1440px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Left cluster: Drawer toggle + Logo + Search bar only */}
+      {/* Brand-Aligned Translucent White Sticky Top Bar (§5) */}
+      <header
+        className={cn(
+          "fixed top-0 inset-x-0 z-40 h-16 transition-colors duration-200 bg-white/85 backdrop-blur-md",
+          scrolled
+            ? "border-b border-[#E2E8F0] shadow-[0_1px_12px_-4px_rgba(10,37,64,0.08)]"
+            : "border-b border-[#E2E8F0]/70"
+        )}
+      >
+        <div className="mx-auto h-full max-w-7xl px-6 md:px-8 lg:px-12 flex items-center justify-between gap-4">
+          {/* Left cluster: Drawer toggle + Horizontal Logo + Search bar */}
           <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0">
             <button
               type="button"
@@ -183,9 +197,9 @@ export function Navbar() {
                 setDrawerOpen(true);
               }}
               aria-label="Open TIS Labs menu"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#0A2540] hover:text-[#013163] hover:bg-[#F6F9FC] transition-colors cursor-pointer"
             >
-              <PanelLeft className="h-[19px] w-[19px]" strokeWidth={1.6} />
+              <PanelLeft className="h-[19px] w-[19px]" strokeWidth={1.75} />
             </button>
 
             <Link
@@ -193,24 +207,24 @@ export function Navbar() {
               aria-label="TIS Labs Home"
               className="flex items-center shrink-0"
             >
-              <TisLogo variant="light" size="sm" priority />
+              <TisLogo variant="color" layout="horizontal" size="sm" priority />
             </Link>
 
             {/* Inline Search Bar */}
             <div
               ref={searchWrapRef}
-              className="relative flex-1 max-w-[360px] hidden sm:block ml-1"
+              className="relative flex-1 max-w-[320px] hidden sm:block ml-1"
             >
               <div
                 className={cn(
-                  "flex items-center gap-2.5 h-9 rounded-md border px-3 transition-colors",
+                  "flex items-center gap-2.5 h-9 rounded-lg border px-3 transition-colors",
                   searchFocused
-                    ? "border-[#00D4FF]/60 bg-[#151E29]"
-                    : "border-white/[0.14] bg-white/[0.03] hover:border-white/[0.24]"
+                    ? "border-[#0284C7] bg-white ring-2 ring-[#0284C7]/15"
+                    : "border-[#E2E8F0] bg-[#F6F9FC]/90 hover:border-[#0284C7]/45"
                 )}
               >
                 <Search
-                  className="h-4 w-4 text-slate-400 shrink-0"
+                  className="h-4 w-4 text-[#475569] shrink-0"
                   strokeWidth={1.75}
                 />
                 <input
@@ -219,18 +233,18 @@ export function Navbar() {
                   value={query}
                   onFocus={() => setSearchFocused(true)}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search"
+                  placeholder="Search services, industries..."
                   aria-label="Search TIS Labs"
-                  className="w-full bg-transparent text-[13.5px] text-white placeholder:text-slate-400 focus:outline-none"
+                  className="w-full bg-transparent text-[13.5px] text-[#0A2540] placeholder:text-[#475569]/75 focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="text-slate-400 hover:text-white cursor-pointer"
+                    className="text-[#475569] hover:text-[#0A2540] cursor-pointer"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-3.5 w-3.5" strokeWidth={1.75} />
                   </button>
                 )}
               </div>
@@ -243,11 +257,11 @@ export function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.15 }}
-                    className="absolute top-[calc(100%+8px)] left-0 right-0 min-w-[340px] rounded-xl bg-white border border-[#E2E8F0] shadow-[0_20px_50px_-12px_rgba(10,37,64,0.3)] p-3 max-h-[65vh] overflow-y-auto"
+                    className="absolute top-[calc(100%+8px)] left-0 right-0 min-w-[340px] rounded-2xl bg-white border border-[#E2E8F0] shadow-[0_20px_50px_-12px_rgba(10,37,64,0.2)] p-3 max-h-[65vh] overflow-y-auto"
                   >
                     {searchResults.services.length > 0 && (
                       <div className="mb-2">
-                        <p className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                        <p className="px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569]">
                           Services
                         </p>
                         {searchResults.services.map((s) => (
@@ -268,7 +282,7 @@ export function Navbar() {
                     )}
                     {searchResults.industries.length > 0 && (
                       <div className="mb-2">
-                        <p className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                        <p className="px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569]">
                           Industries
                         </p>
                         {searchResults.industries.map((i) => (
@@ -285,7 +299,7 @@ export function Navbar() {
                     )}
                     {searchResults.resources.length > 0 && (
                       <div>
-                        <p className="px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-[0.08em] text-[#64748B]">
+                        <p className="px-2.5 py-1 text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569]">
                           Resources
                         </p>
                         {searchResults.resources.map((r) => (
@@ -303,7 +317,7 @@ export function Navbar() {
                     {searchResults.services.length === 0 &&
                       searchResults.industries.length === 0 &&
                       searchResults.resources.length === 0 && (
-                        <p className="py-5 text-center text-xs text-[#64748B]">
+                        <p className="py-5 text-center text-xs text-[#475569]">
                           No results for &ldquo;{query}&rdquo;
                         </p>
                       )}
@@ -313,33 +327,25 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Right cluster: Contact Us + Book an Appointment pill + Globe */}
+          {/* Right cluster: Contact Us + Book a Consultation pill + Globe */}
           <div className="flex items-center gap-2 sm:gap-5 shrink-0">
             <Link
               href="#contact"
-              className="hidden md:inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-200 hover:text-white transition-colors"
+              className="hidden md:inline-flex items-center gap-2 text-[13.5px] font-medium text-[#334155] hover:text-[#013163] transition-colors"
             >
               <span>Contact Us</span>
             </Link>
 
             <Link
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#0F151D] hover:bg-slate-100 transition-colors whitespace-nowrap"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-white hover:bg-[#013163] transition-colors whitespace-nowrap"
             >
               <MessageSquare
                 className="h-3.5 w-3.5 hidden sm:block"
-                strokeWidth={2}
+                strokeWidth={1.75}
               />
-              <span>Book an Appointment</span>
+              <span>Book a Consultation</span>
             </Link>
-
-            <button
-              type="button"
-              aria-label="Region"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
-            >
-              <Globe className="h-[17px] w-[17px]" strokeWidth={1.6} />
-            </button>
           </div>
         </div>
       </header>
@@ -375,7 +381,7 @@ export function Navbar() {
                 {/* Drawer Header: Logo + X */}
                 <div className="flex items-center justify-between mb-7 px-1">
                   <Link href="#top" onClick={closeDrawer} className="flex items-center gap-2">
-                    <TisLogo variant="color" size="sm" />
+                    <TisLogo variant="color" layout="horizontal" size="sm" />
                   </Link>
                   <button
                     type="button"

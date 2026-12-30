@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { TisLogo } from "@/components/brand/TisLogo";
-import { FOOTER_COLUMNS } from "@/data/homepage";
+import { COMPANY_INFO, FOOTER_COLUMNS } from "@/data/homepage";
 
 function FooterColumn({
   title,
@@ -16,7 +16,7 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#00D4FF] mb-4">
+      <h3 className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#00D4FF] mb-4">
         {title}
       </h3>
       <ul className="space-y-2.5">
@@ -31,7 +31,9 @@ function FooterColumn({
               }
             >
               <span>{item.label}</span>
-              {item.emphasize && <ArrowRight className="h-3.5 w-3.5" />}
+              {item.emphasize && (
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+              )}
             </Link>
           </li>
         ))}
@@ -44,26 +46,39 @@ export function Footer() {
   return (
     <footer className="bg-[#0A2540] text-white border-t border-white/10">
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 pt-16 pb-12">
-        {/* Top Row: Brand intro + CTA */}
+        {/* Top Row: Official Inverted Horizontal Logo + Standard Boilerplate + CTA */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-12 border-b border-white/12">
-          <div className="max-w-md space-y-4">
-            <TisLogo variant="light" size="md" />
+          <div className="max-w-xl space-y-4">
+            <TisLogo variant="light" layout="horizontal" size="md" />
             <p className="text-sm text-slate-300/90 leading-relaxed">
-              Enterprise IT infrastructure, high-performance computing, AI and
-              technology services engineered to support your most demanding
-              workloads.
+              {COMPANY_INFO.boilerplate}
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">
-              Simplify The Complex · Consult · Create · Commit
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin
+                  className="h-3.5 w-3.5 text-[#00D4FF] shrink-0"
+                  strokeWidth={1.75}
+                />
+                {COMPANY_INFO.headquarters}
+              </span>
+              <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#00D4FF]">
+                {COMPANY_INFO.presence}
+              </span>
+            </div>
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-slate-400">
+              {COMPANY_INFO.promise} · {COMPANY_INFO.tagline}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-6 py-3 text-sm font-medium text-white hover:bg-[#0369A1] transition-colors"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-6 py-3 text-sm font-medium text-white hover:bg-[#00527A] transition-colors"
             >
-              <span>Book an Appointment</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <span>Book a Consultation</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
             </Link>
           </div>
         </div>
@@ -78,10 +93,12 @@ export function Footer() {
           <FooterColumn title="Customer Support" links={FOOTER_COLUMNS.support} />
         </div>
 
-        {/* Bottom Legal & Social Row */}
+        {/* Bottom Legal & Approved Social Row (§8: LinkedIn, X, YouTube) */}
         <div className="pt-8 border-t border-white/12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-            <span>© TIS Labs. All rights reserved.</span>
+            <span>
+              © 2026 {COMPANY_INFO.legalName} ({COMPANY_INFO.domain}). All rights reserved.
+            </span>
             <Link href="#top" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
@@ -91,14 +108,14 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400 mr-2">
-              Connect With Us
+            <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-slate-400 mr-2">
+              Connect
             </span>
-            {["LinkedIn", "Facebook", "Instagram", "YouTube"].map((channel) => (
+            {COMPANY_INFO.socialChannels.map((channel) => (
               <Link
                 key={channel}
                 href="#contact"
-                className="rounded-full border border-white/15 px-3 py-1 text-xs text-slate-300 hover:border-[#00D4FF]/60 hover:text-white transition-colors"
+                className="rounded-full border border-white/15 px-3.5 py-1 text-xs text-slate-300 hover:border-[#00D4FF]/60 hover:text-white transition-colors"
               >
                 {channel}
               </Link>

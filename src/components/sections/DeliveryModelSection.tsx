@@ -9,7 +9,7 @@ export function DeliveryModelSection() {
   const activeStep = DELIVERY_STEPS[activeIdx];
 
   return (
-    <section id="delivery-model" className="bg-white py-20 md:py-28">
+    <section id="delivery-model" className="bg-white py-14 md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
         <div className="max-w-3xl space-y-4 mb-14">
           <p className="font-mono text-[12px] font-bold uppercase tracking-[0.08em] text-[#0284C7]">
@@ -18,7 +18,7 @@ export function DeliveryModelSection() {
           <h2 className="text-[32px] md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#013163]">
             From the first conversation to long-term performance.
           </h2>
-          <p className="text-[17px] leading-[1.6] text-[#475569]">
+          <p className="text-[18px] leading-[1.6] text-[#475569]">
             Great infrastructure is not built in isolation. It begins with
             understanding your challenges and continues long after deployment.
           </p>

@@ -4,7 +4,7 @@ import { RECENT_RESOURCES } from "@/data/homepage";
 
 export function ResourcesSection() {
   return (
-    <section id="resources" className="bg-white py-20 md:py-28">
+    <section id="resources" className="bg-white py-14 md:py-24">
       <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl space-y-4">
@@ -14,7 +14,7 @@ export function ResourcesSection() {
             <h2 className="text-[32px] md:text-[40px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#013163]">
               Stay ahead of what&apos;s next.
             </h2>
-            <p className="text-[17px] leading-[1.6] text-[#475569]">
+            <p className="text-[18px] leading-[1.6] text-[#475569]">
               Explore the latest insights, ideas and perspectives shaping the
               future of enterprise infrastructure.
             </p>

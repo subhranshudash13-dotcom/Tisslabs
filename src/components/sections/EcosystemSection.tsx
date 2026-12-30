@@ -29,7 +29,7 @@ export function EcosystemSection() {
   return (
     <section
       id="ecosystem"
-      className="bg-[#0A2540] text-white py-20 md:py-28 relative overflow-hidden"
+      className="bg-[#0A2540] text-white py-14 md:py-24 relative overflow-hidden"
     >
       {/* Subtle dark grid & ambient cyan glow */}
       <div className="absolute inset-0 tis-grid-overlay opacity-75 pointer-events-none" />
@@ -149,7 +149,7 @@ export function EcosystemSection() {
                       "absolute -translate-x-1/2 -translate-y-1/2 z-20 flex items-center gap-2 rounded-full border px-3 py-1.5 text-left transition-all cursor-pointer whitespace-nowrap",
                       isActive
                         ? "bg-[#0284C7] border-[#00D4FF] text-white shadow-[0_0_24px_-4px_rgba(0,212,255,0.75)] scale-105"
-                        : "bg-[#0F2C4C]/95 border-white/18 text-slate-200 hover:border-[#00D4FF]/55 hover:text-white"
+                        : "bg-[#013163]/95 border-white/18 text-slate-200 hover:border-[#00D4FF]/55 hover:text-white"
                     )}
                   >
                     <ServiceIcon
@@ -250,7 +250,7 @@ export function EcosystemSection() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href={`#service-${selected.id}`}
-                    className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0369A1] transition-colors"
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#00527A] transition-colors"
                   >
                     <span>Explore Our Solutions</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

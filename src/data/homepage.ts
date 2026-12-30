@@ -235,11 +235,44 @@ export const CLIENT_LOGO_SLOTS = Array.from({ length: 12 }, (_, idx) => ({
   index: idx + 1,
 }));
 
+export const COMPANY_INFO = {
+  legalName: "TIS Labs Private Limited",
+  domain: "tislabs.in",
+  tagline: "Consult, Create, Commit",
+  promise: "Simplify The Complex",
+  headquarters:
+    "Astra Towers, Rajarhat IT Park, New Town, Kolkata – 700156",
+  presence: "PAN India Presence",
+  boilerplate:
+    "TIS Labs Pvt. Ltd. is a specialized enterprise IT infrastructure company headquartered in Kolkata with a PAN India presence. Backed by 135+ certified engineers, we deliver Linux, High Performance Computing (HPC), AI/GenAI, Cloud, Cybersecurity, and 24x7 Managed Services — built on our promise to Consult, Create, Commit.",
+  socialChannels: ["LinkedIn", "X", "YouTube"],
+} as const;
+
+export const CLIENT_LOGOS = [
+  { id: "powergrid", name: "POWERGRID", src: "/images/clients/powergrid.png", width: 194, height: 121 },
+  { id: "drdo", name: "DRDO", src: "/images/clients/drdo.webp", width: 206, height: 200 },
+  { id: "iit-kharagpur", name: "IIT Kharagpur", src: "/images/clients/iit-kharagpur.webp", width: 184, height: 200 },
+  { id: "iit-patna", name: "IIT Patna", src: "/images/clients/iit-patna.webp", width: 200, height: 200 },
+  { id: "iiser-kolkata", name: "IISER Kolkata", src: "/images/clients/iiser-kolkata.webp", width: 190, height: 200 },
+  { id: "ils", name: "Institute of Life Sciences", src: "/images/clients/ils.webp", width: 251, height: 140 },
+  { id: "nit-trichy", name: "NIT Trichy", src: "/images/clients/nit-trichy.webp", width: 203, height: 200 },
+  { id: "adelaide", name: "University of Adelaide", src: "/images/clients/adelaide.webp", width: 200, height: 200 },
+  { id: "sail", name: "SAIL", src: "/images/clients/sail.webp", width: 249, height: 200 },
+  { id: "lic", name: "LIC", src: "/images/clients/lic.webp", width: 229, height: 200 },
+  { id: "tcs", name: "Tata Consultancy Services", src: "/images/clients/tcs.png", width: 300, height: 147 },
+  { id: "deloitte", name: "Deloitte", src: "/images/clients/deloitte.webp", width: 300, height: 122 },
+  { id: "siemens", name: "Siemens", src: "/images/clients/siemens.webp", width: 300, height: 200 },
+  { id: "capgemini", name: "Capgemini", src: "/images/clients/capgemini.webp", width: 300, height: 200 },
+  { id: "samsung", name: "Samsung", src: "/images/clients/samsung.webp", width: 300, height: 158 },
+  { id: "yotta", name: "Yotta", src: "/images/clients/yotta.webp", width: 300, height: 188 },
+  { id: "crimson-cloud", name: "Crimson Cloud", src: "/images/clients/crimson-cloud.webp", width: 150, height: 150 },
+] as const;
+
 export const CREDIBILITY_STATS = [
   { value: "16+", label: "Years of industry experience" },
   { value: "1,300", label: "HPC nodes in a reported deployment" },
   { value: "11 PF", label: "Computing capacity in a reported HPC project" },
-  { value: "6+", label: "Major office locations" },
+  { value: "7+", label: "Major office locations across Asia" },
 ] as const;
 
 export const DELIVERY_STEPS = [
