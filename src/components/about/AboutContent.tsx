@@ -8,7 +8,7 @@ import { ArrowRight, Check, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const STATS = [
-  { value: "7+", label: "Years of experience" },
+  { value: "17+", label: "Years of experience" },
   { value: "135+", label: "Certified IT engineers" },
   { value: "601+", label: "Projects completed" },
   { value: "222+", label: "Clients served" },
@@ -134,17 +134,44 @@ const LEADERSHIP = [
   },
 ] as const;
 
-type RegionFilter = "ALL" | "INDIA" | "INTERNATIONAL";
+type RegionFilter = "ALL" | "INDIA" | "UAE" | "SINGAPORE";
 
 const OFFICES = [
   { city: "Kolkata", type: "Head Office · India", region: "INDIA" as const, image: "/images/offices/kolkata.jpg" },
   { city: "Bengaluru", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/bengaluru.jpg" },
   { city: "Mumbai", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/mumbai.jpg" },
   { city: "Delhi", type: "Branch Office · India", region: "INDIA" as const, image: "/images/offices/delhi.jpg" },
-  { city: "Dubai", type: "Branch Office · UAE", region: "INTERNATIONAL" as const, image: "/images/offices/dubai.jpg" },
-  { city: "Sharjah", type: "Branch Office · UAE", region: "INTERNATIONAL" as const, image: "/images/offices/sharjah.jpg" },
-  { city: "Singapore", type: "Branch Office · Singapore", region: "INTERNATIONAL" as const, image: "/images/offices/singapore.jpg" },
+  { city: "Dubai", type: "Branch Office · UAE", region: "UAE" as const, image: "/images/offices/dubai.jpg" },
+  { city: "Sharjah", type: "Branch Office · UAE", region: "UAE" as const, image: "/images/offices/sharjah.jpg" },
+  { city: "Singapore", type: "Branch Office · Singapore", region: "SINGAPORE" as const, image: "/images/offices/singapore.jpg" },
 ];
+
+const COUNTRY_MAPS = [
+  {
+    id: "INDIA" as const,
+    name: "India",
+    count: "4 Offices · HQ Kolkata",
+    maskUrl: "/images/maps/india.svg?v=2",
+    gradient: "linear-gradient(125deg, #00D4FF 0%, #0284C7 55%, #1B1C5E 100%)",
+    sizeClass: "h-[168px] w-[156px]",
+  },
+  {
+    id: "UAE" as const,
+    name: "United Arab Emirates",
+    count: "2 Offices · Dubai & Sharjah",
+    maskUrl: "/images/maps/uae.svg?v=3",
+    gradient: "linear-gradient(125deg, #00D4FF 0%, #00B4D8 48%, #31337C 100%)",
+    sizeClass: "h-[168px] w-[205px]",
+  },
+  {
+    id: "SINGAPORE" as const,
+    name: "Singapore",
+    count: "1 Office · Regional Hub",
+    maskUrl: "/images/maps/singapore.svg",
+    gradient: "linear-gradient(125deg, #0284C7 0%, #00D4FF 55%, #059669 100%)",
+    sizeClass: "h-[168px] w-[210px]",
+  },
+] as const;
 
 const WHY_CHOOSE = [
   "Experienced and certified engineering professionals",
@@ -279,7 +306,7 @@ export function AboutContent() {
 
             {/* Dual Photo Collage */}
             <div className="lg:col-span-6 grid grid-cols-12 gap-3 h-[210px] sm:h-[235px]">
-              <div className="col-span-7 relative overflow-hidden rounded-2xl bg-[#0A2540]">
+              <div className="col-span-7 relative overflow-hidden rounded-md bg-[#0A2540]">
                 <Image
                   src="/images/about/engineering-team.jpg"
                   alt="TIS Labs engineers collaborating"
@@ -288,7 +315,7 @@ export function AboutContent() {
                   className="object-cover object-center hover:scale-[1.04] transition-transform duration-700"
                 />
               </div>
-              <div className="col-span-5 relative overflow-hidden rounded-2xl bg-[#0A2540]">
+              <div className="col-span-5 relative overflow-hidden rounded-md bg-[#0A2540]">
                 <Image
                   src="/images/about/who-datacenter.jpg"
                   alt="Enterprise data center racks"
@@ -300,94 +327,70 @@ export function AboutContent() {
             </div>
           </div>
 
-          {/* Vision & Mission — Compact Full-Bleed Image Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <article className="group relative overflow-hidden rounded-2xl min-h-[195px] flex items-end bg-[#0A2540]">
-              <Image
-                src="/images/about/vision-horizon.jpg"
-                alt="Global connected horizon representing TIS Labs vision"
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-              />
+          {/* Vision & Mission — Crisp Dark Architectural Diptych (breaks photo repetition) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 rounded-md overflow-hidden border border-[#013163]/20 bg-[#061527] text-white divide-y md:divide-y-0 md:divide-x divide-white/12">
+            <article className="relative p-8 sm:p-10">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/65 to-[#0A2540]/25"
+                className="h-[2px] w-12 bg-gradient-to-r from-[#0284C7] to-[#00D4FF] mb-5"
               />
-              <div className="relative z-10 p-6 sm:p-7">
-                <p className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00D4FF] mb-2">
-                  Our Vision
-                </p>
-                <p className="font-display text-[18px] sm:text-[20px] font-semibold leading-[1.35] text-white">
-                  To become a trusted global technology partner enabling
-                  organizations to innovate, grow and achieve more through
-                  reliable, intelligent infrastructure.
-                </p>
-              </div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D4FF] mb-3">
+                Our Vision
+              </p>
+              <p className="font-display text-[20px] sm:text-[22px] font-medium leading-[1.38] tracking-[-0.015em] text-white">
+                To become a trusted global technology partner enabling
+                organizations to innovate, grow and achieve more through
+                reliable, intelligent infrastructure.
+              </p>
             </article>
 
-            <article className="group relative overflow-hidden rounded-2xl min-h-[195px] flex items-end bg-[#0A2540]">
-              <Image
-                src="/images/about/mission-connect.jpg"
-                alt="Digital connectivity representing TIS Labs mission"
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
-              />
+            <article className="relative p-8 sm:p-10">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/65 to-[#0A2540]/25"
+                className="h-[2px] w-12 bg-gradient-to-r from-[#0284C7] to-[#00D4FF] mb-5"
               />
-              <div className="relative z-10 p-6 sm:p-7">
-                <p className="font-display text-[12px] font-semibold uppercase tracking-[0.08em] text-[#00D4FF] mb-2">
-                  Our Mission
-                </p>
-                <p className="font-display text-[18px] sm:text-[20px] font-semibold leading-[1.35] text-white">
-                  To deliver secure, scalable and efficient technology solutions
-                  that simplify complex IT challenges and create long-term value
-                  for our clients.
-                </p>
-              </div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D4FF] mb-3">
+                Our Mission
+              </p>
+              <p className="font-display text-[20px] sm:text-[22px] font-medium leading-[1.38] tracking-[-0.015em] text-white">
+                To deliver secure, scalable and efficient technology solutions
+                that simplify complex IT challenges and create long-term value
+                for our clients.
+              </p>
             </article>
           </div>
         </div>
       </section>
 
-      {/* 3. CORE VALUES — 6 Full-Bleed Photographic Cards (One Scroll) */}
-      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-12 sm:py-14">
+      {/* 3. CORE VALUES — Sharp White Hairline Editorial Matrix */}
+      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="max-w-2xl mb-7">
+          <div className="max-w-2xl mb-9">
             <SectionLabel label="Our Core Values" />
             <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
               Principles that guide every architecture we deliver.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {CORE_VALUES.map((val) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-md overflow-hidden border-t border-l border-[#E2E8F0] bg-white">
+            {CORE_VALUES.map((val, idx) => (
               <article
                 key={val.title}
-                className="group relative overflow-hidden rounded-2xl min-h-[190px] sm:min-h-[205px] flex items-end bg-[#0A2540]"
+                className="group relative border-r border-b border-[#E2E8F0] p-7 sm:p-8 hover:bg-[#FAFBFD] transition-colors"
               >
-                <Image
-                  src={val.image}
-                  alt={val.title}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.05]"
-                />
-                <div
+                <span
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0A2540]/92 via-[#013163]/55 to-[#0A2540]/15"
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#013163] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
                 />
-                <div className="relative z-10 p-5 sm:p-6">
-                  <h3 className="font-display text-[19px] font-bold tracking-[-0.015em] text-white">
-                    {val.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.5] text-slate-200">
-                    {val.description}
-                  </p>
-                </div>
+                <span className="font-mono text-[11px] font-semibold text-[#0284C7] tracking-[0.08em]">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-display text-[19px] font-bold tracking-[-0.015em] text-[#0A2540]">
+                  {val.title}
+                </h3>
+                <p className="mt-2 text-[14px] leading-[1.6] text-[#475569]">
+                  {val.description}
+                </p>
               </article>
             ))}
           </div>
@@ -622,7 +625,8 @@ export function AboutContent() {
                 [
                   { id: "ALL", label: "All (7)" },
                   { id: "INDIA", label: "India (4)" },
-                  { id: "INTERNATIONAL", label: "International (3)" },
+                  { id: "UAE", label: "UAE (2)" },
+                  { id: "SINGAPORE", label: "Singapore (1)" },
                 ] as const
               ).map((tab) => {
                 const isActive = regionFilter === tab.id;
@@ -645,6 +649,59 @@ export function AboutContent() {
             </div>
           </div>
 
+          {/* HPE-Inspired Interactive Gradient Country Silhouettes */}
+          <div className="mb-10 grid grid-cols-1 md:grid-cols-3 gap-6 rounded-md border border-white/10 bg-[#0A1624]/75 p-7 sm:p-9">
+            {COUNTRY_MAPS.map((country) => {
+              const isSelected = regionFilter === country.id;
+              const isDimmed = regionFilter !== "ALL" && !isSelected;
+              return (
+                <button
+                  key={country.id}
+                  type="button"
+                  onClick={() =>
+                    setRegionFilter(isSelected ? "ALL" : country.id)
+                  }
+                  aria-pressed={isSelected}
+                  className={cn(
+                    "group flex flex-col items-center text-center cursor-pointer transition-all duration-300 focus:outline-none",
+                    isDimmed ? "opacity-40 hover:opacity-85" : "opacity-100"
+                  )}
+                >
+                  <div className="relative flex items-center justify-center h-[180px] w-full mb-4">
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        country.sizeClass,
+                        "transition-transform duration-300 group-hover:scale-105",
+                        isSelected && "scale-105"
+                      )}
+                      style={{
+                        background: country.gradient,
+                        WebkitMaskImage: `url(${country.maskUrl})`,
+                        maskImage: `url(${country.maskUrl})`,
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                        filter: isSelected
+                          ? "drop-shadow(0 0 22px rgba(0,212,255,0.45))"
+                          : "none",
+                      }}
+                    />
+                  </div>
+                  <h3 className="font-display text-[22px] font-bold tracking-[-0.015em] text-white">
+                    {country.name}
+                  </h3>
+                  <p className="mt-1 text-[13px] font-medium text-[#00D4FF] group-hover:text-white transition-colors">
+                    {country.count} &rsaquo;
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <AnimatePresence mode="popLayout">
               {visibleOffices.map((office) => (
@@ -656,7 +713,7 @@ export function AboutContent() {
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.22 }}
                   className={cn(
-                    "group relative overflow-hidden rounded-2xl h-[175px] flex items-end bg-[#013163]",
+                    "group relative overflow-hidden rounded-md h-[175px] flex items-end bg-[#013163]",
                     office.city === "Kolkata" && regionFilter === "ALL" && "lg:col-span-2"
                   )}
                 >

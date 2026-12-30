@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { TisLogo } from "@/components/brand/TisLogo";
+import { AnimatedNavbarLogo } from "@/components/brand/AnimatedNavbarLogo";
 import { ServiceIcon } from "@/components/ui/domain-icon";
 import {
   HOMEPAGE_INDUSTRIES,
@@ -53,8 +54,8 @@ const SOLUTIONS_MENU = [
   },
   {
     title: "Industries",
-    desc: "Research, Government, Enterprise, Manufacturing, BFSI & Healthcare",
-    href: "/#industries",
+    desc: "Government, BFSI, Manufacturing, Research, Healthcare, Energy & Defence",
+    href: "/industries",
   },
 ];
 
@@ -220,7 +221,7 @@ export function Navbar() {
               aria-label="TIS Labs Home"
               className="flex items-center shrink-0"
             >
-              <TisLogo variant="color" layout="horizontal" size="sm" priority />
+              <AnimatedNavbarLogo />
             </Link>
 
             {/* Inline Search Bar */}
@@ -230,10 +231,10 @@ export function Navbar() {
             >
               <div
                 className={cn(
-                  "flex items-center gap-2.5 h-9 rounded-lg border px-3 transition-colors",
+                  "flex items-center gap-2.5 h-9 rounded-lg border-[1.5px] px-3 transition-colors",
                   searchFocused
-                    ? "border-[#0284C7] bg-white ring-2 ring-[#0284C7]/15"
-                    : "border-[#E2E8F0] bg-[#F6F9FC]/90 hover:border-[#0284C7]/45"
+                    ? "border-[#0284C7] bg-white ring-2 ring-[#0284C7]/20"
+                    : "border-[#94A3B8] bg-[#F6F9FC] hover:border-[#013163]/70"
                 )}
               >
                 <Search

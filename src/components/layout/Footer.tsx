@@ -61,9 +61,6 @@ export function Footer() {
                 />
                 {COMPANY_INFO.headquarters}
               </span>
-              <span className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#00D4FF]">
-                {COMPANY_INFO.presence}
-              </span>
             </div>
             <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-slate-400">
               {COMPANY_INFO.promise} · {COMPANY_INFO.tagline}

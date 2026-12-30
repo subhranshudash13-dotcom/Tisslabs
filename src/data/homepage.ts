@@ -244,7 +244,7 @@ export const COMPANY_INFO = {
     "Astra Towers, Rajarhat IT Park, New Town, Kolkata – 700156",
   presence: "PAN India Presence",
   boilerplate:
-    "TIS Labs Pvt. Ltd. is a specialized enterprise IT infrastructure company headquartered in Kolkata with a PAN India presence. Backed by 135+ certified engineers, we deliver Linux, High Performance Computing (HPC), AI/GenAI, Cloud, Cybersecurity, and 24x7 Managed Services — built on our promise to Consult, Create, Commit.",
+    "TIS Labs Pvt. Ltd. is a specialized enterprise IT infrastructure company headquartered in Kolkata. Backed by 135+ certified engineers, we deliver Linux, High Performance Computing (HPC), AI/GenAI, Cloud, Cybersecurity, and 24x7 Managed Services — built on our promise to Consult, Create, Commit.",
   socialChannels: ["LinkedIn", "X", "YouTube"],
 } as const;
 
@@ -416,17 +416,17 @@ export const FOOTER_COLUMNS = {
     { label: "View All Services", href: "/services", emphasize: true },
   ],
   industries: [
-    { label: "Government & Public Sector", href: "#industries" },
-    { label: "Banking & Financial Services", href: "#industries" },
-    { label: "Manufacturing & Industrial", href: "#industries" },
-    { label: "Research & Education", href: "#industries" },
-    { label: "Healthcare & Life Sciences", href: "#industries" },
-    { label: "Technology, IT & Telecommunications", href: "#industries" },
-    { label: "Energy & Utilities", href: "#industries" },
-    { label: "Data Centers & Cloud Providers", href: "#industries" },
-    { label: "Aerospace & Defence", href: "#industries" },
-    { label: "Automotive & Engineering", href: "#industries" },
-    { label: "View All Industries", href: "#industries", emphasize: true },
+    { label: "Government & Public Sector", href: "/industries#government-public-sector" },
+    { label: "Banking & Financial Services", href: "/industries#banking-financial-services" },
+    { label: "Manufacturing & Industrial", href: "/industries#manufacturing-industrial" },
+    { label: "Research & Education", href: "/industries#research-education" },
+    { label: "Healthcare & Life Sciences", href: "/industries#healthcare-life-sciences" },
+    { label: "Technology, IT & Telecommunications", href: "/industries#technology-it-telecom" },
+    { label: "Energy & Utilities", href: "/industries#energy-utilities" },
+    { label: "Data Centers & Cloud Providers", href: "/industries#data-centers-cloud-providers" },
+    { label: "Aerospace & Defence", href: "/industries#aerospace-defence" },
+    { label: "Automotive & Engineering", href: "/industries#automotive-engineering" },
+    { label: "View All Industries", href: "/industries", emphasize: true },
   ],
   resources: [
     { label: "Resource Center", href: "/resources" },
