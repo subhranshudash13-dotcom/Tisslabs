@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-heading: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* TIS Labs Brand Palette */
+  --color-tis-navy: var(--tis-navy);
+  --color-tis-teal: var(--tis-teal);
+  --color-tis-indigo: var(--tis-indigo);
+  --color-tis-violet: var(--tis-violet);
+  --color-tis-ink: var(--tis-ink);
+  --color-tis-surface: var(--tis-surface);
+  --color-tis-surface-muted: var(--tis-surface-muted);
+  --color-tis-border: var(--tis-border);
+  --color-tis-text-body: var(--tis-text-body);
+  --color-tis-text-muted: var(--tis-text-muted);
+  --color-tis-action: var(--tis-action);
+  --color-tis-accent-cyan: var(--tis-accent-cyan);
+  --color-tis-emerald: var(--tis-emerald);
+  --color-tis-amber: var(--tis-amber);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  /* TIS Labs Official Design Tokens */
+  --tis-navy: #013163;
+  --tis-teal: #00527A;
+  --tis-indigo: #1B1C5E;
+  --tis-violet: #31337C;
+  --tis-ink: #0A2540;
+  --tis-surface: #FFFFFF;
+  --tis-surface-muted: #F6F9FC;
+  --tis-border: #E2E8F0;
+  --tis-text-body: #334155;
+  --tis-text-muted: #475569;
+  --tis-action: #0284C7;
+  --tis-accent-cyan: #00D4FF;
+  --tis-emerald: #059669;
+  --tis-amber: #D97706;
+
+  /* shadcn token mapping aligned to TIS Labs */
+  --background: #FFFFFF;
+  --foreground: #0A2540;
+  --card: #FFFFFF;
+  --card-foreground: #0A2540;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A2540;
+  --primary: #013163;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F6F9FC;
+  --secondary-foreground: #0A2540;
+  --muted: #F6F9FC;
+  --muted-foreground: #475569;
+  --accent: #F6F9FC;
+  --accent-foreground: #013163;
+  --destructive: #DC2626;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #0284C7;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--tis-surface);
+    color: var(--tis-text-body);
+    overflow-x: hidden;
+  }
+}
+
+/* Signature Stripe-inspired TIS Labs Mesh Gradients */
+.tis-hero-mesh {
+  background-color: #07192f;
+  background-image:
+    radial-gradient(ellipse 70% 60% at 15% 15%, rgba(0, 212, 255, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 82% 20%, rgba(0, 82, 122, 0.52) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 65% at 65% 85%, rgba(27, 28, 94, 0.7) 0%, transparent 65%),
+    linear-gradient(135deg, #01254a 0%, #013163 42%, #00466a 72%, #1b1c5e 100%);
+}
+
+.tis-cta-mesh {
+  background-color: #0a2540;
+  background-image:
+    radial-gradient(ellipse 55% 80% at 10% 50%, rgba(0, 212, 255, 0.16) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 75% at 90% 25%, rgba(49, 51, 124, 0.65) 0%, transparent 65%),
+    linear-gradient(125deg, #013163 0%, #00527a 52%, #1b1c5e 100%);
+}
+
+.tis-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.tis-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(1, 49, 99, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(1, 49, 99, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.tis-card {
+  background: var(--tis-surface);
+  border: 1px solid var(--tis-border);
+  border-radius: 16px;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.tis-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 12px 30px -10px rgba(10, 37, 64, 0.08);
+}
+
+/* Marquee animation for floating client logo bar */
+@keyframes tis-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tis-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tis-marquee 38s linear infinite;
+}
+
+.tis-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tis-marquee-track {
+    animation: none;
+  }
+}

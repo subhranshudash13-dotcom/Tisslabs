@@ -1,0 +1,111 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { TisLogo } from "@/components/brand/TisLogo";
+import { FOOTER_COLUMNS } from "@/data/homepage";
+
+function FooterColumn({
+  title,
+  links,
+}: {
+  title: string;
+  links: ReadonlyArray<{
+    label: string;
+    href: string;
+    emphasize?: boolean;
+  }>;
+}) {
+  return (
+    <div>
+      <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#00D4FF] mb-4">
+        {title}
+      </h3>
+      <ul className="space-y-2.5">
+        {links.map((item) => (
+          <li key={item.label}>
+            <Link
+              href={item.href}
+              className={
+                item.emphasize
+                  ? "inline-flex items-center gap-1 text-sm font-medium text-white hover:text-[#00D4FF] transition-colors mt-1"
+                  : "text-sm text-slate-300/90 hover:text-white transition-colors leading-snug block"
+              }
+            >
+              <span>{item.label}</span>
+              {item.emphasize && <ArrowRight className="h-3.5 w-3.5" />}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="bg-[#0A2540] text-white border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 pt-16 pb-12">
+        {/* Top Row: Brand intro + CTA */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-12 border-b border-white/12">
+          <div className="max-w-md space-y-4">
+            <TisLogo variant="light" size="md" />
+            <p className="text-sm text-slate-300/90 leading-relaxed">
+              Enterprise IT infrastructure, high-performance computing, AI and
+              technology services engineered to support your most demanding
+              workloads.
+            </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-400">
+              Simplify The Complex · Consult · Create · Commit
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-6 py-3 text-sm font-medium text-white hover:bg-[#0369A1] transition-colors"
+            >
+              <span>Book an Appointment</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Main Columns Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-12 py-14">
+          <FooterColumn title="Company" links={FOOTER_COLUMNS.company} />
+          <FooterColumn title="Services" links={FOOTER_COLUMNS.services} />
+          <FooterColumn title="Industries" links={FOOTER_COLUMNS.industries} />
+          <FooterColumn title="Resources" links={FOOTER_COLUMNS.resources} />
+          <FooterColumn title="Get Started" links={FOOTER_COLUMNS.getStarted} />
+          <FooterColumn title="Customer Support" links={FOOTER_COLUMNS.support} />
+        </div>
+
+        {/* Bottom Legal & Social Row */}
+        <div className="pt-8 border-t border-white/12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <span>© TIS Labs. All rights reserved.</span>
+            <Link href="#top" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="#top" className="hover:text-white transition-colors">
+              Terms &amp; Conditions
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-slate-400 mr-2">
+              Connect With Us
+            </span>
+            {["LinkedIn", "Facebook", "Instagram", "YouTube"].map((channel) => (
+              <Link
+                key={channel}
+                href="#contact"
+                className="rounded-full border border-white/15 px-3 py-1 text-xs text-slate-300 hover:border-[#00D4FF]/60 hover:text-white transition-colors"
+              >
+                {channel}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
