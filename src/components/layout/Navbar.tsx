@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
-  MessageSquare,
   PanelLeft,
   Search,
   X,
@@ -327,24 +326,24 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Right cluster: Contact Us + Book a Consultation pill + Globe */}
-          <div className="flex items-center gap-2 sm:gap-5 shrink-0">
+          {/* Right cluster: Modernized Contact Us + Book a Consultation */}
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="#contact"
-              className="hidden md:inline-flex items-center gap-2 text-[13.5px] font-medium text-[#334155] hover:text-[#013163] transition-colors"
+              className="hidden md:inline-flex items-center justify-center rounded-lg border border-[#E2E8F0] bg-white/90 px-4 py-2 text-[13.5px] font-medium text-[#0A2540] shadow-[0_1px_2px_rgba(10,37,64,0.04)] hover:border-[#0284C7]/50 hover:bg-[#F6F9FC] hover:text-[#013163] transition-all"
             >
               <span>Contact Us</span>
             </Link>
 
             <Link
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-white hover:bg-[#013163] transition-colors whitespace-nowrap"
+              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all whitespace-nowrap"
             >
-              <MessageSquare
-                className="h-3.5 w-3.5 hidden sm:block"
+              <span>Book a Consultation</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 hidden sm:block transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.75}
               />
-              <span>Book a Consultation</span>
             </Link>
           </div>
         </div>

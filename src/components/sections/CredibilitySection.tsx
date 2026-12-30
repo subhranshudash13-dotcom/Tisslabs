@@ -66,7 +66,7 @@ export function CredibilitySection() {
             <div className="mt-6">
               <Link
                 href="#contact"
-                className="group inline-flex items-center gap-2 rounded-lg bg-[#0284C7] px-6 py-2.5 text-[15px] font-medium text-white hover:bg-[#013163] transition-colors shadow-[0_8px_20px_-8px_rgba(2,132,199,0.5)]"
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
               >
                 <span>Discover TIS Labs</span>
                 <ArrowRight

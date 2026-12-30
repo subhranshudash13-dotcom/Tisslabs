@@ -25,7 +25,7 @@ export function FinalCtaSection() {
         <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
           <Link
             href="#contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-7 py-3.5 text-[15px] font-medium text-white shadow-lg hover:bg-white hover:text-[#0A2540] transition-colors"
+            className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-3.5 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
           >
             <span>Book a Consultation</span>
             <ArrowRight

@@ -72,7 +72,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#0284C7] px-6 py-3 text-sm font-medium text-white hover:bg-[#00527A] transition-colors"
+              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-sm font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
             >
               <span>Book a Consultation</span>
               <ArrowRight
