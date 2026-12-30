@@ -429,12 +429,12 @@ export const FOOTER_COLUMNS = {
     { label: "View All Industries", href: "#industries", emphasize: true },
   ],
   resources: [
-    { label: "Resource Center", href: "#resources" },
-    { label: "Case Studies", href: "#success-story" },
-    { label: "Articles & Technical Insights", href: "#resources" },
-    { label: "Whitepapers & Guides", href: "#resources" },
-    { label: "Webinars", href: "#resources" },
-    { label: "FAQs", href: "#resources" },
+    { label: "Resource Center", href: "/resources" },
+    { label: "Case Studies", href: "/resources?tab=case-studies" },
+    { label: "Articles & Technical Insights", href: "/resources?tab=articles" },
+    { label: "Whitepapers & Guides", href: "/resources?tab=guides" },
+    { label: "Webinars", href: "/resources" },
+    { label: "FAQs", href: "/resources" },
   ],
   getStarted: [
     { label: "Book an Appointment", href: "#contact" },
