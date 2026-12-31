@@ -351,7 +351,7 @@ export function Navbar() {
             </Link>
 
             <Link
-              href="/contact-us#contact-form"
+              href="/book-an-appointment"
               className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all whitespace-nowrap"
             >
               <span>Book a Consultation</span>

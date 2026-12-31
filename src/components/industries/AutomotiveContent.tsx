@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
+import { EcosystemCapabilitiesBand } from "@/components/industries/EcosystemCapabilitiesBand";
 
 const LIFECYCLE_STAGES = [
   {
@@ -583,50 +584,21 @@ export function AutomotiveContent() {
       </section>
 
       {/* 8. OUR TECHNOLOGY CAPABILITIES */}
-      <section className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Capabilities" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
-                Our Technology Capabilities
-              </h2>
-            </div>
-            <Link
-              href="/ecosystem"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-sm bg-[#0A2540] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0284C7] transition-colors"
-            >
-              <span>Explore Our Ecosystem</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0]">
-            {TECH_CAPABILITIES.map((cap) => {
-              const Icon = cap.icon;
-              return (
-                <div
-                  key={cap.index}
-                  className="border-r border-b border-[#E2E8F0] p-6 flex items-center justify-between gap-4 hover:bg-[#F6F9FC] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="font-mono text-[10.5px] font-semibold text-[#0284C7]">
-                      {cap.index}
-                    </span>
-                    <span className="text-[15px] font-medium text-[#0A2540]">
-                      {cap.label}
-                    </span>
-                  </div>
-                  <Icon className="h-4 w-4 text-[#013163] shrink-0" strokeWidth={1.75} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <EcosystemCapabilitiesBand
+        eyebrow="Capabilities"
+        title="Our Technology Capabilities"
+        description="Unified compute, accelerated GPU, storage and open-source platforms engineered for demanding simulation and product development teams."
+        ctaLabel="Explore Our Ecosystem"
+        items={TECH_CAPABILITIES}
+        logos={[
+          { name: "NVIDIA", src: "/images/tech/nvidia.svg" },
+          { name: "Red Hat", src: "/images/partners/redhat.svg" },
+          { name: "HPE", src: "/images/partners/hpe.svg" },
+          { name: "Ceph", src: "/images/tech/ceph.png" },
+          { name: "Ansible", src: "/images/tech/ansible.svg" },
+          { name: "Linux", src: "/images/tech/linux.svg" },
+        ]}
+      />
 
       {/* 9. FINAL CTA — HPE-Style Split Next Steps */}
       <HpeNextStepsCta

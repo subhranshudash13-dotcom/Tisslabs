@@ -1107,7 +1107,7 @@ export function ServicesPageContent() {
 
           {/* Single-Line Horizontal Track */}
           <div className="overflow-x-auto pb-2 -mx-6 px-6 md:mx-0 md:px-0">
-            <div className="inline-flex md:flex items-center gap-2 min-w-max md:min-w-0 border border-[#E2E8F0] bg-[#F6F9FC] rounded-xl p-1.5">
+            <div className="inline-flex md:flex items-center gap-2 min-w-max md:min-w-0 border border-[#E2E8F0] bg-[#F6F9FC] rounded-sm p-1.5">
               {DELIVERY_MODELS.map((model, idx) => {
                 const isActive = idx === activeModel;
                 return (
@@ -1136,7 +1136,7 @@ export function ServicesPageContent() {
           </div>
 
           {/* Illustrated Split Spotlight Card */}
-          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_22px_50px_-24px_rgba(10,37,64,0.14)]">
+          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-sm border border-[#E2E8F0] bg-white shadow-[0_22px_50px_-24px_rgba(10,37,64,0.14)]">
             <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -1234,7 +1234,7 @@ export function ServicesPageContent() {
                 <Link
                   key={industry.name}
                   href="/industries"
-                  className="group relative overflow-hidden rounded-xl border border-[#CBD5E1]/70 bg-[#041223] h-[142px] sm:h-[154px] flex items-end shadow-[0_10px_26px_-18px_rgba(10,37,64,0.35)] hover:border-[#0284C7]/70 hover:shadow-[0_18px_36px_-16px_rgba(1,49,99,0.38)] transition-all duration-300"
+                  className="group relative overflow-hidden rounded-sm border border-[#CBD5E1]/70 bg-[#041223] h-[142px] sm:h-[154px] flex items-end shadow-[0_10px_26px_-18px_rgba(10,37,64,0.35)] hover:border-[#0284C7]/70 hover:shadow-[0_18px_36px_-16px_rgba(1,49,99,0.38)] transition-all duration-300"
                 >
                   <Image
                     src={industry.image}
@@ -1272,7 +1272,7 @@ export function ServicesPageContent() {
             {/* 12th slot — fills the 4×3 grid symmetrically */}
             <Link
               href="/industries"
-              className="group relative overflow-hidden rounded-xl border border-[#0284C7]/45 bg-gradient-to-br from-[#041223] via-[#013163] to-[#0284C7] h-[142px] sm:h-[154px] p-5 flex flex-col justify-between text-white shadow-[0_14px_32px_-16px_rgba(1,49,99,0.5)] hover:shadow-[0_20px_42px_-14px_rgba(2,132,199,0.55)] transition-all duration-300"
+              className="group relative overflow-hidden rounded-sm border border-[#0284C7]/45 bg-gradient-to-br from-[#041223] via-[#013163] to-[#0284C7] h-[142px] sm:h-[154px] p-5 flex flex-col justify-between text-white shadow-[0_14px_32px_-16px_rgba(1,49,99,0.5)] hover:shadow-[0_20px_42px_-14px_rgba(2,132,199,0.55)] transition-all duration-300"
             >
               <span
                 aria-hidden="true"

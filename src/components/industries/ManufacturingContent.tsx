@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
+import { EcosystemCapabilitiesBand } from "@/components/industries/EcosystemCapabilitiesBand";
 
 const FACTORY_FLOOR_AREAS = [
   {
@@ -636,58 +637,22 @@ export function ManufacturingContent() {
       </section>
 
       {/* 7. THE TECHNOLOGY BEHIND THE TRANSFORMATION */}
-      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Technology Foundation" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
-                The Technology Behind the Transformation
-              </h2>
-              <p className="mt-2 text-[16px] font-medium text-[#013163]">
-                One infrastructure foundation. Multiple industrial possibilities.
-              </p>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
-                TIS Labs brings together enterprise technologies across
-                computing, storage, cloud and open-source infrastructure to
-                build solutions aligned with manufacturing requirements.
-              </p>
-            </div>
-            <Link
-              href="/ecosystem"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-sm bg-[#0A2540] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0284C7] transition-colors"
-            >
-              <span>Explore Our Technology Ecosystem</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#E2E8F0] bg-white">
-            {TECH_STACK.map((tech) => {
-              const Icon = tech.icon;
-              return (
-                <div
-                  key={tech.index}
-                  className="border-r border-b border-[#E2E8F0] p-6 flex items-center justify-between gap-4 hover:bg-[#F8FAFC] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="font-mono text-[10.5px] font-semibold text-[#0284C7]">
-                      {tech.index}
-                    </span>
-                    <span className="text-[15px] font-medium text-[#0A2540]">
-                      {tech.label}
-                    </span>
-                  </div>
-                  <Icon className="h-4 w-4 text-[#013163] shrink-0" strokeWidth={1.75} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <EcosystemCapabilitiesBand
+        eyebrow="Technology Foundation"
+        title="The Technology Behind the Transformation"
+        lead="One infrastructure foundation. Multiple industrial possibilities."
+        description="TIS Labs brings together enterprise technologies across computing, storage, cloud and open-source infrastructure to build solutions aligned with manufacturing requirements."
+        ctaLabel="Explore Our Technology Ecosystem"
+        items={TECH_STACK}
+        logos={[
+          { name: "NVIDIA", src: "/images/tech/nvidia.svg" },
+          { name: "HPE", src: "/images/partners/hpe.svg" },
+          { name: "VMware", src: "/images/tech/vmware.svg" },
+          { name: "Ansible", src: "/images/tech/ansible.svg" },
+          { name: "Ceph", src: "/images/tech/ceph.png" },
+          { name: "Linux", src: "/images/tech/linux.svg" },
+        ]}
+      />
 
       {/* 8. WHY MANUFACTURERS WORK WITH TIS LABS */}
       <section className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20">

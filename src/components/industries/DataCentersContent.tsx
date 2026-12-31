@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
+import { EcosystemCapabilitiesBand } from "@/components/industries/EcosystemCapabilitiesBand";
 
 const PROVIDERS = [
   {
@@ -598,69 +599,14 @@ export function DataCentersContent() {
         </div>
       </section>
 
-      {/* 8. OUR TECHNOLOGY ECOSYSTEM — Logo Wall + Categories */}
-      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Technology Ecosystem" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
-                Our Technology Ecosystem
-              </h2>
-              <p className="mt-3 text-[15.5px] leading-[1.6] text-[#475569]">
-                TIS Labs works across enterprise infrastructure and open-source
-                technology ecosystems to deliver solutions that align with your
-                infrastructure strategy.
-              </p>
-            </div>
-            <Link
-              href="/ecosystem"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-sm bg-[#0A2540] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0284C7] transition-colors"
-            >
-              <span>Explore Our Ecosystem</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[#E2E8F0] bg-white mb-6">
-            {TECH_LOGOS.map((logo) => (
-              <div
-                key={logo.name}
-                className="border-r border-b border-[#E2E8F0] h-[88px] flex items-center justify-center p-5"
-              >
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={120}
-                  height={36}
-                  unoptimized
-                  className="h-8 w-auto max-w-[116px] object-contain opacity-85"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#E2E8F0] bg-white">
-            {TECH_CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <div
-                  key={cat.index}
-                  className="border-r border-b border-[#E2E8F0] p-5 flex items-center justify-between gap-3"
-                >
-                  <span className="text-[13.5px] font-medium text-[#0A2540]">
-                    {cat.label}
-                  </span>
-                  <Icon className="h-4 w-4 text-[#0284C7] shrink-0" strokeWidth={1.75} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 8. OUR TECHNOLOGY ECOSYSTEM — Boxless Index + Logo Ribbon */}
+      <EcosystemCapabilitiesBand
+        title="Our Technology Ecosystem"
+        description="TIS Labs works across enterprise infrastructure and open-source technology ecosystems to deliver solutions that align with your infrastructure strategy."
+        ctaLabel="Explore Our Ecosystem"
+        items={TECH_CATEGORIES}
+        logos={TECH_LOGOS}
+      />
 
       {/* 9. FINAL CTA — HPE-Style Split Next Steps */}
       <HpeNextStepsCta

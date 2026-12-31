@@ -135,11 +135,11 @@ const APPROACH_TIMELINE = [
 ] as const;
 
 const LINUX_DISTROS = [
-  "Red Hat Enterprise Linux",
-  "SUSE Linux Enterprise",
-  "Ubuntu",
-  "Rocky Linux",
-  "AlmaLinux",
+  { name: "Red Hat Enterprise Linux", src: "/images/partners/redhat.svg" },
+  { name: "SUSE Linux Enterprise", src: "/images/tech/suse.svg" },
+  { name: "Ubuntu", src: "/images/tech/ubuntu.svg" },
+  { name: "Rocky Linux", src: "/images/tech/rockylinux.svg" },
+  { name: "AlmaLinux", src: "/images/tech/almalinux.svg" },
 ] as const;
 
 const WHY_TIS = [
@@ -611,14 +611,24 @@ export function LinuxServiceContent() {
             </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-y-5 divide-x-0 md:divide-x divide-[#CBD5E1] border-y border-[#CBD5E1] py-7">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-8 border-y border-[#CBD5E1] py-8 md:divide-x md:divide-[#CBD5E1]">
             {LINUX_DISTROS.map((distro) => (
-              <span
-                key={distro}
-                className="pr-8 md:px-8 first:md:pl-0 text-[18px] sm:text-[20px] font-semibold tracking-[-0.02em] text-[#0A2540]"
+              <div
+                key={distro.name}
+                className="flex flex-col items-center justify-center gap-3 px-4 text-center"
               >
-                {distro}
-              </span>
+                <Image
+                  src={distro.src}
+                  alt={distro.name}
+                  width={44}
+                  height={44}
+                  unoptimized
+                  className="h-9 w-auto max-w-[110px] object-contain"
+                />
+                <span className="text-[14px] font-semibold tracking-[-0.01em] text-[#0A2540]">
+                  {distro.name}
+                </span>
+              </div>
             ))}
           </div>
           <p className="mt-4 text-[12px] text-[#64748B]">

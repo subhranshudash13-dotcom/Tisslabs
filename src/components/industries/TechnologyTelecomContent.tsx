@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
+import { EcosystemCapabilitiesBand } from "@/components/industries/EcosystemCapabilitiesBand";
 
 const TECH_ECOSYSTEM = [
   {
@@ -569,59 +570,22 @@ export function TechnologyTelecomContent() {
       </section>
 
       {/* 7. THE TIS LABS TECHNOLOGY APPROACH */}
-      <section className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <SectionEyebrow label="Technology Approach" />
-              <h2 className="text-[30px] sm:text-[38px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
-                The TIS Labs Technology Approach
-              </h2>
-              <p className="mt-2.5 text-[16px] font-medium text-[#013163]">
-                The right infrastructure is rarely built around a single
-                technology.
-              </p>
-              <p className="mt-2 text-[15px] leading-[1.6] text-[#475569]">
-                We combine enterprise hardware, open-source platforms and
-                infrastructure management technologies to create solutions
-                aligned with your operational requirements.
-              </p>
-            </div>
-            <Link
-              href="/ecosystem"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-sm bg-[#0A2540] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#0284C7] transition-colors"
-            >
-              <span>Explore Our Ecosystem</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#E2E8F0]">
-            {TECH_CAPABILITIES.map((cap) => {
-              const Icon = cap.icon;
-              return (
-                <div
-                  key={cap.index}
-                  className="border-r border-b border-[#E2E8F0] p-5 flex flex-col justify-between min-h-[116px] hover:bg-[#F6F9FC] transition-colors"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-semibold text-[#0284C7]">
-                      {cap.index}
-                    </span>
-                    <Icon className="h-4 w-4 text-[#013163]" strokeWidth={1.75} />
-                  </div>
-                  <p className="mt-4 text-[14px] font-medium text-[#0A2540] leading-snug">
-                    {cap.label}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <EcosystemCapabilitiesBand
+        eyebrow="Technology Approach"
+        title="The TIS Labs Technology Approach"
+        lead="The right infrastructure is rarely built around a single technology."
+        description="We combine enterprise hardware, open-source platforms and infrastructure management technologies to create solutions aligned with your operational requirements."
+        ctaLabel="Explore Our Ecosystem"
+        items={TECH_CAPABILITIES}
+        logos={[
+          { name: "Kubernetes", src: "/images/tech/kubernetes.svg" },
+          { name: "OpenStack", src: "/images/tech/openstack.svg" },
+          { name: "VMware", src: "/images/tech/vmware.svg" },
+          { name: "Red Hat", src: "/images/partners/redhat.svg" },
+          { name: "Cisco", src: "/images/tech/cisco.svg" },
+          { name: "Prometheus", src: "/images/tech/prometheus.svg" },
+        ]}
+      />
 
       {/* 8. MORE THAN AN INFRASTRUCTURE DEPLOYMENT — 3 Large Numbered Pillars */}
       <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-16 sm:py-20">

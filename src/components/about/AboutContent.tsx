@@ -70,15 +70,6 @@ const LEADERSHIP: readonly {
   linkedin?: string;
 }[] = [
   {
-    id: "ashish-kumar",
-    photo: "/images/leadership/ashish-kumar-studio.jpg",
-    name: "Ashish Kumar",
-    role: "CFO & Director",
-    responsibility:
-      "Financial management, strategic planning and sustainable organizational growth.",
-    linkedin: "https://www.linkedin.com/in/ashish-kumar-3b5a3016/",
-  },
-  {
     id: "sreeram-pa",
     photo: "/images/leadership/sreeram-pa-studio.jpg",
     name: "Sreeram P. A.",
@@ -95,6 +86,15 @@ const LEADERSHIP: readonly {
     responsibility:
       "Business operations, organizational efficiency and operational excellence.",
     linkedin: "https://www.linkedin.com/in/souradip-banerjee-64706422/",
+  },
+  {
+    id: "ashish-kumar",
+    photo: "/images/leadership/ashish-kumar-studio.jpg",
+    name: "Ashish Kumar",
+    role: "CFO & Director",
+    responsibility:
+      "Financial management, strategic planning and sustainable organizational growth.",
+    linkedin: "https://www.linkedin.com/in/ashish-kumar-3b5a3016/",
   },
   {
     id: "chitwan-bansal",
