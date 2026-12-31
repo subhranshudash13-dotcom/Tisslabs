@@ -23,6 +23,7 @@ const INDUSTRIES_LIST = [
       "High availability and disaster recovery",
     ],
     cta: "Explore Government & Public Sector Solutions",
+    href: "/industries/government-public-sector",
     image: "/images/industries/government.jpg",
   },
   {
@@ -55,6 +56,7 @@ const INDUSTRIES_LIST = [
       "Automation and monitoring",
     ],
     cta: "Explore Manufacturing & Industrial Solutions",
+    href: "/industries/manufacturing",
     image: "/images/industries/manufacturing.jpg",
   },
   {
@@ -71,6 +73,7 @@ const INDUSTRIES_LIST = [
       "Private cloud and virtual laboratories",
     ],
     cta: "Explore Research & Education Solutions",
+    href: "/industries/research-education",
     image: "/images/industries/research.jpg",
   },
   {
@@ -87,6 +90,7 @@ const INDUSTRIES_LIST = [
       "Security and compliance",
     ],
     cta: "Explore Healthcare & Life Sciences Solutions",
+    href: "/industries/healthcare-life-sciences",
     image: "/images/industries/healthcare.jpg",
   },
   {
@@ -103,6 +107,7 @@ const INDUSTRIES_LIST = [
       "Automation and observability",
     ],
     cta: "Explore Technology, IT & Telecommunications Solutions",
+    href: "/industries/technology-it-telecom",
     image: "/images/industries/enterprise.jpg",
   },
   {
@@ -119,6 +124,7 @@ const INDUSTRIES_LIST = [
       "Disaster recovery and business continuity",
     ],
     cta: "Explore Energy & Utilities Solutions",
+    href: "/industries/energy-utilities",
     image: "/images/industries/energy.jpg",
   },
   {
@@ -135,6 +141,7 @@ const INDUSTRIES_LIST = [
       "Infrastructure automation and managed services",
     ],
     cta: "Explore Data Centers & Cloud Providers Solutions",
+    href: "/industries/data-centers-cloud-providers",
     image: "/images/industries/datacenters.jpg",
   },
   {
@@ -151,6 +158,7 @@ const INDUSTRIES_LIST = [
       "High availability and business continuity",
     ],
     cta: "Explore Aerospace & Defence Solutions",
+    href: "/industries/aerospace-defence",
     image: "/images/industries/aerospace.jpg",
   },
   {
@@ -167,6 +175,7 @@ const INDUSTRIES_LIST = [
       "Infrastructure modernization and automation",
     ],
     cta: "Explore Automotive & Engineering Solutions",
+    href: "/industries/automotive-engineering",
     image: "/images/industries/automotive.jpg",
   },
 ] as const;
@@ -350,12 +359,23 @@ export function IndustriesPageContent() {
           <div className="space-y-5">
             {INDUSTRIES_LIST.map((industry, idx) => {
               const reverse = idx % 2 === 1;
+              const href = "href" in industry ? industry.href : undefined;
               return (
                 <article
                   key={industry.id}
                   id={industry.id}
-                  className="group grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden border border-[#E2E8F0] bg-white hover:border-[#0284C7]/50 hover:shadow-[0_20px_44px_-16px_rgba(10,37,64,0.14)] transition-all scroll-mt-32"
+                  className={cn(
+                    "group relative grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden border border-[#E2E8F0] bg-white hover:border-[#0284C7]/50 hover:shadow-[0_20px_44px_-16px_rgba(10,37,64,0.14)] transition-all scroll-mt-32",
+                    href && "cursor-pointer"
+                  )}
                 >
+                  {href && (
+                    <Link
+                      href={href}
+                      aria-label={`Explore ${industry.title}`}
+                      className="absolute inset-0 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0284C7]"
+                    />
+                  )}
                   {/* Photo Column */}
                   <div
                     className={cn(
@@ -416,6 +436,18 @@ export function IndustriesPageContent() {
                         </ol>
                       </div>
                     </div>
+
+                    {href && (
+                      <div className="mt-5 pt-4 border-t border-[#E2E8F0]">
+                        <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0284C7] group-hover:text-[#013163] transition-colors">
+                          <span>{industry.cta}</span>
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            strokeWidth={1.75}
+                          />
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </article>
               );
@@ -499,8 +531,8 @@ export function IndustriesPageContent() {
         </div>
       </section>
 
-      {/* 5. WHY TIS LABS? + GEOGRAPHIES — Full-Bleed Atmospheric Frosted-Glass Showcase */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white border-b border-white/10 py-16 sm:py-20">
+      {/* 5. WHY TIS LABS? + GEOGRAPHIES — Open Architectural Atmospheric Showcase */}
+      <section className="relative overflow-hidden bg-[#040D19] text-white border-b border-white/10 py-20 sm:py-24">
         {/* Unique macro precision engineering backdrop with subtle Ken Burns breath */}
         <motion.div
           aria-hidden="true"
@@ -515,7 +547,7 @@ export function IndustriesPageContent() {
             alt="Precision enterprise hardware engineering close-up"
             fill
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-center opacity-55"
           />
         </motion.div>
 
@@ -525,85 +557,109 @@ export function IndustriesPageContent() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(4,13,25,0.92) 0%, rgba(4,19,38,0.82) 48%, rgba(4,13,25,0.78) 100%)",
+              "linear-gradient(125deg, rgba(4,13,25,0.94) 0%, rgba(4,19,38,0.82) 52%, rgba(4,13,25,0.92) 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_78%_20%,rgba(0,212,255,0.14)_0%,transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_80%_18%,rgba(0,212,255,0.12)_0%,transparent_65%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Open split header row — generous breathing room, no heavy boxes */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-12 sm:pb-14 border-b border-white/12">
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
               whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5 space-y-6"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
             >
-              <div>
-                <SectionEyebrow label="Why TIS Labs?" dark />
-                <h2 className="font-display text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.09] tracking-[-0.03em] text-white text-balance">
-                  Engineering depth across every sector we serve.
-                </h2>
-              </div>
-
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#041326]/60 backdrop-blur-xl p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
-                />
-                <div className="flex items-center gap-2.5 mb-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00D4FF]/14 text-[#00D4FF]">
-                    <Globe className="h-4 w-4" strokeWidth={1.85} />
-                  </span>
-                  <p className="font-display text-[13.5px] font-semibold text-[#7DD3FC]">
-                    Supporting Organizations Across Different Geographies
-                  </p>
-                </div>
-                <p className="font-sans text-[14.5px] leading-[1.62] text-slate-200/90">
-                  TIS Labs works with organizations across India and
-                  international markets, helping businesses build technology
-                  infrastructure that supports their industry-specific
-                  requirements and growth ambitions.
-                </p>
-              </div>
+              <SectionEyebrow label="Why TIS Labs?" dark />
+              <h2 className="font-display text-[32px] sm:text-[40px] font-bold leading-[1.08] tracking-[-0.03em] text-white text-balance">
+                Engineering depth across every sector we serve.
+              </h2>
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
               whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-white/15 bg-[#041326]/62 backdrop-blur-xl divide-y divide-white/10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.68)]"
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 lg:col-start-8 border-l-2 border-[#00D4FF]/60 pl-5"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
-              />
-              {WHY_TIS_POINTS.map((point, idx) => (
-                <motion.div
-                  key={point}
-                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
-                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{
-                    duration: 0.35,
-                    delay: idx * 0.04,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group flex items-center gap-4 px-6 sm:px-7 py-4.5 hover:bg-white/[0.06] transition-colors"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#00D4FF]/25 bg-[#00D4FF]/10 text-[#00D4FF] group-hover:bg-[#00D4FF] group-hover:text-[#040D19] transition-colors">
-                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
-                  </span>
-                  <p className="font-sans text-[15px] sm:text-[15.5px] font-medium text-slate-100 leading-snug">
-                    {point}
-                  </p>
-                </motion.div>
-              ))}
+              <div className="flex items-center gap-2 mb-2 text-[#7DD3FC]">
+                <Globe className="h-4 w-4 shrink-0 text-[#00D4FF]" strokeWidth={1.8} />
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em]">
+                  Supporting Organizations Across Different Geographies
+                </p>
+              </div>
+              <p className="font-sans text-[14.5px] leading-[1.65] text-slate-300">
+                TIS Labs works with organizations across India and international
+                markets, helping businesses build technology infrastructure that
+                supports their industry-specific requirements and growth
+                ambitions.
+              </p>
             </motion.div>
+          </div>
+
+          {/* Spacious 4×2 Architectural Hairline Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-white/12">
+            {WHY_TIS_POINTS.map((point, idx) => (
+              <motion.div
+                key={point}
+                initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
+                whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.35,
+                  delay: idx * 0.04,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative border-r border-b border-white/12 p-6 sm:p-7 min-h-[156px] flex flex-col justify-between bg-[#041326]/35 backdrop-blur-sm hover:bg-white/[0.06] transition-colors"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0284C7] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
+                />
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#00D4FF]">
+                    0{idx + 1}
+                  </span>
+                  <CheckCircle2
+                    className="h-4 w-4 text-[#00D4FF]/65 group-hover:text-[#00D4FF] transition-colors"
+                    strokeWidth={1.85}
+                  />
+                </div>
+                <p className="mt-6 font-sans text-[15px] font-medium text-slate-100 leading-[1.48]">
+                  {point}
+                </p>
+              </motion.div>
+            ))}
+
+            {/* 8th balanced anchor tile */}
+            <Link
+              href="/contact-us"
+              className="group relative border-r border-b border-white/12 p-6 sm:p-7 min-h-[156px] flex flex-col justify-between bg-gradient-to-br from-[#0284C7]/28 via-[#013163]/45 to-[#041326]/60 backdrop-blur-sm hover:from-[#0284C7]/45 hover:to-[#013163]/70 transition-all"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7DD3FC]">
+                  Global Delivery
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 text-[#00D4FF] transition-transform group-hover:translate-x-1"
+                  strokeWidth={1.85}
+                />
+              </div>
+              <div className="mt-6">
+                <p className="font-display text-[17px] font-bold text-white leading-snug">
+                  India · UAE · Singapore
+                </p>
+                <p className="mt-1 text-[13px] text-slate-300">
+                  Talk to our engineering team
+                </p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>

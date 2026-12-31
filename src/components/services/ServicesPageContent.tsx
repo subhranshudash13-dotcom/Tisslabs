@@ -46,6 +46,7 @@ interface ServiceDomain {
   deliveryModel: string;
   image: string;
   icon: LucideIcon;
+  href?: string;
 }
 
 const SERVICE_DOMAINS: ServiceDomain[] = [
@@ -59,6 +60,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, assessment, implementation and managed security",
     image: "/images/services/security.jpg",
     icon: ShieldCheck,
+    href: "/services/security",
   },
   {
     id: "linux-enterprise-systems",
@@ -70,6 +72,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, deployment, migration, subscription and support",
     image: "/images/services/linux.jpg",
     icon: Terminal,
+    href: "/services/linux-enterprise-systems",
   },
   {
     id: "virtualization-cloud",
@@ -81,6 +84,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Architecture, implementation, migration and managed infrastructure",
     image: "/images/services/virtualization.jpg",
     icon: Layers,
+    href: "/services/virtualization-cloud",
   },
   {
     id: "cloud-native-containers",
@@ -870,7 +874,7 @@ export function ServicesPageContent() {
 
                         <div className="mt-5">
                           <Link
-                            href="/contact-us#contact-form"
+                            href={service.href ?? "/contact-us#contact-form"}
                             className="group/cta inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
                           >
                             <span>Explore {service.shortTitle}</span>
