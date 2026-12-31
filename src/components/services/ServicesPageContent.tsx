@@ -96,6 +96,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, platform deployment, integration and support",
     image: "/images/services/cloud-native.jpg",
     icon: Boxes,
+    href: "/services/cloud-native-containers",
   },
   {
     id: "hpc-ai-infrastructure",
@@ -107,6 +108,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Architecture, deployment, optimization and infrastructure management",
     image: "/images/services/hpc-datacenter.webp",
     icon: Cpu,
+    href: "/services/hpc-ai-infrastructure",
   },
   {
     id: "enterprise-storage",
@@ -118,6 +120,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, deployment, migration, backup and disaster recovery",
     image: "/images/services/storage.jpg",
     icon: HardDrive,
+    href: "/services/enterprise-storage",
   },
   {
     id: "network-connectivity",
@@ -129,6 +132,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Network design, implementation, optimization and management",
     image: "/images/services/network-fiber.jpg",
     icon: Network,
+    href: "/services/network-connectivity",
   },
   {
     id: "database-data-platforms",
