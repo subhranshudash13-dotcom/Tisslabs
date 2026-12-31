@@ -13,6 +13,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const ACADEMIC_ECOSYSTEM = [
   {
@@ -20,28 +21,28 @@ const ACADEMIC_ECOSYSTEM = [
     title: "Universities & Higher Education",
     description:
       "Build shared computing environments that support academic departments, research centres and institutional IT operations.",
-    image: "/images/industries/research.jpg",
+    image: "/images/about/ind-research.jpg",
   },
   {
     index: "02",
     title: "Scientific Research Laboratories",
     description:
       "Deploy advanced computing infrastructure for computational research, scientific modelling and data-intensive experimentation.",
-    image: "/images/success-story/hpc-main.jpg",
+    image: "/images/services/hpc-datacenter.webp",
   },
   {
     index: "03",
     title: "Engineering Institutions",
     description:
       "Enable students and faculty to work with engineering simulations, computational analysis and advanced design tools.",
-    image: "/images/industries/manufacturing.jpg",
+    image: "/images/delivery/02-architect.jpg",
   },
   {
     index: "04",
     title: "Educational Technology Environments",
     description:
       "Modernise institutional IT infrastructure to support digital learning platforms, virtual environments and centralised technology management.",
-    image: "/images/industries/datacenters.jpg",
+    image: "/images/about/val-innovation.jpg",
   },
 ] as const;
 
@@ -325,7 +326,10 @@ export function ResearchEducationContent() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]">
+              <div
+                className="relative w-full min-h-[320px] sm:min-h-[360px] overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]"
+                style={{ aspectRatio: "4 / 3" }}
+              >
                 <Image
                   src="/images/industries/research-spotlight.jpg"
                   alt="Scientific research computing environment"
@@ -355,7 +359,10 @@ export function ResearchEducationContent() {
                 key={card.index}
                 className="group relative overflow-hidden rounded-sm border border-[#E2E8F0] bg-white hover:border-[#0284C7]/50 transition-all"
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#061527]">
+                <div
+                  className="relative w-full min-h-[240px] sm:min-h-[280px] overflow-hidden bg-[#061527]"
+                  style={{ aspectRatio: "16 / 9" }}
+                >
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -585,56 +592,18 @@ export function ResearchEducationContent() {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Build an Environment Where Ideas Can Scale
-          </h2>
-          <p className="mt-3 text-[17px] font-medium text-[#7DD3FC]">
-            Every major discovery begins with the ability to explore.
-          </p>
-          <p className="mt-3 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are establishing your institution&rsquo;s first HPC
-            cluster, expanding AI research capabilities or modernising academic
-            IT infrastructure, TIS Labs can help you create the technology
-            foundation for meaningful discovery.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Speak to Our Research Infrastructure Team</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 8. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Build an Environment Where Ideas Can Scale"
+        subheading="Every major discovery begins with the ability to explore."
+        description="Whether you are establishing your institution's first HPC cluster, expanding AI research capabilities or modernising academic IT infrastructure, TIS Labs can help you create the technology foundation for meaningful discovery."
+        image="/images/about/our-people.jpg"
+        imageAlt="Researchers and engineers collaborating"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Speak to Our Research Infrastructure Team"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }

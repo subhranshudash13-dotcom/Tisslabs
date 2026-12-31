@@ -17,6 +17,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const CHALLENGE_BLOCKS = [
   {
@@ -33,7 +34,7 @@ const CHALLENGE_BLOCKS = [
       "Structural and thermal analysis",
       "Computational engineering",
     ],
-    image: "/images/success-story/hpc-main.jpg",
+    image: "/images/services/hpc-datacenter.webp",
     alt: "High-performance computing cluster for aerospace simulation",
   },
   {
@@ -50,7 +51,7 @@ const CHALLENGE_BLOCKS = [
       "AI-assisted engineering",
       "Large-scale data analysis",
     ],
-    image: "/images/success-story/hpc-compute.jpg",
+    image: "/images/ecosystem/tech-freedom.jpg",
     alt: "Accelerated GPU and CPU compute infrastructure for defence research",
   },
   {
@@ -67,7 +68,7 @@ const CHALLENGE_BLOCKS = [
       "Enterprise data management",
       "Access control architecture",
     ],
-    image: "/images/industries/datacenters.jpg",
+    image: "/images/about/who-datacenter.jpg",
     alt: "Secure on-premises enterprise data centre infrastructure",
   },
 ] as const;
@@ -315,7 +316,10 @@ export function AerospaceContent() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#040D19]">
+              <div
+                className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#040D19]"
+                style={{ aspectRatio: "16 / 10" }}
+              >
                 <Image
                   src="/images/industries/cta-horizon.jpg"
                   alt="High-altitude orbital and aerospace horizon"
@@ -593,57 +597,18 @@ export function AerospaceContent() {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/why-engineering-bg.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Built for the Challenges Beyond Today
-          </h2>
-          <p className="mt-3 text-[17px] font-medium text-[#7DD3FC]">
-            Complex problems require more than powerful hardware. They require
-            the right infrastructure architecture.
-          </p>
-          <p className="mt-3 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are expanding computational engineering capabilities,
-            establishing a research computing environment or modernising secure
-            enterprise infrastructure, TIS Labs can help you design a technology
-            foundation aligned with your requirements.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Speak to an Infrastructure Expert</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 8. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Built for the Challenges Beyond Today"
+        subheading="Complex problems require more than powerful hardware. They require the right infrastructure architecture."
+        description="Whether you are expanding computational engineering capabilities, establishing a research computing environment or modernising secure enterprise infrastructure, TIS Labs can help you design a technology foundation aligned with your requirements."
+        image="/images/services/hero-motion.jpg"
+        imageAlt="Precision engineering and aerospace computing infrastructure"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Speak to an Infrastructure Expert"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }

@@ -14,6 +14,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const HEALTHCARE_ECOSYSTEM = [
   {
@@ -21,28 +22,28 @@ const HEALTHCARE_ECOSYSTEM = [
     title: "Hospitals & Healthcare Providers",
     description:
       "Reliable enterprise infrastructure for hospital information systems, digital records, diagnostic applications and operational workloads.",
-    image: "/images/industries/healthcare.jpg",
+    image: "/images/about/ind-health.jpg",
   },
   {
     index: "02",
     title: "Pharmaceutical Organisations",
     description:
       "High-performance computing and storage infrastructure for computational research, molecular modelling and data-intensive pharmaceutical workloads.",
-    image: "/images/industries/healthcare-spotlight.jpg",
+    image: "/images/about/val-excellence.jpg",
   },
   {
     index: "03",
     title: "Biotechnology & Genomics",
     description:
       "Scalable computing environments for genomic analysis, sequencing datasets, bioinformatics and computational biology.",
-    image: "/images/success-story/hpc-main.jpg",
+    image: "/images/services/storage.jpg",
   },
   {
     index: "04",
     title: "Medical Research Institutions",
     description:
       "Shared research infrastructure for medical simulations, scientific modelling and advanced data analysis.",
-    image: "/images/industries/research.jpg",
+    image: "/images/about/ind-research.jpg",
   },
 ] as const;
 
@@ -342,7 +343,10 @@ export function HealthcareContent() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]">
+              <div
+                className="relative w-full min-h-[320px] sm:min-h-[360px] overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]"
+                style={{ aspectRatio: "4 / 3" }}
+              >
                 <Image
                   src="/images/industries/healthcare-spotlight.jpg"
                   alt="Healthcare and life sciences data infrastructure"
@@ -372,7 +376,10 @@ export function HealthcareContent() {
                 key={card.index}
                 className="group overflow-hidden rounded-sm border border-[#E2E8F0] bg-white hover:border-[#0284C7]/50 transition-all flex flex-col"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#061527]">
+                <div
+                  className="relative w-full min-h-[210px] overflow-hidden bg-[#061527]"
+                  style={{ aspectRatio: "4 / 3" }}
+                >
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -602,57 +609,18 @@ export function HealthcareContent() {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Build Infrastructure That Moves Healthcare Forward
-          </h2>
-          <p className="mt-3 text-[17px] font-medium text-[#7DD3FC]">
-            Behind every breakthrough is the ability to process, protect and
-            understand information.
-          </p>
-          <p className="mt-3 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are modernising hospital infrastructure, establishing a
-            genomics computing environment or deploying AI-ready research
-            systems, TIS Labs can help you build a secure and scalable
-            technology foundation.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Speak to Our Infrastructure Team</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 8. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Build Infrastructure That Moves Healthcare Forward"
+        subheading="Behind every breakthrough is the ability to process, protect and understand information."
+        description="Whether you are modernising hospital infrastructure, establishing a genomics computing environment or deploying AI-ready research systems, TIS Labs can help you build a secure and scalable technology foundation."
+        image="/images/about/val-collaboration.jpg"
+        imageAlt="Healthcare and infrastructure specialists collaborating"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Speak to Our Infrastructure Team"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }

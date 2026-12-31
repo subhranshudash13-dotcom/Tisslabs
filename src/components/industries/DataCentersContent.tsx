@@ -18,6 +18,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const PROVIDERS = [
   {
@@ -343,7 +344,7 @@ export function DataCentersContent() {
       {/* 2. MINIMAL EDITORIAL — Infrastructure Is the Product */}
       <section className="relative overflow-hidden bg-[#061527] text-white border-b border-white/10 py-16 sm:py-20">
         <Image
-          src="/images/industries/why-engineering-bg.jpg"
+          src="/images/ecosystem/intro-architecture.jpg"
           alt=""
           fill
           sizes="100vw"
@@ -661,57 +662,18 @@ export function DataCentersContent() {
         </div>
       </section>
 
-      {/* 9. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Build Infrastructure People Can Build On
-          </h2>
-          <p className="mt-3 text-[17px] font-medium text-[#7DD3FC]">
-            Your customers are building the future. Give them the infrastructure
-            to do it.
-          </p>
-          <p className="mt-3 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are expanding a data centre, launching a private cloud
-            offering, deploying GPU infrastructure or modernising existing
-            computing environments, TIS Labs can help you design and deploy the
-            right foundation.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Speak to an Infrastructure Expert</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 9. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Build Infrastructure People Can Build On"
+        subheading="Your customers are building the future. Give them the infrastructure to do it."
+        description="Whether you are expanding a data centre, launching a private cloud offering, deploying GPU infrastructure or modernising existing computing environments, TIS Labs can help you design and deploy the right foundation."
+        image="/images/services/cta-blueprint.jpg"
+        imageAlt="Modern data centre architecture blueprint"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Speak to an Infrastructure Expert"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }

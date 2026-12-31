@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const CAPABILITIES = [
   {
@@ -70,28 +71,28 @@ const ENVIRONMENTS = [
     title: "Enterprise Servers",
     description:
       "Reliable Linux environments for business-critical applications and workloads.",
-    image: "/images/services/linux.jpg",
+    image: "/images/about/who-datacenter.jpg",
   },
   {
     index: "02",
     title: "HPC & AI Infrastructure",
     description:
       "Optimized operating environments for compute-intensive workloads.",
-    image: "/images/success-story/hpc-main.jpg",
+    image: "/images/services/hpc-datacenter.webp",
   },
   {
     index: "03",
     title: "Cloud Infrastructure",
     description:
       "Linux foundations for private, public and hybrid cloud environments.",
-    image: "/images/industries/datacenters.jpg",
+    image: "/images/services/cloud-native.jpg",
   },
   {
     index: "04",
     title: "Data & Application Platforms",
     description:
       "Stable environments for databases, applications and enterprise platforms.",
-    image: "/images/success-story/hpc-compute.jpg",
+    image: "/images/services/database.jpg",
   },
 ] as const;
 
@@ -571,14 +572,17 @@ export function LinuxServiceContent() {
             </div>
           </div>
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#061527]">
-              <Image
-                src="/images/industries/why-engineering-bg.jpg"
-                alt="Enterprise open-source Linux engineering"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover object-center"
-              />
+            <div
+              className="relative w-full min-h-[300px] sm:min-h-[340px] overflow-hidden bg-[#061527]"
+              style={{ aspectRatio: "16 / 10" }}
+            >
+                <Image
+                  src="/images/delivery/03-build.jpg"
+                  alt="Enterprise open-source Linux engineering"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover object-center"
+                />
             </div>
           </div>
         </div>
@@ -731,51 +735,18 @@ export function LinuxServiceContent() {
         </div>
       </section>
 
-      {/* 12. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white py-20 sm:py-24">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-32"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center">
-          <div className="inline-flex justify-center mb-4">
-            <SectionEyebrow label="Open. Reliable. Ready." dark />
-          </div>
-          <h2 className="text-[32px] sm:text-[42px] font-medium leading-[1.08] tracking-[-0.03em] text-white text-balance">
-            Give your infrastructure a stronger foundation.
-          </h2>
-          <p className="mt-4 text-[16.5px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Let&rsquo;s build a Linux environment that performs today and scales
-            with you tomorrow.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Talk to a Linux Expert</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
-            </Link>
-            <Link
-              href="/contact-us#contact-form"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Request a Proposal</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 12. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        eyebrow="Open. Reliable. Ready."
+        heading="Give your infrastructure a stronger foundation."
+        description="Let's build a Linux environment that performs today and scales with you tomorrow."
+        image="/images/about/engineering-team.jpg"
+        imageAlt="TIS Labs Linux engineering team collaborating"
+        primaryLabel="Talk to a Linux Expert"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Request a Proposal"
+        secondaryHref="/contact-us#contact-form"
+      />
     </div>
   );
 }

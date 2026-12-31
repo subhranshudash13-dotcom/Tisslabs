@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const VALUE_CHAIN = [
   {
@@ -136,7 +137,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Oil & Gas",
     description:
       "HPC and storage infrastructure for geophysical analysis, reservoir simulation and engineering workloads.",
-    image: "/images/industries/energy.jpg",
+    image: "/images/delivery/04-manage.jpg",
     span: "md:col-span-2 lg:col-span-2",
   },
   {
@@ -144,7 +145,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Power Generation",
     description:
       "Enterprise computing environments supporting plant management applications, operational analytics and infrastructure management.",
-    image: "/images/industries/manufacturing.jpg",
+    image: "/images/about/ind-mfg.jpg",
     span: "",
   },
   {
@@ -152,7 +153,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Renewable Energy",
     description:
       "Computing infrastructure for weather analysis, energy forecasting and renewable asset performance modelling.",
-    image: "/images/industries/cta-horizon.jpg",
+    image: "/images/about/mission-connect.jpg",
     span: "",
   },
   {
@@ -160,7 +161,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Electricity Transmission & Distribution",
     description:
       "Reliable infrastructure for utility applications, network monitoring platforms and centralised data management.",
-    image: "/images/industries/datacenters.jpg",
+    image: "/images/services/network-fiber.jpg",
     span: "md:col-span-2 lg:col-span-2",
   },
   {
@@ -168,7 +169,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Water & Utility Services",
     description:
       "Scalable IT infrastructure supporting utility management, operational data and enterprise applications.",
-    image: "/images/industries/government-spotlight.jpg",
+    image: "/images/delivery/01-understand.jpg",
     span: "",
   },
   {
@@ -176,7 +177,7 @@ const ENVIRONMENTS_MOSAIC = [
     title: "Energy Research & Development",
     description:
       "Advanced computing environments for scientific simulations, materials research and energy innovation.",
-    image: "/images/industries/research.jpg",
+    image: "/images/services/automation.jpg",
     span: "md:col-span-2 lg:col-span-2",
   },
 ] as const;
@@ -335,7 +336,10 @@ export function EnergyUtilitiesContent() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#061527]">
+              <div
+                className="relative w-full min-h-[280px] sm:min-h-[320px] overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#061527]"
+                style={{ aspectRatio: "16 / 10" }}
+              >
                 <Image
                   src="/images/industries/datacenters.jpg"
                   alt="High-availability energy computing and grid data infrastructure"
@@ -633,57 +637,18 @@ export function EnergyUtilitiesContent() {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Build the Infrastructure That Keeps Energy Moving
-          </h2>
-          <p className="mt-3 text-[17px] font-medium text-[#7DD3FC]">
-            The systems powering our world deserve infrastructure built for the
-            demands of tomorrow.
-          </p>
-          <p className="mt-3 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are deploying computing infrastructure for energy
-            research, modernising utility IT systems or strengthening enterprise
-            data management, TIS Labs can help you build a reliable and scalable
-            technology foundation.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Speak to an Infrastructure Expert</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 8. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Build the Infrastructure That Keeps Energy Moving"
+        subheading="The systems powering our world deserve infrastructure built for the demands of tomorrow."
+        description="Whether you are deploying computing infrastructure for energy research, modernising utility IT systems or strengthening enterprise data management, TIS Labs can help you build a reliable and scalable technology foundation."
+        image="/images/about/vision-horizon.jpg"
+        imageAlt="Energy horizon representing resilient power infrastructure"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Speak to an Infrastructure Expert"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }

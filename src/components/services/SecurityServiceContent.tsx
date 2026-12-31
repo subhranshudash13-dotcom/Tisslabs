@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const CAPABILITIES = [
   {
@@ -631,40 +632,18 @@ export function SecurityServiceContent() {
         </div>
       </section>
 
-      {/* 11. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white py-16 sm:py-20">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-40"
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center">
-          <div className="inline-flex justify-center mb-4">
-            <SectionEyebrow label="Build With Confidence" dark />
-          </div>
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            A stronger enterprise starts with a stronger foundation.
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.62] text-slate-300 max-w-2xl mx-auto">
-            Let&rsquo;s identify your security requirements and build a
-            technology environment prepared for what comes next.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Talk to a Security Expert</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
-            </Link>
-            <Link
-              href="/contact-us#contact-form"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Request a Proposal</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 11. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        eyebrow="Build With Confidence"
+        heading="A stronger enterprise starts with a stronger foundation."
+        description="Let's identify your security requirements and build a technology environment prepared for what comes next."
+        image="/images/about/cta-architecture-banner.jpg"
+        imageAlt="Modern enterprise architecture representing resilient security"
+        primaryLabel="Talk to a Security Expert"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Request a Proposal"
+        secondaryHref="/contact-us#contact-form"
+      />
     </div>
   );
 }

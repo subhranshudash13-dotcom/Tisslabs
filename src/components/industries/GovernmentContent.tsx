@@ -15,6 +15,7 @@ import {
   Terminal,
   Activity,
 } from "lucide-react";
+import { HpeNextStepsCta } from "@/components/ui/HpeNextStepsCta";
 
 const CHALLENGES = [
   {
@@ -100,28 +101,28 @@ const USE_CASES = [
     title: "Government Data Centres",
     description:
       "Modernise centralised and departmental data centres with scalable computing, storage and virtualisation infrastructure.",
-    image: "/images/industries/datacenters.jpg",
+    image: "/images/about/who-datacenter.jpg",
   },
   {
     index: "02",
     title: "Public Research Infrastructure",
     description:
       "Enable publicly funded research institutions with high-performance computing, AI infrastructure and advanced storage systems.",
-    image: "/images/success-story/hpc-main.jpg",
+    image: "/images/services/hpc-datacenter.webp",
   },
   {
     index: "03",
     title: "Digital Governance & Smart Infrastructure",
     description:
       "Support digital governance platforms, centralised monitoring systems and technology-driven public services.",
-    image: "/images/industries/government-spotlight.jpg",
+    image: "/images/about/ind-govt.jpg",
   },
   {
     index: "04",
     title: "Disaster Recovery & Business Continuity",
     description:
       "Build resilient infrastructure architectures that support data protection, recovery and continuity of critical operations.",
-    image: "/images/industries/energy.jpg",
+    image: "/images/services/storage.jpg",
   },
 ] as const;
 
@@ -293,7 +294,10 @@ export function GovernmentContent() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]">
+              <div
+                className="relative w-full min-h-[320px] sm:min-h-[360px] overflow-hidden rounded-sm border border-[#E2E8F0] bg-[#0A2540]"
+                style={{ aspectRatio: "4 / 3" }}
+              >
                 <Image
                   src="/images/industries/government-spotlight.jpg"
                   alt="Modern government infrastructure environment"
@@ -547,53 +551,17 @@ export function GovernmentContent() {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[380px] flex items-center">
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(4,13,25,0.92) 0%, rgba(1,49,99,0.78) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
-        />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center py-16">
-          <h2 className="text-[30px] sm:text-[40px] font-medium leading-[1.1] tracking-[-0.03em] text-white text-balance">
-            Build a Stronger Foundation for Public Sector Innovation
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.62] text-slate-200 max-w-2xl mx-auto">
-            Whether you are modernising an existing data centre, deploying
-            advanced computing infrastructure or strengthening the security of
-            your IT environment, TIS Labs can help you design the right
-            technology foundation.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-sm bg-gradient-to-r from-[#0284C7] to-[#013163] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
-            >
-              <span>Request a Proposal</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
-            >
-              <span>Talk to Our Team</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 8. FINAL CTA — HPE-Style Split Next Steps */}
+      <HpeNextStepsCta
+        heading="Build a Stronger Foundation for Public Sector Innovation"
+        description="Whether you are modernising an existing data centre, deploying advanced computing infrastructure or strengthening the security of your IT environment, TIS Labs can help you design the right technology foundation."
+        image="/images/about/office-architecture.jpg"
+        imageAlt="Modern public institution architecture"
+        primaryLabel="Request a Proposal"
+        primaryHref="/contact-us#contact-form"
+        secondaryLabel="Talk to Our Team"
+        secondaryHref="/contact-us"
+      />
     </div>
   );
 }
