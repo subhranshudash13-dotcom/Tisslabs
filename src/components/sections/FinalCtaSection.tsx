@@ -34,7 +34,7 @@ export function FinalCtaSection() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-20 sm:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
             <div className="flex items-center gap-3 mb-5">
               <span
@@ -70,7 +70,7 @@ export function FinalCtaSection() {
                 />
               </Link>
               <Link
-                href="/contact-us#contact-form"
+                href="/contact-us"
                 className="group inline-flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/[0.08] backdrop-blur-md px-7 py-3.5 text-[14.5px] font-medium text-white hover:bg-white/18 transition-colors"
               >
                 <span>Contact Us</span>

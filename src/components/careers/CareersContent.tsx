@@ -3,7 +3,19 @@
 import { useRef, useState, type DragEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, CheckCircle2, FileText, Upload, X } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  FileText,
+  Link2,
+  Mail,
+  MapPin,
+  Phone,
+  Upload,
+  User,
+  X,
+} from "lucide-react";
 import { TisLogo } from "@/components/brand/TisLogo";
 import { cn } from "@/lib/utils";
 
@@ -58,7 +70,7 @@ const COUNTRY_CARDS = [
     id: "uae",
     name: "United Arab Emirates",
     cities: "Dubai · Sharjah",
-    flag: "/images/flags/ae.svg",
+    flag: "/images/flags/ae-circle.svg",
     maskUrl: "/images/maps/uae.svg?v=4",
     gradient: "linear-gradient(125deg, #00D4FF 0%, #00B4D8 48%, #31337C 100%)",
     width: 190,
@@ -69,7 +81,7 @@ const COUNTRY_CARDS = [
     id: "singapore",
     name: "Singapore",
     cities: "Regional Office · Singapore",
-    flag: "/images/flags/sg.svg",
+    flag: "/images/flags/sg-circle.svg",
     maskUrl: "/images/maps/singapore.svg?v=2",
     gradient: "linear-gradient(125deg, #0284C7 0%, #00D4FF 55%, #059669 100%)",
     width: 190,
@@ -517,321 +529,441 @@ export function CareersContent() {
         </div>
       </section>
 
-      {/* 4. APPLICATION FORM */}
+      {/* 4. APPLICATION FORM — Modern Dual-Pane SaaS Intake Card */}
       <section
         id="apply-form"
-        className="bg-white border-b border-[#E2E8F0] py-16 sm:py-20 scroll-mt-20"
+        className="relative overflow-hidden bg-[#F4F8FC] border-b border-[#E2E8F0] py-12 sm:py-14 scroll-mt-20"
       >
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Intro */}
-            <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-              <SectionEyebrow label="Application Form" />
-              <h2 className="text-[30px] sm:text-[36px] font-medium leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
-                Let&apos;s build something together.
-              </h2>
-              <p className="text-[15.5px] leading-[1.65] text-[#475569]">
-                Interested in working with us? Share your details and tell us a
-                little about yourself.
-              </p>
+        {/* Subtle ambient SaaS mesh glows */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-[12%] h-[340px] w-[420px] rounded-full bg-[#0284C7]/8 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-[8%] h-[320px] w-[420px] rounded-full bg-[#00D4FF]/10 blur-3xl"
+        />
 
-              <div className="pt-5 border-t border-[#E2E8F0] space-y-2.5 text-[13.5px] text-[#334155]">
-                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-[#0284C7]">
-                  Hiring Hubs
-                </p>
-                <p>India — Kolkata, Bengaluru, Mumbai, Delhi</p>
-                <p>UAE — Dubai, Sharjah</p>
-                <p>Singapore</p>
-              </div>
-            </div>
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          {(() => {
+            const requiredSteps = [
+              { done: Boolean(fullName.trim() && email.trim() && phone.trim()), label: "Contact details" },
+              { done: Boolean(area && experience), label: "Role & experience" },
+              { done: Boolean(resumeFile), label: "Resume upload" },
+            ];
+            const requiredCount = [
+              fullName.trim(),
+              email.trim(),
+              phone.trim(),
+              area,
+              experience,
+              resumeFile,
+            ].filter(Boolean).length;
+            const pct = Math.round((requiredCount / 6) * 100);
+            const inputClass =
+              "w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 font-sans text-[13.5px] text-[#0A2540] placeholder:text-slate-400 transition-all hover:border-[#CBD5E1] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/12";
+            const inputIconClass =
+              "w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] pl-9 pr-3.5 py-2.5 font-sans text-[13.5px] text-[#0A2540] placeholder:text-slate-400 transition-all hover:border-[#CBD5E1] focus:border-[#0284C7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#0284C7]/12";
+            const labelClass =
+              "block font-sans text-[12.5px] font-medium text-[#0A2540] mb-1.5";
 
-            {/* Right Form */}
-            <div className="lg:col-span-8">
-              <div className="rounded-md border border-[#E2E8F0] bg-[#FAFBFD] p-6 sm:p-9">
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="py-10 text-center max-w-lg mx-auto"
-                  >
-                    <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#059669]/12 text-[#059669]">
-                      <CheckCircle2 className="h-6 w-6" strokeWidth={1.75} />
-                    </div>
-                    <h3 className="text-[22px] font-medium text-[#0A2540]">
-                      Application Received
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-[1.65] text-[#475569]">
-                      Thank you for your interest in TIS Labs. Your application
-                      has been submitted successfully.
+            return (
+              <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-[0_32px_80px_-28px_rgba(10,37,64,0.16)]">
+                {/* Left Midnight-Sapphire SaaS Sidebar */}
+                <div className="relative lg:col-span-4 overflow-hidden bg-[#041223] text-white p-7 sm:p-8 flex flex-col justify-between gap-8">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse 80% 60% at 90% 10%, rgba(0,212,255,0.20) 0%, transparent 65%), radial-gradient(ellipse 70% 65% at 0% 95%, rgba(27,28,94,0.52) 0%, transparent 65%)",
+                    }}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+                  />
+
+                  <div className="relative z-10">
+                    <SectionEyebrow label="Application Form" dark />
+                    <h2 className="font-display text-[28px] sm:text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-white">
+                      Let&apos;s build something together.
+                    </h2>
+                    <p className="mt-3 font-sans text-[14.5px] leading-[1.6] text-slate-300">
+                      Interested in working with us? Share your details and tell
+                      us a little about yourself.
                     </p>
-                    <button
-                      type="button"
-                      onClick={resetForm}
-                      className="mt-7 inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-[13.5px] font-medium text-[#013163] hover:border-[#0284C7] transition-colors cursor-pointer"
-                    >
-                      Submit another application
-                    </button>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-                    {formError && (
-                      <div className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700">
-                        {formError}
-                      </div>
-                    )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="full-name"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Full Name<span className="text-[#0284C7]">*</span>
-                        </label>
-                        <input
-                          id="full-name"
-                          type="text"
-                          required
-                          value={fullName}
-                          onChange={(e) => setFullName(e.target.value)}
-                          placeholder="Your full name"
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
+                    {/* Live Completion Checklist */}
+                    <div className="mt-7 rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-md p-4">
+                      <div className="flex items-center justify-between text-[12px] font-medium mb-2.5">
+                        <span className="text-slate-200">Application progress</span>
+                        <span className="text-[#7DD3FC] tabular-nums">{pct}%</span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10 mb-4">
+                        <motion.div
+                          initial={false}
+                          animate={{ width: `${pct}%` }}
+                          transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                          className="h-full rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
                         />
                       </div>
-
-                      <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Email Address<span className="text-[#0284C7]">*</span>
-                        </label>
-                        <input
-                          id="email"
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@company.com"
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="phone"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Phone Number<span className="text-[#0284C7]">*</span>
-                        </label>
-                        <input
-                          id="phone"
-                          type="tel"
-                          required
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="+91 98765 43210"
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
-                        />
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="location"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Current Location
-                        </label>
-                        <input
-                          id="location"
-                          type="text"
-                          value={location}
-                          onChange={(e) => setLocation(e.target.value)}
-                          placeholder="City, Country"
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                      <div>
-                        <label
-                          htmlFor="area"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Area of Interest<span className="text-[#0284C7]">*</span>
-                        </label>
-                        <select
-                          id="area"
-                          required
-                          value={area}
-                          onChange={(e) => setArea(e.target.value)}
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 cursor-pointer"
-                        >
-                          <option value="">Select an area of interest</option>
-                          {AREA_OF_INTEREST_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="experience"
-                          className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                        >
-                          Years of Experience<span className="text-[#0284C7]">*</span>
-                        </label>
-                        <select
-                          id="experience"
-                          required
-                          value={experience}
-                          onChange={(e) => setExperience(e.target.value)}
-                          className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 cursor-pointer"
-                        >
-                          <option value="">Select experience level</option>
-                          {EXPERIENCE_OPTIONS.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="portfolio"
-                        className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                      >
-                        LinkedIn / Portfolio URL
-                      </label>
-                      <input
-                        id="portfolio"
-                        type="url"
-                        value={portfolioUrl}
-                        onChange={(e) => setPortfolioUrl(e.target.value)}
-                        placeholder="https://linkedin.com/in/yourprofile"
-                        className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15"
-                      />
-                    </div>
-
-                    {/* Drag & Drop Resume Upload */}
-                    <div>
-                      <label className="block text-[13px] font-medium text-[#0A2540] mb-1.5">
-                        Upload Your Resume<span className="text-[#0284C7]">*</span>
-                      </label>
-                      <div
-                        onDragOver={(e) => {
-                          e.preventDefault();
-                          setIsDragging(true);
-                        }}
-                        onDragLeave={() => setIsDragging(false)}
-                        onDrop={handleDrop}
-                        onClick={() => fileInputRef.current?.click()}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            fileInputRef.current?.click();
-                          }
-                        }}
-                        className={cn(
-                          "rounded-sm border border-dashed px-5 py-6 text-center transition-colors cursor-pointer",
-                          isDragging
-                            ? "border-[#0284C7] bg-[#0284C7]/6"
-                            : resumeError
-                              ? "border-red-400 bg-red-50/40"
-                              : "border-[#94A3B8] bg-white hover:border-[#0284C7]"
-                        )}
-                      >
-                        <input
-                          ref={fileInputRef}
-                          type="file"
-                          accept=".pdf,.docx"
-                          className="hidden"
-                          onChange={(e) =>
-                            validateAndSetFile(e.target.files?.[0])
-                          }
-                        />
-                        {resumeFile ? (
-                          <div className="inline-flex items-center gap-3 text-[13.5px] text-[#0A2540]">
-                            <FileText className="h-4 w-4 text-[#0284C7]" />
-                            <span className="font-medium">{resumeFile.name}</span>
-                            <span className="font-mono text-[11px] text-slate-500">
-                              ({(resumeFile.size / 1024 / 1024).toFixed(2)} MB)
-                            </span>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setResumeFile(null);
-                                if (fileInputRef.current) fileInputRef.current.value = "";
-                              }}
-                              aria-label="Remove resume"
-                              className="p-0.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                      <div className="space-y-2">
+                        {requiredSteps.map((step) => (
+                          <div
+                            key={step.label}
+                            className="flex items-center gap-2.5 font-sans text-[12.5px]"
+                          >
+                            <CheckCircle2
+                              className={cn(
+                                "h-4 w-4 shrink-0 transition-colors",
+                                step.done ? "text-[#00D4FF]" : "text-white/25"
+                              )}
+                              strokeWidth={1.9}
+                            />
+                            <span
+                              className={cn(
+                                "transition-colors",
+                                step.done ? "text-white font-medium" : "text-slate-400"
+                              )}
                             >
-                              <X className="h-4 w-4" />
-                            </button>
+                              {step.label}
+                            </span>
                           </div>
-                        ) : (
-                          <div className="space-y-1">
-                            <Upload className="h-5 w-5 text-[#0284C7] mx-auto mb-1.5" strokeWidth={1.75} />
-                            <p className="text-[14px] font-medium text-[#0A2540]">
-                              Click to upload or drag and drop your resume.
-                            </p>
-                            <p className="text-[12px] text-[#64748B]">
-                              Supported Formats: PDF or DOCX, maximum 5 MB.
-                            </p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Sleek Global Hiring Hub Pills */}
+                  <div className="relative z-10 space-y-2.5 pt-5 border-t border-white/12">
+                    <p className="font-sans text-[12px] font-semibold text-[#7DD3FC]">
+                      Hiring Hubs
+                    </p>
+                    <div className="space-y-2">
+                      {[
+                        { country: "India", cities: "Kolkata, Bengaluru, Mumbai, Delhi" },
+                        { country: "UAE", cities: "Dubai, Sharjah" },
+                        { country: "Singapore", cities: "Singapore" },
+                      ].map((hub) => (
+                        <div
+                          key={hub.country}
+                          className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2"
+                        >
+                          <MapPin className="h-3.5 w-3.5 text-[#00D4FF] shrink-0 mt-0.5" strokeWidth={1.9} />
+                          <p className="font-sans text-[12.5px] leading-snug text-slate-200">
+                            <span className="font-semibold text-white">{hub.country}</span>
+                            {hub.cities !== hub.country && (
+                              <span className="text-slate-300"> — {hub.cities}</span>
+                            )}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Crisp Interactive SaaS Form */}
+                <div className="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-center">
+                  {submitted ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="py-12 text-center max-w-md mx-auto"
+                    >
+                      <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#059669]/12 text-[#059669] ring-1 ring-[#059669]/20">
+                        <CheckCircle2 className="h-7 w-7" strokeWidth={1.85} />
+                      </div>
+                      <h3 className="font-display text-[24px] font-bold tracking-[-0.02em] text-[#0A2540]">
+                        Application Received
+                      </h3>
+                      <p className="mt-2.5 font-sans text-[15px] leading-[1.6] text-[#475569]">
+                        Thank you for your interest in TIS Labs. Your application
+                        has been submitted successfully.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={resetForm}
+                        className="mt-7 inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-6 py-2.5 font-sans text-[13.5px] font-medium text-[#013163] hover:border-[#0284C7] hover:bg-white transition-all cursor-pointer"
+                      >
+                        Submit another application
+                      </button>
+                    </motion.div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+                      {formError && (
+                        <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 font-sans text-[13px] text-red-700">
+                          {formError}
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="full-name" className={labelClass}>
+                            Full Name<span className="text-[#0284C7]">*</span>
+                          </label>
+                          <div className="relative">
+                            <User className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+                            <input
+                              id="full-name"
+                              type="text"
+                              required
+                              value={fullName}
+                              onChange={(e) => setFullName(e.target.value)}
+                              placeholder="Your full name"
+                              className={inputIconClass}
+                            />
                           </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="email" className={labelClass}>
+                            Email Address<span className="text-[#0284C7]">*</span>
+                          </label>
+                          <div className="relative">
+                            <Mail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+                            <input
+                              id="email"
+                              type="email"
+                              required
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              placeholder="you@company.com"
+                              className={inputIconClass}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="phone" className={labelClass}>
+                            Phone Number<span className="text-[#0284C7]">*</span>
+                          </label>
+                          <div className="relative">
+                            <Phone className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+                            <input
+                              id="phone"
+                              type="tel"
+                              required
+                              value={phone}
+                              onChange={(e) => setPhone(e.target.value)}
+                              placeholder="+91 98765 43210"
+                              className={inputIconClass}
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="location" className={labelClass}>
+                            Current Location
+                          </label>
+                          <div className="relative">
+                            <MapPin className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+                            <input
+                              id="location"
+                              type="text"
+                              value={location}
+                              onChange={(e) => setLocation(e.target.value)}
+                              placeholder="City, Country"
+                              className={inputIconClass}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label htmlFor="area" className={labelClass}>
+                            Area of Interest<span className="text-[#0284C7]">*</span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              id="area"
+                              required
+                              value={area}
+                              onChange={(e) => setArea(e.target.value)}
+                              className={cn(inputClass, "appearance-none pr-9 cursor-pointer")}
+                            >
+                              <option value="">Select an area of interest</option>
+                              {AREA_OF_INTEREST_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.8} />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label htmlFor="experience" className={labelClass}>
+                            Years of Experience<span className="text-[#0284C7]">*</span>
+                          </label>
+                          <div className="relative">
+                            <select
+                              id="experience"
+                              required
+                              value={experience}
+                              onChange={(e) => setExperience(e.target.value)}
+                              className={cn(inputClass, "appearance-none pr-9 cursor-pointer")}
+                            >
+                              <option value="">Select experience level</option>
+                              {EXPERIENCE_OPTIONS.map((opt) => (
+                                <option key={opt} value={opt}>
+                                  {opt}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.8} />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="portfolio" className={labelClass}>
+                          LinkedIn / Portfolio URL
+                        </label>
+                        <div className="relative">
+                          <Link2 className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" strokeWidth={1.75} />
+                          <input
+                            id="portfolio"
+                            type="url"
+                            value={portfolioUrl}
+                            onChange={(e) => setPortfolioUrl(e.target.value)}
+                            placeholder="https://linkedin.com/in/yourprofile"
+                            className={inputIconClass}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Sleek Compact SaaS Drag & Drop Resume Zone */}
+                      <div>
+                        <label className={labelClass}>
+                          Upload Your Resume<span className="text-[#0284C7]">*</span>
+                        </label>
+                        <div
+                          onDragOver={(e) => {
+                            e.preventDefault();
+                            setIsDragging(true);
+                          }}
+                          onDragLeave={() => setIsDragging(false)}
+                          onDrop={handleDrop}
+                          onClick={() => fileInputRef.current?.click()}
+                          role="button"
+                          tabIndex={0}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              fileInputRef.current?.click();
+                            }
+                          }}
+                          className={cn(
+                            "group rounded-2xl border border-dashed px-5 py-4 transition-all cursor-pointer",
+                            isDragging
+                              ? "border-[#0284C7] bg-[#EFF6FF] ring-4 ring-[#0284C7]/12"
+                              : resumeError
+                                ? "border-red-400 bg-red-50/40"
+                                : resumeFile
+                                  ? "border-[#0284C7]/60 bg-[#F0F9FF]"
+                                  : "border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#0284C7] hover:bg-[#F0F9FF]/65"
+                          )}
+                        >
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept=".pdf,.docx"
+                            className="hidden"
+                            onChange={(e) =>
+                              validateAndSetFile(e.target.files?.[0])
+                            }
+                          />
+                          {resumeFile ? (
+                            <div className="flex items-center justify-between gap-3">
+                              <div className="flex items-center gap-3 min-w-0">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#013163] to-[#0284C7] text-white">
+                                  <FileText className="h-4.5 w-4.5" strokeWidth={1.8} />
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="font-sans text-[13.5px] font-semibold text-[#0A2540] truncate">
+                                    {resumeFile.name}
+                                  </p>
+                                  <p className="font-sans text-[12px] text-[#475569] tabular-nums">
+                                    {(resumeFile.size / 1024 / 1024).toFixed(2)} MB
+                                  </p>
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setResumeFile(null);
+                                  if (fileInputRef.current) fileInputRef.current.value = "";
+                                }}
+                                aria-label="Remove resume"
+                                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-slate-500 hover:border-red-300 hover:text-red-600 transition-colors cursor-pointer"
+                              >
+                                <X className="h-4 w-4" />
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left">
+                              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#0284C7] group-hover:bg-[#0284C7] group-hover:text-white group-hover:border-transparent transition-colors">
+                                <Upload className="h-4.5 w-4.5" strokeWidth={1.85} />
+                              </span>
+                              <div>
+                                <p className="font-sans text-[13.5px] font-semibold text-[#0A2540]">
+                                  Click to upload or drag and drop your resume.
+                                </p>
+                                <p className="font-sans text-[12px] text-[#64748B]">
+                                  Supported Formats: PDF or DOCX, maximum 5 MB.
+                                </p>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                        {resumeError && (
+                          <p className="mt-1.5 font-sans text-[12.5px] text-red-600">
+                            {resumeError}
+                          </p>
                         )}
                       </div>
-                      {resumeError && (
-                        <p className="mt-1.5 text-[12.5px] text-red-600">
-                          {resumeError}
-                        </p>
-                      )}
-                    </div>
 
-                    <div>
-                      <label
-                        htmlFor="about"
-                        className="block text-[13px] font-medium text-[#0A2540] mb-1.5"
-                      >
-                        Tell Us About Yourself
-                      </label>
-                      <textarea
-                        id="about"
-                        rows={4}
-                        value={about}
-                        onChange={(e) => setAbout(e.target.value)}
-                        placeholder="Tell us about your skills, experience and what interests you about TIS Labs."
-                        className="w-full rounded-sm border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-[14px] text-[#0A2540] placeholder:text-slate-400 focus:border-[#0284C7] focus:outline-none focus:ring-2 focus:ring-[#0284C7]/15 resize-y"
-                      />
-                    </div>
-
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] transition-all cursor-pointer"
-                      >
-                        <span>Submit Application</span>
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                          strokeWidth={1.75}
+                      <div>
+                        <label htmlFor="about" className={labelClass}>
+                          Tell Us About Yourself
+                        </label>
+                        <textarea
+                          id="about"
+                          rows={2}
+                          value={about}
+                          onChange={(e) => setAbout(e.target.value)}
+                          placeholder="Tell us about your skills, experience and what interests you about TIS Labs."
+                          className={cn(inputClass, "resize-none")}
                         />
-                      </button>
-                    </div>
-                  </form>
-                )}
+                      </div>
+
+                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#F1F5F9]">
+                        <p className="font-sans text-[12.5px] text-[#64748B] tabular-nums">
+                          {requiredCount} of 6 required fields completed
+                        </p>
+                        <button
+                          type="submit"
+                          className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#013163] to-[#0284C7] px-7 py-2.5 font-sans text-[14px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(2,132,199,0.58)] hover:from-[#0A2540] hover:to-[#013163] transition-all cursor-pointer"
+                        >
+                          <span>Submit Application</span>
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                            strokeWidth={2}
+                          />
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })()}
         </div>
       </section>
 

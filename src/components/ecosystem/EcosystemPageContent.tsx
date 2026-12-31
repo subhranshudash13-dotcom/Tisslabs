@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity,
   AppWindow,
@@ -74,6 +74,7 @@ function SectionLabel({ label, dark = false }: { label: string; dark?: boolean }
 export function EcosystemPageContent() {
   const [stackTab, setStackTab] = useState<"opensource" | "enterprise">("opensource");
   const [clientTab, setClientTab] = useState(CLIENT_GROUPS[0].id);
+  const prefersReducedMotion = useReducedMotion();
 
   const activeStack = stackTab === "opensource" ? OPEN_SOURCE_STACK : ENTERPRISE_STACK;
   const activeClientGroup =
@@ -84,28 +85,67 @@ export function EcosystemPageContent() {
       {/* MANDATORY FULL-SCREEN LIVING ECOSYSTEM BACKGROUND ANIMATION */}
       <EcosystemMeshCanvas />
 
-      {/* 1. HERO */}
-      <section className="relative z-10 mt-16 overflow-hidden bg-[#0A2540]/88 backdrop-blur-[2px] text-white border-b border-white/10 min-h-[calc(100svh-4rem)] lg:max-h-[660px] flex items-center">
+      {/* 1. HERO — Stripe Startups-inspired dark sculpted optical glass backdrop */}
+      <section className="relative z-10 mt-16 overflow-hidden bg-[#040D19] text-white border-b border-white/10 min-h-[calc(100svh-4rem)] lg:max-h-[680px] flex items-center">
+        {/* Full-bleed sculpted optical glass ribbons with subtle living motion */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { scale: [1.02, 1.06, 1.02], y: [0, -8, 0] }
+          }
+          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/ecosystem/hero-optical-ribbons.jpg"
+            alt="Sculpted translucent blue and cyan optical glass ribbons representing TIS Labs technology ecosystem"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+        </motion.div>
+
+        {/* Left readability scrim + subtle top/bottom edge blend */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 65% 65% at 82% 24%, rgba(0, 212, 255, 0.22) 0%, transparent 65%), radial-gradient(ellipse 55% 65% at 14% 85%, rgba(49, 51, 124, 0.38) 0%, transparent 65%)",
+              "linear-gradient(96deg, rgba(4, 13, 25, 0.90) 0%, rgba(4, 13, 25, 0.68) 40%, rgba(4, 13, 25, 0.14) 72%, rgba(4, 13, 25, 0.24) 100%)",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D19]/55 via-transparent to-[#040D19]/25"
+        />
+
+        {/* Soft luminous drifting cyan ambient bloom */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: [0.22, 0.44, 0.22], scale: [1, 1.08, 1] }
+          }
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute right-[12%] top-[18%] h-[300px] w-[360px] rounded-full bg-[#00D4FF]/18 blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="max-w-4xl"
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[660px]"
           >
             <SectionLabel label="Our Ecosystem" dark />
-            <h1 className="font-display text-[36px] sm:text-[50px] lg:text-[60px] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+            <h1 className="font-display text-[36px] sm:text-[48px] lg:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-white text-balance">
               Built on strong partnerships. Powered by the right technology.
             </h1>
-            <p className="mt-6 max-w-2xl text-[17px] sm:text-[18.5px] leading-[1.6] text-slate-200">
+            <p className="mt-6 max-w-[56ch] font-sans text-[16.5px] sm:text-[18px] leading-[1.62] text-slate-200/92">
               At TIS Labs, we bring together global technology providers,
               enterprise platforms, open-source solutions and engineering
               expertise to build reliable, scalable and future-ready IT
@@ -114,17 +154,17 @@ export function EcosystemPageContent() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="#partner-cta"
-                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
+                className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-sans text-[14.5px] font-semibold text-[#040D19] shadow-[0_14px_30px_-14px_rgba(0,212,255,0.45)] hover:bg-[#E0F2FE] transition-all"
               >
                 <span>Become a Partner</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  strokeWidth={1.75}
+                  strokeWidth={2}
                 />
               </Link>
               <Link
                 href="#technology-stack"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[15px] font-medium text-white hover:bg-white/20 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.08] backdrop-blur-md px-6 py-3 font-sans text-[14.5px] font-medium text-white hover:bg-white/[0.16] transition-colors"
               >
                 Explore Our Technology Stack
               </Link>
@@ -466,54 +506,111 @@ export function EcosystemPageContent() {
       {/* 7. PARTNER WITH TIS LABS (CTA) */}
       <section
         id="partner-cta"
-        className="relative z-10 overflow-hidden bg-[#0A2540]/92 backdrop-blur-[2px] text-white py-16 sm:py-20"
+        className="relative z-10 overflow-hidden bg-[#040D19] text-white min-h-[420px] sm:min-h-[460px] flex items-center scroll-mt-16"
       >
-        <Image
-          src="/images/ecosystem/partner-cta.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-35"
+        {/* Full-bleed twilight architectural boardroom backdrop with subtle Ken Burns breath */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion ? undefined : { scale: [1.02, 1.06, 1.02] }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/ecosystem/partner-cta-architecture.jpg"
+            alt="Illuminated glass executive conference tower at twilight overlooking city skyline"
+            fill
+            sizes="100vw"
+            className="object-cover object-right"
+          />
+        </motion.div>
+
+        {/* Directional sapphire vignette preserving crisp left contrast & glowing glass boardroom */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(4,13,25,0.92) 0%, rgba(4,19,38,0.74) 44%, rgba(4,19,38,0.18) 76%, rgba(4,13,25,0.42) 100%)",
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(120deg, rgba(10,37,64,0.92) 0%, rgba(1,49,99,0.82) 55%, rgba(27,28,94,0.88) 100%)",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D19]/55 via-transparent to-[#040D19]/30"
         />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center">
-          <h2 className="font-display text-[30px] sm:text-[42px] font-bold leading-[1.1] tracking-[-0.03em] text-white">
-            Partner With TIS Labs
-          </h2>
-          <p className="mt-4 text-[16px] sm:text-[17px] leading-[1.6] text-slate-200">
-            We are open to working with technology providers, OEMs, solution
-            providers and organisations looking to collaborate on infrastructure
-            and technology initiatives.
-          </p>
-          <p className="mt-2.5 text-[15.5px] leading-[1.6] text-slate-300">
-            If you are interested in building solutions together or exploring a
-            business partnership with TIS Labs, we would be happy to connect.
-          </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[15px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
             >
-              <span>Become a Partner</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[15px] font-medium text-white hover:bg-white/20 transition-colors"
+              <div className="flex items-center gap-2.5 mb-4">
+                <span
+                  aria-hidden="true"
+                  className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                />
+                <span className="font-sans text-[12.5px] font-semibold tracking-[0.04em] text-[#00D4FF]">
+                  Our Ecosystem
+                </span>
+              </div>
+
+              <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[50px] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+                Partner With TIS Labs
+              </h2>
+              <p className="mt-5 max-w-[54ch] font-sans text-[15.5px] sm:text-[17px] leading-[1.62] text-slate-200/92">
+                We are open to working with technology providers, OEMs, solution
+                providers and organisations looking to collaborate on
+                infrastructure and technology initiatives.
+              </p>
+              <p className="mt-3 max-w-[54ch] font-sans text-[15px] sm:text-[15.5px] leading-[1.6] text-slate-300/90">
+                If you are interested in building solutions together or exploring
+                a business partnership with TIS Labs, we would be happy to
+                connect.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 lg:flex lg:justify-end"
             >
-              <span>Contact Us</span>
-            </Link>
+              <div className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/18 bg-[#041326]/58 backdrop-blur-xl p-6 sm:p-7 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.72)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+                />
+
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href="/contact-us#contact-form"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-sans text-[14.5px] font-semibold text-[#040D19] shadow-[0_14px_30px_-14px_rgba(0,212,255,0.45)] hover:bg-[#E0F2FE] transition-all"
+                  >
+                    <span>Become a Partner</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={2}
+                    />
+                  </Link>
+                  <Link
+                    href="/contact-us"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.08] px-6 py-3.5 font-sans text-[14.5px] font-medium text-white hover:bg-white/[0.16] transition-all"
+                  >
+                    <span>Contact Us</span>
+                    <ArrowRight
+                      className="h-4 w-4 opacity-80 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={1.9}
+                    />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

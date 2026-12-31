@@ -1,15 +1,21 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
+  Briefcase,
+  Calendar,
   CheckCircle2,
   ExternalLink,
+  FileText,
+  LifeBuoy,
   Mail,
+  MessageSquare,
   Phone,
+  type LucideIcon,
 } from "lucide-react";
 import {
   IndiaFlagCircle,
@@ -18,53 +24,62 @@ import {
 } from "@/components/careers/CountryFlags";
 import { cn } from "@/lib/utils";
 
-const HELP_ROUTING = [
+const HELP_ROUTING: readonly {
+  title: string;
+  description: string;
+  button: string;
+  href: string;
+  enquiryType: string | null;
+  icon: LucideIcon;
+}[] = [
   {
-    index: "01",
     title: "Request a Proposal",
     description:
       "Have a project in mind? Share your business and technology requirements and we will prepare a tailored proposal.",
     button: "Request a Proposal",
     href: "#contact-form",
     enquiryType: "Sales and Business Enquiry",
+    icon: FileText,
   },
   {
-    index: "02",
     title: "Book an Appointment",
     description:
       "Schedule a meeting with our technology and business experts to discuss your infrastructure roadmap.",
     button: "Book an Appointment",
     href: "#contact-form",
     enquiryType: "Technology Consulting",
+    icon: Calendar,
   },
   {
-    index: "03",
     title: "General Business Enquiry",
     description:
       "Have a question about TIS Labs, our capabilities, or how we can support your organisation?",
     button: "Send an Enquiry",
     href: "#contact-form",
     enquiryType: "General Enquiry",
+    icon: MessageSquare,
   },
   {
-    index: "04",
     title: "Technical Support",
     description:
       "Need assistance with an existing deployment, infrastructure issue, or ongoing managed service?",
     button: "Get Support",
     href: "/customer-support",
     enquiryType: null,
+    icon: LifeBuoy,
   },
   {
-    index: "05",
     title: "Careers",
     description:
       "Interested in joining TIS Labs? Explore current opportunities and learn more about working with us.",
     button: "Explore Careers",
     href: "/careers",
     enquiryType: null,
+    icon: Briefcase,
   },
 ] as const;
+
+const HELP_STEP_MS = 3800;
 
 const ENQUIRY_TYPES = [
   "Sales and Business Enquiry",
@@ -233,6 +248,17 @@ export function ContactUsContent() {
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [regionFilter, setRegionFilter] = useState<"All" | RegionKey>("All");
+  const [activeHelp, setActiveHelp] = useState(0);
+  const [helpPaused, setHelpPaused] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (helpPaused || prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveHelp((prev) => (prev + 1) % HELP_ROUTING.length);
+    }, HELP_STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [helpPaused, prefersReducedMotion]);
 
   const visibleLocations =
     regionFilter === "All"
@@ -334,62 +360,220 @@ export function ContactUsContent() {
         </div>
       </section>
 
-      {/* 2. HOW CAN WE HELP YOU? — Crisp 5-Column Hairline Routing Strip */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-12 sm:py-14">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#013163] mb-5">
-            How Can We Help You?
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-t border-l border-[#E2E8F0]">
-            {HELP_ROUTING.map((item) => (
-              <div
-                key={item.title}
-                className="group relative flex flex-col justify-between p-6 border-r border-b border-[#E2E8F0] bg-white hover:bg-[#FAFBFD] transition-colors"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#013163] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
-                />
-                <div>
-                  <span className="font-mono text-[10.5px] font-semibold text-[#0284C7] tracking-[0.08em]">
-                    {item.index}
-                  </span>
-                  <h2 className="mt-3 text-[17px] font-medium leading-snug tracking-[-0.015em] text-[#0A2540]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-2 text-[13px] leading-[1.55] text-[#475569]">
-                    {item.description}
-                  </p>
-                </div>
+      {/* 2. HOW CAN WE HELP YOU? — Stripe-Inspired Sequential Animated Routing Flow */}
+      <section
+        className="relative overflow-hidden bg-[#F7FAFC] border-b border-[#E2E8F0] py-12 sm:py-14"
+        onMouseEnter={() => setHelpPaused(true)}
+        onMouseLeave={() => setHelpPaused(false)}
+      >
+        {/* Subtle vertical hairline glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[12%] top-0 h-[260px] w-[420px] rounded-full bg-[#00D4FF]/8 blur-3xl"
+        />
 
-                <div className="mt-5 pt-4 border-t border-[#E2E8F0]/80">
-                  {item.enquiryType ? (
-                    <button
-                      type="button"
-                      onClick={() => scrollToForm(item.enquiryType)}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0284C7] hover:text-[#013163] transition-colors cursor-pointer"
-                    >
-                      <span>{item.button}</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                        strokeWidth={1.75}
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="h-[2px] w-6 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+              />
+              <span className="font-display text-[14px] font-semibold tracking-[-0.01em] text-[#0A2540]">
+                How Can We Help You?
+              </span>
+            </div>
+
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 shadow-sm">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[#0284C7]"
+                aria-hidden="true"
+              />
+              <span className="font-sans text-[12px] font-medium text-[#475569] tabular-nums">
+                Step {activeHelp + 1} of {HELP_ROUTING.length}
+              </span>
+            </div>
+          </div>
+
+          {/* Connected Sequential Progress Rail (desktop) */}
+          <div className="relative hidden lg:block mb-5 px-[10%]">
+            <div className="relative h-[2px] w-full rounded-full bg-[#DCE6F0]">
+              <motion.div
+                initial={false}
+                animate={{
+                  width: `${(activeHelp / (HELP_ROUTING.length - 1)) * 100}%`,
+                }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full rounded-full bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF]"
+              />
+            </div>
+
+            <div className="absolute inset-x-[10%] top-1/2 -translate-y-1/2 flex items-center justify-between">
+              {HELP_ROUTING.map((item, idx) => {
+                const isCurrent = idx === activeHelp;
+                const isCompleted = idx < activeHelp;
+                return (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => setActiveHelp(idx)}
+                    aria-label={`Highlight step ${idx + 1}: ${item.title}`}
+                    className="relative flex h-6 w-6 items-center justify-center cursor-pointer focus:outline-none"
+                  >
+                    {isCurrent && !prefersReducedMotion && (
+                      <motion.span
+                        layoutId="contact-help-node-ring"
+                        className="absolute inset-0 rounded-full bg-[#0284C7]/20"
+                        transition={{ type: "spring", stiffness: 360, damping: 28 }}
                       />
-                    </button>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#0284C7] hover:text-[#013163] transition-colors"
-                    >
-                      <span>{item.button}</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
-                        strokeWidth={1.75}
-                      />
-                    </Link>
+                    )}
+                    <span
+                      className={cn(
+                        "relative z-10 h-2.5 w-2.5 rounded-full transition-all duration-300",
+                        isCurrent
+                          ? "bg-[#0284C7] ring-2 ring-white shadow-sm scale-125"
+                          : isCompleted
+                            ? "bg-[#013163] ring-2 ring-white"
+                            : "bg-[#CBD5E1] ring-2 ring-white hover:bg-[#94A3B8]"
+                      )}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 5 Sequential Animated Routing Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-stretch">
+            {HELP_ROUTING.map((item, idx) => {
+              const Icon = item.icon;
+              const isActive = idx === activeHelp;
+              return (
+                <motion.article
+                  key={item.title}
+                  initial={
+                    prefersReducedMotion ? undefined : { opacity: 0, y: 16 }
+                  }
+                  whileInView={
+                    prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
+                  }
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.42,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  onMouseEnter={() => setActiveHelp(idx)}
+                  onClick={() => setActiveHelp(idx)}
+                  className={cn(
+                    "group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border p-5 transition-all duration-300 cursor-pointer",
+                    isActive
+                      ? "border-[#0284C7]/50 bg-white shadow-[0_22px_48px_-22px_rgba(1,49,99,0.22)] -translate-y-1"
+                      : "border-[#E2E8F0] bg-white/80 hover:border-[#CBD5E1] hover:bg-white shadow-[0_6px_18px_-14px_rgba(10,37,64,0.12)]"
                   )}
-                </div>
-              </div>
-            ))}
+                >
+                  {/* Shared top beam on active step */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="contact-help-top-beam"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF]"
+                    />
+                  )}
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span
+                        className={cn(
+                          "flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300",
+                          isActive
+                            ? "bg-gradient-to-br from-[#013163] to-[#0284C7] text-white shadow-[0_10px_22px_-10px_rgba(2,132,199,0.65)]"
+                            : "bg-[#EFF6FF] text-[#0284C7] group-hover:bg-[#DBEAFE]"
+                        )}
+                      >
+                        <Icon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+                      </span>
+                      <span
+                        className={cn(
+                          "font-sans text-[12px] font-semibold tabular-nums transition-colors",
+                          isActive ? "text-[#0284C7]" : "text-slate-400"
+                        )}
+                      >
+                        {idx + 1}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-[17px] font-semibold leading-snug tracking-[-0.015em] text-[#0A2540]">
+                      {item.title}
+                    </h2>
+                    <p className="mt-2 font-sans text-[13.5px] leading-[1.56] text-[#475569]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-[#F1F5F9]">
+                    {item.enquiryType ? (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          scrollToForm(item.enquiryType ?? undefined);
+                        }}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold transition-colors cursor-pointer",
+                          isActive
+                            ? "text-[#013163]"
+                            : "text-[#0284C7] hover:text-[#013163]"
+                        )}
+                      >
+                        <span>{item.button}</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                          strokeWidth={2}
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 font-sans text-[13px] font-semibold transition-colors",
+                          isActive
+                            ? "text-[#013163]"
+                            : "text-[#0284C7] hover:text-[#013163]"
+                        )}
+                      >
+                        <span>{item.button}</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                          strokeWidth={2}
+                        />
+                      </Link>
+                    )}
+                  </div>
+
+                  {/* Subtle bottom auto-advance hairline on active card */}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[#E8F3FB]"
+                    >
+                      <motion.span
+                        key={`${activeHelp}-${helpPaused ? "p" : "r"}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={
+                          helpPaused || prefersReducedMotion
+                            ? { duration: 0.2 }
+                            : { duration: HELP_STEP_MS / 1000, ease: "linear" }
+                        }
+                        className="block h-full w-full origin-left bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                      />
+                    </span>
+                  )}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { HeroWaveCanvas } from "@/components/sections/HeroWaveCanvas";
 
 const PARTNER_LOGOS = [
   {
@@ -42,79 +41,72 @@ const PARTNER_LOGOS = [
 ] as const;
 
 /**
- * TIS Labs Hero Section — Stripe-inspired minimal layout on pure white canvas
- * with horizontal brand-palette flowing silk ribbon animation and partner logos
- * floating directly over the wave.
+ * TIS Labs Hero Section — modeled directly after stripe.com/in:
+ * - Lush diagonal folded silk plume on the right sweeping behind the crisp white canvas
+ * - Clean, vertically centered editorial headline + CTAs
+ * - Solid white horizontal Our Partners band cleanly separating logos from the plume
  */
 export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative mt-16 w-full overflow-hidden bg-white border-b border-[#E2E8F0] min-h-[460px] lg:min-h-[calc(100svh-12.5rem)] lg:max-h-[760px] flex flex-col justify-between"
+      className="relative w-full overflow-hidden bg-transparent border-b border-[#E2E8F0]/70 min-h-[420px] lg:h-[calc(100svh-9.75rem)] lg:max-h-[600px] flex flex-col justify-between"
     >
-      {/* Horizontal Stripe-inspired brand-colored flowing silk ribbon animation */}
-      <HeroWaveCanvas />
 
-      {/* Soft top-left white veil to guarantee effortless headline contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 68% 58% at 22% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.56) 52%, rgba(255,255,255,0) 100%)",
-        }}
-      />
+      {/* Lower-Centered Editorial Hero Area */}
+      <div className="relative z-10 flex-1 flex items-end">
+        <div className="mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 pt-10 pb-8 sm:pb-10 lg:pb-11">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-[720px]"
+          >
+            <h1 className="font-display text-[26px] sm:text-[36px] lg:text-[42px] xl:text-[46px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0A2540]">
+              Design, deploy and manage the intelligent IT infrastructure{" "}
+              <span className="text-[#475569]/85 font-normal">
+                that powers tomorrow&apos;s breakthroughs and drives enterprise
+                innovation.
+              </span>
+            </h1>
 
-      {/* Primary Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 pt-10 sm:pt-12 lg:pt-14 pb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-[900px]"
-        >
-          <h1 className="text-[26.5px] sm:text-[38.5px] lg:text-[46.5px] xl:text-[50.5px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0A2540]">
-            Design, deploy and manage the intelligent IT infrastructure{" "}
-            <span className="text-[#475569]/80 font-normal">
-              that powers tomorrow&apos;s breakthroughs and drives enterprise
-              innovation.
-            </span>
-          </h1>
+            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/contact-us#contact-form"
+                className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </Link>
 
-          {/* CTA Buttons */}
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[13px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all"
-            >
-              <span>Book a Consultation</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white/90 backdrop-blur-sm px-6 py-3 text-[13px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
-            >
-              <span>Explore Our Services</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
-              />
-            </Link>
-          </div>
-        </motion.div>
+              <Link
+                href="/services"
+                className="group inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white/95 backdrop-blur-sm px-6 py-2.5 text-[14px] font-medium text-[#0A2540] hover:border-[#0284C7] hover:text-[#013163] transition-colors"
+              >
+                <span>Explore Our Services</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Technology Partner Logos floating directly over the wave animation */}
-      <div id="partners" className="relative z-20 w-full">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 pt-4 pb-6 sm:pb-7">
-          <p className="text-center font-sans text-[12px] font-bold uppercase tracking-[0.08em] text-[#013163] mb-4 drop-shadow-[0_1px_8px_rgba(255,255,255,0.95)]">
+      {/* Transparent Our Partners Band so the diagonal silk plume sweeps cleanly along the right edge */}
+      <div
+        id="partners"
+        className="relative z-20 w-full bg-white/55 backdrop-blur-[2px] border-t border-[#E2E8F0]/70"
+      >
+        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-3.5 sm:py-4">
+          <p className="text-center font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#013163] mb-2.5">
             Our Partners
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-6 gap-x-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 items-center justify-items-center gap-y-4 gap-x-10">
             {PARTNER_LOGOS.map((partner) => (
               <div
                 key={partner.id}
@@ -126,7 +118,7 @@ export function HeroSection() {
                   width={partner.width}
                   height={partner.height}
                   unoptimized={partner.src.endsWith(".svg")}
-                  className={`object-contain drop-shadow-[0_1px_10px_rgba(255,255,255,0.9)] ${partner.className}`}
+                  className={`object-contain scale-[0.9] ${partner.className}`}
                 />
               </div>
             ))}

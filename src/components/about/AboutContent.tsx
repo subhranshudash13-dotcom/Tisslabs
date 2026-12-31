@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CoreValuesShowcase } from "./CoreValuesShowcase";
 
 const STATS = [
   { value: "17+", label: "Years of experience" },
@@ -14,45 +15,6 @@ const STATS = [
   { value: "222+", label: "Clients served" },
   { value: "24/7", label: "Infrastructure support" },
   { value: "7+", label: "Offices across Asia" },
-] as const;
-
-const CORE_VALUES = [
-  {
-    title: "Engineering Excellence",
-    description:
-      "High technical standards across every solution we design, implement and manage.",
-    image: "/images/about/val-excellence.jpg",
-  },
-  {
-    title: "Customer First",
-    description:
-      "Our clients' objectives and long-term success sit at the center of everything we do.",
-    image: "/images/about/val-customer.jpg",
-  },
-  {
-    title: "Innovation",
-    description:
-      "Continuously adopting emerging technologies that deliver measurable business value.",
-    image: "/images/about/val-innovation.jpg",
-  },
-  {
-    title: "Integrity",
-    description:
-      "Relationships built on honesty, transparency and clear accountability.",
-    image: "/images/about/val-integrity.jpg",
-  },
-  {
-    title: "Collaboration",
-    description:
-      "Working closely with clients, partners and engineering teams toward shared outcomes.",
-    image: "/images/about/val-collaboration.jpg",
-  },
-  {
-    title: "Continuous Improvement",
-    description:
-      "Constantly advancing our skills, processes and capabilities to deliver better results.",
-    image: "/images/about/val-improvement.jpg",
-  },
 ] as const;
 
 const APPROACH_STEPS = [
@@ -109,7 +71,7 @@ const LEADERSHIP: readonly {
 }[] = [
   {
     id: "ashish-kumar",
-    photo: "/images/leadership/ashish-kumar.png",
+    photo: "/images/leadership/ashish-kumar-studio.jpg",
     name: "Ashish Kumar",
     role: "CFO & Director",
     responsibility:
@@ -118,7 +80,7 @@ const LEADERSHIP: readonly {
   },
   {
     id: "sreeram-pa",
-    photo: "/images/leadership/sreeram-pa.png",
+    photo: "/images/leadership/sreeram-pa-studio.jpg",
     name: "Sreeram P. A.",
     role: "CEO & Director",
     responsibility:
@@ -127,15 +89,16 @@ const LEADERSHIP: readonly {
   },
   {
     id: "souradip-banerjee",
-    photo: "/images/leadership/souradip-banerjee.png",
+    photo: "/images/leadership/souradip-banerjee-studio.jpg",
     name: "Souradip Banerjee",
     role: "COO & Director",
     responsibility:
       "Business operations, organizational efficiency and operational excellence.",
+    linkedin: "https://www.linkedin.com/in/souradip-banerjee-64706422/",
   },
   {
     id: "chitwan-bansal",
-    photo: "/images/leadership/chitwan-bansal.png",
+    photo: "/images/leadership/chitwan-bansal-studio.jpg",
     name: "Chitwan Bansal",
     role: "National Head – Delivery & Operations",
     responsibility:
@@ -225,6 +188,7 @@ function SectionLabel({ label, dark = false }: { label: string; dark?: boolean }
 export function AboutContent() {
   const [activeApproach, setActiveApproach] = useState(0);
   const [regionFilter, setRegionFilter] = useState<RegionFilter>("ALL");
+  const prefersReducedMotion = useReducedMotion();
 
   const visibleOffices =
     regionFilter === "ALL"
@@ -374,43 +338,11 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* 3. CORE VALUES — Sharp White Hairline Editorial Matrix */}
-      <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
-          <div className="max-w-2xl mb-9">
-            <SectionLabel label="Our Core Values" />
-            <h2 className="font-display text-[28px] sm:text-[36px] font-bold leading-[1.12] tracking-[-0.025em] text-[#0A2540]">
-              Principles that guide every architecture we deliver.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 rounded-md overflow-hidden border-t border-l border-[#E2E8F0] bg-white">
-            {CORE_VALUES.map((val, idx) => (
-              <article
-                key={val.title}
-                className="group relative border-r border-b border-[#E2E8F0] p-7 sm:p-8 hover:bg-[#FAFBFD] transition-colors"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#013163] to-[#00D4FF] scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
-                />
-                <span className="font-mono text-[11px] font-semibold text-[#0284C7] tracking-[0.08em]">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-4 font-display text-[19px] font-bold tracking-[-0.015em] text-[#0A2540]">
-                  {val.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-[1.6] text-[#475569]">
-                  {val.description}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 3. CORE VALUES — Stripe-Inspired Floating Card Cascade */}
+      <CoreValuesShowcase />
 
       {/* 4. OUR APPROACH — Compact Interactive Photographic Showcase */}
-      <section className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14">
+      <section id="approach" className="bg-white border-b border-[#E2E8F0] py-12 sm:py-14 scroll-mt-20">
         <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
           <div className="max-w-2xl mb-7">
             <SectionLabel label="Our Approach" />
@@ -607,7 +539,7 @@ export function AboutContent() {
                       alt={`${leader.name} — ${leader.role}`}
                       width={176}
                       height={176}
-                      className="h-[176px] w-[176px] rounded-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="h-[176px] w-[176px] rounded-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </div>
                 </div>
@@ -868,46 +800,121 @@ export function AboutContent() {
         </div>
       </section>
 
-      {/* FINAL PHOTOGRAPHIC CTA */}
-      <section className="relative overflow-hidden bg-[#0A2540] text-white py-14 sm:py-16">
-        <Image
-          src="/images/about/final-cta.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-45"
-        />
+      {/* FINAL ARCHITECTURAL CTA */}
+      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[420px] sm:min-h-[460px] flex items-center">
+        {/* Full-bleed architectural image with subtle Ken Burns breath */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion ? undefined : { scale: [1.02, 1.065, 1.02] }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/about/cta-architecture-banner.jpg"
+            alt="Soaring glass and steel enterprise headquarters atrium at blue hour"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </motion.div>
+
+        {/* Directional sapphire vignette preserving crisp left contrast & glowing right architecture */}
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(120deg, rgba(10,37,64,0.92) 0%, rgba(1,49,99,0.82) 55%, rgba(27,28,94,0.88) 100%)",
+              "linear-gradient(100deg, rgba(4,13,25,0.92) 0%, rgba(4,19,38,0.78) 44%, rgba(1,49,99,0.34) 78%, rgba(4,13,25,0.58) 100%)",
           }}
         />
-        <div className="relative z-10 mx-auto max-w-3xl px-6 md:px-8 text-center">
-          <h2 className="font-display text-[30px] sm:text-[40px] font-bold leading-[1.1] tracking-[-0.03em] text-white">
-            Let&apos;s build the future together.
-          </h2>
-          <p className="mt-4 text-[16px] leading-[1.6] text-slate-200 max-w-2xl mx-auto">
-            Whether you are modernizing existing infrastructure, deploying new
-            technology or managing IT operations, connect with our team to
-            explore how TIS Labs can support your organization.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact-us#contact-form"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 text-[14.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.5)] hover:from-white hover:to-white hover:text-[#0A2540] transition-all"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D19]/60 via-transparent to-[#040D19]/35"
+        />
+
+        {/* Soft luminous cyan drift glow */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: [0.35, 0.58, 0.35], x: [0, 18, 0] }
+          }
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-24 right-[14%] h-[280px] w-[420px] rounded-full bg-[#00D4FF]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy Block */}
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
             >
-              <span>Book a Consultation</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" strokeWidth={1.75} />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="group inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 backdrop-blur-sm px-6 py-3 text-[14.5px] font-medium text-white hover:bg-white/20 transition-colors"
+              <div className="flex items-center gap-2.5 mb-4">
+                <span
+                  aria-hidden="true"
+                  className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                />
+                <span className="font-sans text-[12.5px] font-semibold tracking-[0.08em] uppercase text-[#00D4FF]">
+                  Consult · Create · Commit
+                </span>
+              </div>
+
+              <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.06] tracking-[-0.03em] text-white text-balance max-w-[14ch]">
+                Let&apos;s build the future together.
+              </h2>
+
+              <p className="mt-5 font-sans text-[15.5px] sm:text-[17px] leading-[1.62] text-slate-200/92 max-w-[54ch]">
+                Whether you are modernizing existing infrastructure, deploying new
+                technology or managing IT operations, connect with our team to
+                explore how TIS Labs can support your organization.
+              </p>
+            </motion.div>
+
+            {/* Right Frosted Glass Action Panel */}
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 lg:flex lg:justify-end"
             >
-              <span>Contact Us</span>
-            </Link>
+              <div className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/18 bg-[#041326]/58 backdrop-blur-xl p-6 sm:p-7 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.72)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+                />
+
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href="/contact-us#contact-form"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-sans text-[14.5px] font-semibold text-[#040D19] shadow-[0_14px_30px_-14px_rgba(0,212,255,0.45)] hover:bg-[#E0F2FE] transition-all"
+                  >
+                    <span>Book a Consultation</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={2}
+                    />
+                  </Link>
+                  <Link
+                    href="/contact-us"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.08] px-6 py-3.5 font-sans text-[14.5px] font-medium text-white hover:bg-white/[0.16] transition-all"
+                  >
+                    <span>Contact Us</span>
+                    <ArrowRight
+                      className="h-4 w-4 opacity-80 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={1.9}
+                    />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>

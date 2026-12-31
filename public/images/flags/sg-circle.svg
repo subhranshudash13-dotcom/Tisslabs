@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 36 36">
+  <rect width="36" height="36" fill="#ffffff"/>
+  <rect width="36" height="18" fill="#ed2939"/>
+  <g transform="translate(6.5, 2.6) scale(0.76)">
+    <circle cx="11.405" cy="9" r="6.4" fill="#ffffff"/>
+    <circle cx="14.3" cy="9" r="6.4" fill="#ed2939"/>
+    <path id="sg-star" fill="#ffffff" d="m14.9 3.6-0.96 2.96 2.52-1.83h-3.11l2.52 1.83z"/>
+    <g id="sg-stars">
+      <use xlink:href="#sg-star" transform="rotate(72 14.9 9)"/>
+      <use xlink:href="#sg-star" transform="rotate(216 14.9 9)"/>
+    </g>
+    <use xlink:href="#sg-stars" transform="rotate(72 14.9 9)"/>
+  </g>
+</svg>

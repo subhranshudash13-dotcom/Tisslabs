@@ -2,109 +2,151 @@
 
 import { useEffect, useRef } from "react";
 
-interface RibbonConfig {
-  /** Base vertical center as a fraction of canvas height (0–1) */
-  baseY: number;
-  /** Wave amplitude as a fraction of canvas height */
-  amp: number;
-  /** Primary wave frequency across width */
-  freq: number;
-  /** Secondary harmonic amplitude */
-  amp2: number;
-  /** Secondary harmonic frequency */
-  freq2: number;
-  /** Speed multiplier */
-  speed: number;
-  /** Starting phase offset */
+interface SilkRibbon {
+  topX: number;
+  botX: number;
+  bend: number;
+  wTop: number;
+  wMid: number;
+  wBot: number;
   phase: number;
-  /** Number of fine parallel silk strands inside this ribbon */
-  strands: number;
-  /** Base half-thickness in pixels (scales gently with height) */
-  thickness: number;
-  /** Horizontal twist frequency creating pinch & fan regions like Stripe's ribbon */
-  twistFreq: number;
-  /** Gradient color stops (strictly TIS Labs Brand Guidelines §3) */
-  colors: Array<{ stop: number; color: string }>;
-  /** Overall opacity of this ribbon band */
+  speed: number;
+  amp: number;
+  freq: number;
+  twist: number;
   alpha: number;
-  /** Vertical slope from left to right (fraction of height; negative sweeps upward) */
-  slope: number;
+  striations: number;
+  stops: Array<[number, string]>;
+  hasSheen?: boolean;
 }
 
-const RIBBONS: RibbonConfig[] = [
-  // Primary wide back ribbon — soft Electric Cyan → Action Blue → Slate Violet
+/**
+ * High-energy, Stripe-inspired liquid folded silk plume rendered on HTML5 Canvas.
+ * Combines 5 layered painterly bezier ribbons, ambient bloom halos, traveling
+ * specular light filaments, satin micro-striations, and smooth cursor bending —
+ * strictly in the TIS Labs brand palette.
+ */
+const RIBBONS: SilkRibbon[] = [
+  // 1. Wide atmospheric ice-blue entry veil
   {
-    baseY: 0.72,
-    amp: 0.11,
-    freq: 1.35,
-    amp2: 0.045,
-    freq2: 2.6,
-    speed: 0.38,
-    phase: 0.4,
-    strands: 46,
-    thickness: 128,
-    twistFreq: 1.15,
-    colors: [
-      { stop: 0.0, color: "#00D4FF" },
-      { stop: 0.28, color: "#0284C7" },
-      { stop: 0.56, color: "#00527A" },
-      { stop: 0.78, color: "#31337C" },
-      { stop: 1.0, color: "#1B1C5E" },
+    topX: 0.56,
+    botX: 0.91,
+    bend: 0.1,
+    wTop: 0.24,
+    wMid: 0.22,
+    wBot: 0.18,
+    phase: 0.0,
+    speed: 0.42,
+    amp: 0.028,
+    freq: 1.5,
+    twist: 1.2,
+    alpha: 0.68,
+    striations: 46,
+    stops: [
+      [0.0, "rgba(186, 230, 253, 0.78)"],
+      [0.24, "rgba(125, 211, 252, 0.82)"],
+      [0.52, "rgba(56, 189, 248, 0.84)"],
+      [0.78, "rgba(49, 51, 124, 0.88)"],
+      [1.0, "rgba(27, 28, 94, 0.92)"],
     ],
-    alpha: 0.44,
-    slope: -0.18,
   },
-  // Secondary sculptural ribbon — Deep Navy → Ocean Teal → Electric Cyan sheen
+  // 2. Vivid core silk sheet — Electric Cyan → Action Blue → Ocean Teal → Deep Navy
   {
-    baseY: 0.79,
-    amp: 0.125,
-    freq: 1.65,
-    amp2: 0.038,
-    freq2: 3.1,
-    speed: 0.46,
-    phase: 2.1,
-    strands: 42,
-    thickness: 102,
-    twistFreq: 1.45,
-    colors: [
-      { stop: 0.0, color: "#013163" },
-      { stop: 0.32, color: "#00527A" },
-      { stop: 0.62, color: "#0284C7" },
-      { stop: 0.84, color: "#00D4FF" },
-      { stop: 1.0, color: "#31337C" },
-    ],
-    alpha: 0.48,
-    slope: -0.24,
-  },
-  // Foreground luminous highlight ribbon — crisp Midnight Indigo → Cyan → Action Blue
-  {
-    baseY: 0.85,
-    amp: 0.085,
-    freq: 1.15,
-    amp2: 0.032,
-    freq2: 2.3,
+    topX: 0.67,
+    botX: 0.96,
+    bend: 0.125,
+    wTop: 0.2,
+    wMid: 0.185,
+    wBot: 0.14,
+    phase: 1.35,
     speed: 0.52,
-    phase: 4.0,
-    strands: 34,
-    thickness: 76,
-    twistFreq: 1.7,
-    colors: [
-      { stop: 0.0, color: "#1B1C5E" },
-      { stop: 0.35, color: "#31337C" },
-      { stop: 0.64, color: "#0284C7" },
-      { stop: 0.88, color: "#00D4FF" },
-      { stop: 1.0, color: "#013163" },
+    amp: 0.032,
+    freq: 1.85,
+    twist: 1.65,
+    alpha: 0.92,
+    striations: 62,
+    hasSheen: true,
+    stops: [
+      [0.0, "rgba(0, 212, 255, 0.95)"],
+      [0.22, "rgba(2, 132, 199, 0.98)"],
+      [0.52, "rgba(0, 82, 122, 0.96)"],
+      [0.78, "rgba(1, 49, 99, 0.96)"],
+      [1.0, "rgba(27, 28, 94, 0.98)"],
     ],
-    alpha: 0.5,
-    slope: -0.14,
+  },
+  // 3. Sculpted inner Indigo/Violet shadow fold
+  {
+    topX: 0.78,
+    botX: 0.99,
+    bend: 0.075,
+    wTop: 0.155,
+    wMid: 0.14,
+    wBot: 0.11,
+    phase: 2.9,
+    speed: 0.62,
+    amp: 0.025,
+    freq: 2.2,
+    twist: 1.9,
+    alpha: 0.86,
+    striations: 48,
+    hasSheen: true,
+    stops: [
+      [0.0, "rgba(49, 51, 124, 0.92)"],
+      [0.3, "rgba(2, 132, 199, 0.95)"],
+      [0.58, "rgba(0, 212, 255, 0.94)"],
+      [0.84, "rgba(0, 82, 122, 0.96)"],
+      [1.0, "rgba(1, 49, 99, 0.98)"],
+    ],
+  },
+  // 4. Crisp luminous cyan energy crest weaving across the center fold
+  {
+    topX: 0.73,
+    botX: 0.97,
+    bend: 0.14,
+    wTop: 0.068,
+    wMid: 0.082,
+    wBot: 0.055,
+    phase: 4.1,
+    speed: 0.74,
+    amp: 0.036,
+    freq: 2.0,
+    twist: 2.2,
+    alpha: 0.82,
+    striations: 32,
+    hasSheen: true,
+    stops: [
+      [0.0, "rgba(255, 255, 255, 0.75)"],
+      [0.26, "rgba(0, 212, 255, 0.96)"],
+      [0.58, "rgba(2, 132, 199, 0.92)"],
+      [0.86, "rgba(125, 211, 252, 0.88)"],
+      [1.0, "rgba(49, 51, 124, 0.88)"],
+    ],
+  },
+  // 5. Outer sweeping Midnight Indigo / Violet ribbon framing the right edge
+  {
+    topX: 0.88,
+    botX: 1.04,
+    bend: 0.05,
+    wTop: 0.125,
+    wMid: 0.11,
+    wBot: 0.09,
+    phase: 5.2,
+    speed: 0.56,
+    amp: 0.02,
+    freq: 1.6,
+    twist: 1.4,
+    alpha: 0.88,
+    striations: 38,
+    stops: [
+      [0.0, "rgba(27, 28, 94, 0.94)"],
+      [0.34, "rgba(49, 51, 124, 0.96)"],
+      [0.64, "rgba(2, 132, 199, 0.92)"],
+      [0.88, "rgba(0, 212, 255, 0.86)"],
+      [1.0, "rgba(1, 49, 99, 0.94)"],
+    ],
   },
 ];
 
-/**
- * Stripe-inspired horizontal flowing silk ribbon animation rendered on HTML5 Canvas.
- * Uses strictly TIS Labs brand palette colors (#013163, #00527A, #1B1C5E, #31337C, #0284C7, #00D4FF).
- * Respects prefers-reduced-motion by rendering a crisp static composition.
- */
 export function HeroWaveCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -122,12 +164,10 @@ export function HeroWaveCanvas() {
     let height = 0;
     let rafId = 0;
     let t = 0;
-
-    // Gentle cursor-driven parallax offset (normalized -0.5 to 0.5)
-    let targetMouseX = 0;
-    let targetMouseY = 0;
-    let smoothMouseX = 0;
-    let smoothMouseY = 0;
+    let mx = 0;
+    let my = 0;
+    let tmx = 0;
+    let tmy = 0;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -141,161 +181,228 @@ export function HeroWaveCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const onPointerMove = (e: PointerEvent) => {
-      const parent = canvas.parentElement;
-      if (!parent) return;
-      const rect = parent.getBoundingClientRect();
-      targetMouseX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      targetMouseY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    const onMove = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      tmx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      tmy = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    };
+    const onLeave = () => {
+      tmx = 0;
+      tmy = 0;
     };
 
-    const onPointerLeave = () => {
-      targetMouseX = 0;
-      targetMouseY = 0;
+    const drawBloom = (time: number) => {
+      // Drifting ambient cyan + indigo glow aura behind the silk folds
+      const cx1 = width * (0.76 + Math.sin(time * 0.45) * 0.045 + mx * 0.03);
+      const cy1 = height * (0.34 + Math.cos(time * 0.38) * 0.06 + my * 0.03);
+      const g1 = ctx.createRadialGradient(cx1, cy1, 10, cx1, cy1, width * 0.28);
+      g1.addColorStop(0.0, "rgba(0, 212, 255, 0.28)");
+      g1.addColorStop(0.45, "rgba(2, 132, 199, 0.14)");
+      g1.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, width, height);
+
+      const cx2 = width * (0.9 + Math.cos(time * 0.35) * 0.03);
+      const cy2 = height * (0.72 + Math.sin(time * 0.4) * 0.05);
+      const g2 = ctx.createRadialGradient(cx2, cy2, 10, cx2, cy2, width * 0.24);
+      g2.addColorStop(0.0, "rgba(49, 51, 124, 0.24)");
+      g2.addColorStop(0.55, "rgba(1, 49, 99, 0.1)");
+      g2.addColorStop(1.0, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, width, height);
     };
 
-    const drawRibbon = (ribbon: RibbonConfig, time: number) => {
-      const segments = Math.max(64, Math.min(120, Math.floor(width / 12)));
-      const scaleFactor = Math.max(0.62, Math.min(1.18, height / 680));
-      const baseHalfThick = ribbon.thickness * scaleFactor;
-      const startX = -40;
-      const endX = width + 40;
-      const spanX = endX - startX;
+    const drawRibbon = (r: SilkRibbon, time: number) => {
+      const steps = 76;
+      const startY = -height * 0.16;
+      const endY = height * 1.16;
+      const spanY = endY - startY;
 
-      // Precompute centerline and twist envelope along horizontal axis
-      const centerYs = new Float32Array(segments + 1);
-      const halfWidths = new Float32Array(segments + 1);
+      const xs = new Float32Array(steps + 1);
+      const hws = new Float32Array(steps + 1);
 
-      const parallaxShiftY = smoothMouseY * 22 * scaleFactor;
-      const parallaxPhase = smoothMouseX * 0.45;
+      // Cursor magnet influence (strongest near cursor Y)
+      const cursorPx = mx * 36;
+      const cursorPy = my * 0.5;
 
-      for (let i = 0; i <= segments; i++) {
-        const u = i / segments; // 0 → 1 left to right
-        const wave1 =
-          Math.sin(u * Math.PI * 2 * ribbon.freq + time * ribbon.speed + ribbon.phase + parallaxPhase) *
-          ribbon.amp *
-          height;
-        const wave2 =
-          Math.sin(u * Math.PI * 2 * ribbon.freq2 - time * ribbon.speed * 0.72 + ribbon.phase * 1.4) *
-          ribbon.amp2 *
-          height;
-        const slopeOffset = (u - 0.5) * ribbon.slope * height;
+      for (let i = 0; i <= steps; i++) {
+        const u = i / steps;
+        const linear = r.topX + (r.botX - r.topX) * u;
+        const bendEnv = Math.sin(u * Math.PI);
+        const curve = bendEnv * r.bend * (0.86 + 0.18 * Math.sin(time * r.speed * 0.8 + r.phase));
+        const wave =
+          Math.sin(u * Math.PI * r.freq * 2 - time * r.speed * 1.35 + r.phase) * r.amp * (0.45 + 0.55 * bendEnv) +
+          Math.cos(u * Math.PI * 3.1 + time * r.speed * 0.72 - r.phase) * r.amp * 0.28;
 
-        centerYs[i] = ribbon.baseY * height + slopeOffset + wave1 + wave2 + parallaxShiftY;
+        // Smooth interactive cursor warp
+        const distY = Math.abs(u - (0.5 + cursorPy));
+        const magnet = Math.exp(-distY * distY * 6) * cursorPx * 0.7;
 
-        // Smooth organic twist envelope so ribbon pinches and fans like silky fabric
-        const twist =
-          0.52 +
-          0.48 *
-            Math.sin(
-              u * Math.PI * ribbon.twistFreq + time * ribbon.speed * 0.55 + ribbon.phase
-            );
-        // Gentle expansion toward the right edge for airy left-side legibility
-        const fan = 0.72 + 0.55 * u;
-        halfWidths[i] = baseHalfThick * twist * fan;
+        xs[i] = (linear + curve + wave) * width + magnet;
+
+        const wBase =
+          (1 - u) * (1 - u) * r.wTop +
+          2 * (1 - u) * u * r.wMid +
+          u * u * r.wBot;
+        const breath =
+          0.84 +
+          0.2 * Math.sin(u * Math.PI * r.twist - time * r.speed * 1.05 + r.phase);
+        hws[i] = wBase * width * 0.5 * breath;
       }
 
-      // Build flowing horizontal gradient
-      const grad = ctx.createLinearGradient(0, height * 0.65, width, height * 0.55);
-      for (const s of ribbon.colors) {
-        grad.addColorStop(s.stop, s.color);
-      }
+      const grad = ctx.createLinearGradient(
+        r.topX * width,
+        startY,
+        r.botX * width,
+        endY
+      );
+      for (const [stop, color] of r.stops) grad.addColorStop(stop, color);
 
-      // 1. Soft translucent sculptural ribbon body
+      // 1. Sculpted filled silk body
       ctx.save();
       ctx.beginPath();
-      for (let i = 0; i <= segments; i++) {
-        const x = startX + (i / segments) * spanX;
-        const y = centerYs[i] - halfWidths[i] * 0.92;
+      for (let i = 0; i <= steps; i++) {
+        const y = startY + (i / steps) * spanY;
+        const x = xs[i] - hws[i];
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      for (let i = segments; i >= 0; i--) {
-        const x = startX + (i / segments) * spanX;
-        const y = centerYs[i] + halfWidths[i] * 0.92;
-        ctx.lineTo(x, y);
+      for (let i = steps; i >= 0; i--) {
+        const y = startY + (i / steps) * spanY;
+        ctx.lineTo(xs[i] + hws[i], y);
       }
       ctx.closePath();
       ctx.fillStyle = grad;
-      ctx.globalAlpha = ribbon.alpha * 0.22;
+      ctx.globalAlpha = r.alpha;
       ctx.fill();
       ctx.restore();
 
-      // 2. Silky parallel fiber strands creating the tactile Stripe sheen
-      const strands = ribbon.strands;
+      // 2. Dense satin micro-striations flowing dynamically across folds
       ctx.save();
-      ctx.strokeStyle = grad;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      for (let s = 0; s < strands; s++) {
-        const v = (s / (strands - 1)) * 2 - 1; // -1 → +1 across ribbon width
-        // Cosine bell curve: brighter core, feathery silk edges
-        const edgeFade = Math.cos(v * Math.PI * 0.5);
-        // Subtle alternating sheen streaks
-        const streak = 0.58 + 0.42 * Math.sin(s * 0.9 + time * 0.4);
-        const strandAlpha = ribbon.alpha * edgeFade * streak * 0.42;
+      for (let s = 0; s < r.striations; s++) {
+        const v = (s / (r.striations - 1)) * 2 - 1;
+        const core = Math.pow(Math.max(0, Math.cos(v * Math.PI * 0.5)), 1.2);
+        const waveShimmer =
+          0.5 + 0.5 * Math.sin(s * 0.55 - time * 1.8 + r.phase);
+        const bright = s % 2 === 0;
 
         ctx.beginPath();
-        for (let i = 0; i <= segments; i++) {
-          const u = i / segments;
-          const x = startX + u * spanX;
-          // Slight rotational ribbon cross-fold across u
-          const crossFold = Math.cos(u * Math.PI * 0.85 + time * ribbon.speed * 0.25 + ribbon.phase);
-          const offset = v * halfWidths[i] * (0.85 + 0.15 * crossFold);
-          const y = centerYs[i] + offset;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const foldShift = Math.sin(u * Math.PI * 1.6 - time * r.speed + r.phase) * 0.1;
+          const x = xs[i] + (v + foldShift * (1 - Math.abs(v))) * hws[i] * 0.96;
+          const y = startY + u * spanY;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.lineWidth = 1.05 + edgeFade * 1.45;
-        ctx.globalAlpha = strandAlpha;
+        ctx.strokeStyle = bright
+          ? "rgba(255, 255, 255, 0.72)"
+          : "rgba(1, 49, 99, 0.3)";
+        ctx.lineWidth = bright ? 0.95 + core * 1.25 : 1.15;
+        ctx.globalAlpha = (bright ? 0.17 : 0.14) * core * waveShimmer * r.alpha;
         ctx.stroke();
       }
       ctx.restore();
 
-      // 3. Crisp luminous top-edge highlight thread (Electric Cyan / white silk gloss)
-      ctx.save();
-      const glossGrad = ctx.createLinearGradient(0, 0, width, 0);
-      glossGrad.addColorStop(0.0, "rgba(0, 212, 255, 0.0)");
-      glossGrad.addColorStop(0.3, "rgba(255, 255, 255, 0.65)");
-      glossGrad.addColorStop(0.62, "rgba(0, 212, 255, 0.55)");
-      glossGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.15)");
+      // 3. Traveling liquid specular highlight surfing down the ribbon
+      if (r.hasSheen) {
+        const pulseU = ((time * (0.16 + r.speed * 0.1) + r.phase * 0.21) % 1.4) - 0.2;
+        if (pulseU > -0.14 && pulseU < 1.14) {
+          const pm = Math.max(0, Math.min(1, pulseU));
+          const p0 = Math.max(0, Math.min(pm, pulseU - 0.16));
+          const p1 = Math.max(pm, Math.min(1, pulseU + 0.16));
+          const spec = ctx.createLinearGradient(0, startY, 0, endY);
+          spec.addColorStop(0.0, "rgba(255, 255, 255, 0)");
+          spec.addColorStop(p0, "rgba(255, 255, 255, 0)");
+          spec.addColorStop(pm, "rgba(255, 255, 255, 0.72)");
+          spec.addColorStop(p1, "rgba(0, 212, 255, 0)");
+          spec.addColorStop(1.0, "rgba(0, 212, 255, 0)");
 
-      ctx.beginPath();
-      for (let i = 0; i <= segments; i++) {
-        const x = startX + (i / segments) * spanX;
-        const y = centerYs[i] - halfWidths[i] * 0.28;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const x = xs[i] - hws[i] * 0.22;
+            const y = startY + u * spanY;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = spec;
+          ctx.lineWidth = Math.max(6, r.wMid * width * 0.12);
+          ctx.lineCap = "round";
+          ctx.globalAlpha = 0.42;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Razor-thin glowing electric cyan edge thread
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const x = xs[i] - hws[i] * 0.94;
+          const y = startY + u * spanY;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = "rgba(0, 212, 255, 0.65)";
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.55;
+        ctx.stroke();
+        ctx.restore();
       }
-      ctx.strokeStyle = glossGrad;
-      ctx.lineWidth = 2.1;
-      ctx.globalAlpha = 0.68;
-      ctx.stroke();
+    };
+
+    const drawEnergyParticles = (time: number) => {
+      // Subtle luminous motes drifting effortlessly along the plume path
+      ctx.save();
+      for (let k = 0; k < 18; k++) {
+        const u = ((time * (0.045 + (k % 5) * 0.012) + k * 0.19) % 1.0);
+        const baseX = 0.6 + u * 0.34 + Math.sin(u * Math.PI) * 0.09;
+        const offset = Math.sin(k * 2.7 + time * 0.9) * 0.09;
+        const px = (baseX + offset) * width;
+        const py = u * height;
+        const rad = 1.4 + (k % 3) * 0.9;
+        const a = Math.sin(u * Math.PI) * (0.35 + 0.3 * Math.sin(time * 2.4 + k));
+
+        ctx.beginPath();
+        ctx.arc(px, py, rad * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 212, 255, ${(a * 0.2).toFixed(3)})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(px, py, rad, 0, Math.PI * 2);
+        ctx.fillStyle = k % 2 === 0 ? "#FFFFFF" : "#00D4FF";
+        ctx.globalAlpha = Math.max(0, a);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
       ctx.restore();
     };
 
-    const renderFrame = (time: number) => {
+    const render = (time: number) => {
       ctx.clearRect(0, 0, width, height);
-      for (const ribbon of RIBBONS) {
-        drawRibbon(ribbon, time);
+      drawBloom(time);
+      for (const r of RIBBONS) {
+        drawRibbon(r, time);
       }
+      drawEnergyParticles(time);
     };
 
     resize();
-    renderFrame(0);
+    render(0);
 
     const parent = canvas.parentElement;
     window.addEventListener("resize", resize);
-    parent?.addEventListener("pointermove", onPointerMove);
-    parent?.addEventListener("pointerleave", onPointerLeave);
+    parent?.addEventListener("pointermove", onMove);
+    parent?.addEventListener("pointerleave", onLeave);
 
     if (!prefersReducedMotion) {
       const tick = () => {
-        t += 0.012;
-        smoothMouseX += (targetMouseX - smoothMouseX) * 0.04;
-        smoothMouseY += (targetMouseY - smoothMouseY) * 0.04;
-        renderFrame(t);
+        t += 0.015;
+        mx += (tmx - mx) * 0.06;
+        my += (tmy - my) * 0.06;
+        render(t);
         rafId = window.requestAnimationFrame(tick);
       };
       rafId = window.requestAnimationFrame(tick);
@@ -304,8 +411,8 @@ export function HeroWaveCanvas() {
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
-      parent?.removeEventListener("pointermove", onPointerMove);
-      parent?.removeEventListener("pointerleave", onPointerLeave);
+      parent?.removeEventListener("pointermove", onMove);
+      parent?.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 

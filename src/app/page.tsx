@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HeroWaveCanvas } from "@/components/sections/HeroWaveCanvas";
 import { PartnersAndClients } from "@/components/sections/PartnersAndClients";
 import { CredibilitySection } from "@/components/sections/CredibilitySection";
 
@@ -142,8 +143,22 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
       <main className="flex-1">
-        <HeroSection />
-        <PartnersAndClients />
+        {/* Unified first-fold canvas: Stripe silk plume sweeps continuously behind Hero, Our Partners & Trusted By */}
+        <div className="relative mt-16 overflow-hidden bg-white">
+          <HeroWaveCanvas />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.9) 46%, rgba(255,255,255,0.22) 70%, rgba(255,255,255,0) 85%)",
+            }}
+          />
+          <div className="relative z-10">
+            <HeroSection />
+            <PartnersAndClients />
+          </div>
+        </div>
         <CredibilitySection />
         <ServicesSection />
         <DeliveryModelSection />

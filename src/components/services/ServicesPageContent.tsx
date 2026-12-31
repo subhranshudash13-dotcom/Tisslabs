@@ -261,18 +261,18 @@ const DELIVERY_MODELS = [
   },
 ] as const;
 
-const INDUSTRIES: { name: string; icon: LucideIcon }[] = [
-  { name: "Manufacturing", icon: Factory },
-  { name: "Education & Research", icon: FlaskConical },
-  { name: "Healthcare & Life Sciences", icon: HeartPulse },
-  { name: "BFSI", icon: Landmark },
-  { name: "Government & Public Sector", icon: Building2 },
-  { name: "IT & ITES", icon: Server },
-  { name: "Telecommunications", icon: Radio },
-  { name: "Energy & Utilities", icon: Zap },
-  { name: "Media & Entertainment", icon: Tv },
-  { name: "Retail & E-commerce", icon: ShoppingBag },
-  { name: "AI & Technology Companies", icon: Sparkles },
+const INDUSTRIES: { name: string; image: string; icon: LucideIcon }[] = [
+  { name: "Manufacturing", image: "/images/industries/manufacturing.jpg", icon: Factory },
+  { name: "Education & Research", image: "/images/industries/research.jpg", icon: FlaskConical },
+  { name: "Healthcare & Life Sciences", image: "/images/industries/healthcare.jpg", icon: HeartPulse },
+  { name: "BFSI", image: "/images/industries/bfsi.jpg", icon: Landmark },
+  { name: "Government & Public Sector", image: "/images/industries/government.jpg", icon: Building2 },
+  { name: "IT & ITES", image: "/images/industries/datacenters.jpg", icon: Server },
+  { name: "Telecommunications", image: "/images/industries/telecom.jpg", icon: Radio },
+  { name: "Energy & Utilities", image: "/images/industries/energy.jpg", icon: Zap },
+  { name: "Media & Entertainment", image: "/images/industries/media.jpg", icon: Tv },
+  { name: "Retail & E-commerce", image: "/images/industries/retail.jpg", icon: ShoppingBag },
+  { name: "AI & Technology Companies", image: "/images/industries/ai-tech.jpg", icon: Sparkles },
 ];
 
 const WHY_TIS: { title: string; description: string; icon: LucideIcon }[] = [
@@ -339,33 +339,48 @@ function SectionEyebrow({
   );
 }
 
-/** Clean Stripe-inspired mini-UI specification panels for each of the 7 engagement models */
+/** Clean Stripe-inspired frosted glass visuals for each of the 7 engagement models */
 function DeliveryModelIllustration({ index }: { index: number }) {
+  const cardShell =
+    "relative w-full max-w-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#0A1E34]/85 backdrop-blur-xl p-6 text-white shadow-[0_28px_60px_-24px_rgba(0,0,0,0.68)]";
+  const topHairline = (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+    />
+  );
+
   if (index === 0) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            Infrastructure Audit
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Advisory Framework
+          </h4>
+          <span className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7DD3FC]">
+            Assessment
           </span>
-          <span className="font-mono text-[10px] text-slate-400">Baseline</span>
         </div>
         <div className="space-y-3">
           {[
-            { label: "Compute & HPC", pct: "84%" },
-            { label: "Security & Compliance", pct: "72%" },
-            { label: "Storage & DR", pct: "68%" },
-            { label: "Network Fabric", pct: "91%" },
-          ].map((row) => (
-            <div key={row.label} className="space-y-1">
-              <div className="flex justify-between text-[11.5px] text-slate-200">
+            { label: "Compute & HPC", tone: "from-[#0284C7] to-[#00D4FF]", w: "88%" },
+            { label: "Security & Compliance", tone: "from-[#0284C7] to-[#38BDF8]", w: "74%" },
+            { label: "Storage & Business Continuity", tone: "from-[#0369A1] to-[#00D4FF]", w: "68%" },
+            { label: "Network Fabric", tone: "from-[#0284C7] to-[#67E8F9]", w: "82%" },
+          ].map((row, idx) => (
+            <div key={row.label} className="space-y-1.5">
+              <div className="flex items-center justify-between font-sans text-[13px] font-medium text-slate-200">
                 <span>{row.label}</span>
-                <span className="font-mono text-[#00D4FF]">{row.pct}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF]" />
               </div>
-              <div className="h-1.5 w-full bg-white/10">
-                <div
-                  className="h-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
-                  style={{ width: row.pct }}
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  className={cn("h-full origin-left rounded-full bg-gradient-to-r", row.tone)}
+                  style={{ width: row.w }}
                 />
               </div>
             </div>
@@ -377,24 +392,64 @@ function DeliveryModelIllustration({ index }: { index: number }) {
 
   if (index === 1) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            Rollout Plan
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Deployment Roadmap
+          </h4>
+          <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-emerald-300">
+            End-to-End
           </span>
-          <span className="font-mono text-[10px] text-emerald-400">On Track</span>
         </div>
-        <div className="divide-y divide-white/[0.08] text-[12px]">
+        <div className="relative space-y-2.5 pl-6">
+          <span
+            aria-hidden="true"
+            className="absolute left-[7px] top-2.5 bottom-2.5 w-px bg-gradient-to-b from-[#00D4FF] via-[#0284C7]/60 to-white/15"
+          />
           {[
-            { phase: "01  Architecture Sign-off", state: "Done", tone: "text-emerald-400" },
-            { phase: "02  Hardware & OS Build", state: "Done", tone: "text-emerald-400" },
-            { phase: "03  Integration & Testing", state: "Active", tone: "text-[#00D4FF]" },
-            { phase: "04  Production Handover", state: "Next", tone: "text-slate-400" },
-          ].map((m) => (
-            <div key={m.phase} className="flex items-center justify-between py-2.5">
-              <span className="font-mono text-slate-200">{m.phase}</span>
-              <span className={`font-mono text-[10px] uppercase ${m.tone}`}>{m.state}</span>
-            </div>
+            { phase: "Architecture Sign-off", done: true },
+            { phase: "Hardware & OS Build", done: true },
+            { phase: "Integration & Testing", done: false, active: true },
+            { phase: "Production Handover", done: false },
+          ].map((m, idx) => (
+            <motion.div
+              key={m.phase}
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.32, delay: idx * 0.07 }}
+              className={cn(
+                "relative flex items-center justify-between rounded-xl border px-3.5 py-2.5 font-sans text-[13px]",
+                m.active
+                  ? "border-[#00D4FF]/40 bg-[#0284C7]/18 text-white font-medium"
+                  : "border-white/10 bg-white/[0.04] text-slate-200"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute -left-[22px] h-2.5 w-2.5 rounded-full ring-4 ring-[#0A1E34]",
+                  m.done
+                    ? "bg-emerald-400"
+                    : m.active
+                      ? "bg-[#00D4FF]"
+                      : "bg-slate-500"
+                )}
+              />
+              <span>{m.phase}</span>
+              <span
+                className={cn(
+                  "text-[11px] font-medium",
+                  m.done
+                    ? "text-emerald-300"
+                    : m.active
+                      ? "text-[#7DD3FC]"
+                      : "text-slate-400"
+                )}
+              >
+                {m.done ? "Ready" : m.active ? "Active" : "Next"}
+              </span>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -403,28 +458,45 @@ function DeliveryModelIllustration({ index }: { index: number }) {
 
   if (index === 2) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            24×7 Managed NOC
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Managed Operations
+          </h4>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-emerald-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Continuous
           </span>
-          <span className="font-mono text-[10px] text-emerald-400">● Healthy</span>
         </div>
-        <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="border border-white/10 bg-white/[0.03] p-3">
-            <p className="font-mono text-[9.5px] uppercase text-slate-400">Target SLA</p>
-            <p className="text-[24px] font-medium tracking-[-0.02em] text-white mt-1">99.99%</p>
+        <div className="grid grid-cols-2 gap-3 mb-5">
+          <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5">
+            <p className="font-sans text-[11.5px] text-slate-400">Operations</p>
+            <p className="mt-1 font-display text-[18px] font-semibold text-white">
+              Monitoring
+            </p>
           </div>
-          <div className="border border-white/10 bg-white/[0.03] p-3">
-            <p className="font-mono text-[9.5px] uppercase text-slate-400">Monitoring</p>
-            <p className="text-[24px] font-medium tracking-[-0.02em] text-[#00D4FF] mt-1">24/7</p>
+          <div className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5">
+            <p className="font-sans text-[11.5px] text-slate-400">Lifecycle</p>
+            <p className="mt-1 font-display text-[18px] font-semibold text-[#7DD3FC]">
+              Optimization
+            </p>
           </div>
         </div>
-        <div className="flex items-end gap-1.5 h-10">
-          {[55, 62, 58, 70, 68, 74, 72, 80, 78, 84, 82, 88].map((h, i) => (
-            <div
+        <div className="flex items-end gap-1.5 h-12">
+          {[48, 60, 52, 70, 64, 78, 72, 86, 80, 92, 84, 96].map((h, i) => (
+            <motion.div
               key={i}
-              className="flex-1 bg-gradient-to-t from-[#0284C7] to-[#00D4FF]/90"
+              initial={{ scaleY: 0.2 }}
+              animate={{ scaleY: [0.65, 1, 0.72] }}
+              transition={{
+                duration: 2.6,
+                repeat: Infinity,
+                repeatType: "mirror",
+                delay: i * 0.08,
+                ease: "easeInOut",
+              }}
+              className="flex-1 origin-bottom rounded-sm bg-gradient-to-t from-[#0284C7] to-[#00D4FF]/90"
               style={{ height: `${h}%` }}
             />
           ))}
@@ -435,26 +507,33 @@ function DeliveryModelIllustration({ index }: { index: number }) {
 
   if (index === 3) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            AMC &amp; Support Matrix
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Support &amp; AMC Coverage
+          </h4>
+          <span className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7DD3FC]">
+            Contracted
           </span>
-          <span className="font-mono text-[10px] text-slate-400">Active Contract</span>
         </div>
-        <div className="divide-y divide-white/[0.08] text-[12px]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {[
-            { tier: "P1  Critical Incident", sla: "24×7 Priority" },
-            { tier: "P2  Degraded Service", sla: "Rapid Response" },
-            { tier: "Preventive Health Check", sla: "Scheduled" },
-            { tier: "Patch & Firmware Care", sla: "Managed Window" },
-          ].map((r) => (
-            <div key={r.tier} className="flex items-center justify-between py-2.5 gap-3">
-              <span className="text-slate-200">{r.tier}</span>
-              <span className="font-mono text-[10px] text-[#00D4FF] whitespace-nowrap">
-                {r.sla}
-              </span>
-            </div>
+            "Preventive Maintenance",
+            "Troubleshooting",
+            "Technical Assistance",
+            "Annual Maintenance",
+          ].map((item, idx) => (
+            <motion.div
+              key={item}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.06 }}
+              className="flex items-center gap-2.5 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-3 font-sans text-[13px] font-medium text-slate-100"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00D4FF]" strokeWidth={1.9} />
+              <span>{item}</span>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -463,31 +542,45 @@ function DeliveryModelIllustration({ index }: { index: number }) {
 
   if (index === 4) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            Migration Waves
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Modernization Phases
+          </h4>
+          <span className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7DD3FC]">
+            Phased
           </span>
-          <span className="font-mono text-[10px] text-slate-400">Zero-Drift</span>
         </div>
-        <div className="space-y-3 text-[12px]">
+        <div className="space-y-3">
           {[
-            { wave: "Wave 01 — Non-Prod", w: "100%", status: "Complete" },
-            { wave: "Wave 02 — Core Apps", w: "78%", status: "Migrating" },
-            { wave: "Wave 03 — Databases", w: "35%", status: "Planned" },
-          ].map((item) => (
-            <div key={item.wave} className="space-y-1.5">
-              <div className="flex justify-between text-slate-200">
-                <span>{item.wave}</span>
-                <span className="font-mono text-[10px] text-[#00D4FF]">{item.status}</span>
+            { wave: "Non-Production Environments", w: "100%", status: "Complete", tone: "text-emerald-300" },
+            { wave: "Core Applications", w: "78%", status: "In Progress", tone: "text-[#7DD3FC]" },
+            { wave: "Database Platforms", w: "44%", status: "Planned", tone: "text-slate-400" },
+          ].map((item, idx) => (
+            <motion.div
+              key={item.wave}
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.35, delay: idx * 0.08 }}
+              className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 space-y-2"
+            >
+              <div className="flex items-center justify-between gap-2 font-sans text-[13px]">
+                <span className="font-medium text-white">{item.wave}</span>
+                <span className={cn("text-[11.5px] font-medium shrink-0", item.tone)}>
+                  {item.status}
+                </span>
               </div>
-              <div className="h-1.5 w-full bg-white/10">
-                <div
-                  className="h-full bg-gradient-to-r from-[#013163] via-[#0284C7] to-[#00D4FF]"
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.65, delay: idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full origin-left rounded-full bg-gradient-to-r from-[#0284C7] via-[#0EA5E9] to-[#00D4FF]"
                   style={{ width: item.w }}
                 />
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -496,14 +589,17 @@ function DeliveryModelIllustration({ index }: { index: number }) {
 
   if (index === 5) {
     return (
-      <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-            Embedded Engineering Pod
+      <div className={cardShell}>
+        {topHairline}
+        <div className="flex items-center justify-between mb-5">
+          <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+            Dedicated Specialists
+          </h4>
+          <span className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7DD3FC]">
+            On-Site &amp; Remote
           </span>
-          <span className="font-mono text-[10px] text-slate-400">On-Site / Remote</span>
         </div>
-        <div className="grid grid-cols-2 gap-2.5 text-[12px]">
+        <div className="grid grid-cols-2 gap-2.5">
           {[
             "Linux Architects",
             "Cloud Engineers",
@@ -511,13 +607,16 @@ function DeliveryModelIllustration({ index }: { index: number }) {
             "Security Analysts",
             "Storage Admins",
             "NOC Operators",
-          ].map((role) => (
-            <div
+          ].map((role, idx) => (
+            <motion.div
               key={role}
-              className="border border-white/12 bg-white/[0.04] px-3 py-2.5 text-slate-200"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, delay: idx * 0.05 }}
+              className="rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2.5 font-sans text-[13px] font-medium text-slate-100"
             >
               {role}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -525,26 +624,35 @@ function DeliveryModelIllustration({ index }: { index: number }) {
   }
 
   return (
-    <div className="w-full max-w-[380px] rounded-md border border-white/15 bg-[#0A1F36] p-5 text-white shadow-2xl">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-3">
-        <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#00D4FF]">
-          Enablement Curriculum
+    <div className={cardShell}>
+      {topHairline}
+      <div className="flex items-center justify-between mb-5">
+        <h4 className="font-display text-[15px] font-semibold tracking-[-0.01em] text-white">
+          Enablement Tracks
+        </h4>
+        <span className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#7DD3FC]">
+          Hands-On
         </span>
-        <span className="font-mono text-[10px] text-slate-400">Hands-On</span>
       </div>
-      <div className="divide-y divide-white/[0.08] text-[12px]">
+      <div className="space-y-2.5">
         {[
-          { step: "Track 01", topic: "Linux & Virtualization Foundations" },
-          { step: "Track 02", topic: "Container & Cloud Operations" },
-          { step: "Track 03", topic: "HPC, Storage & Observability" },
-          { step: "Track 04", topic: "Security Hardening & Runbooks" },
-        ].map((t) => (
-          <div key={t.step} className="flex items-center gap-4 py-2.5">
-            <span className="font-mono text-[10px] text-[#00D4FF] shrink-0">
-              {t.step}
+          "Linux & Virtualization Foundations",
+          "Container & Cloud Operations",
+          "HPC, Storage & Observability",
+          "Security Hardening & Runbooks",
+        ].map((topic, idx) => (
+          <motion.div
+            key={topic}
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.3, delay: idx * 0.06 }}
+            className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 font-sans text-[13px] font-medium text-slate-100"
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#0284C7]/25 text-[11.5px] font-semibold text-[#7DD3FC]">
+              {idx + 1}
             </span>
-            <span className="text-slate-200">{t.topic}</span>
-          </div>
+            <span>{topic}</span>
+          </motion.div>
         ))}
       </div>
     </div>
@@ -1020,26 +1128,23 @@ export function ServicesPageContent() {
           </div>
 
           {/* Illustrated Split Spotlight Card */}
-          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-md border border-[#E2E8F0] bg-white shadow-[0_18px_40px_-18px_rgba(10,37,64,0.12)]">
-            <div className="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between">
+          <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_22px_50px_-24px_rgba(10,37,64,0.14)]">
+            <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentModel.name}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.22 }}
                 >
-                  <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#0284C7] mb-3">
-                    {String(activeModel + 1).padStart(2, "0")}{" "}
-                    <span className="text-slate-400">
-                      / {String(DELIVERY_MODELS.length).padStart(2, "0")}
-                    </span>
-                  </p>
-                  <h3 className="font-display text-[23px] sm:text-[26px] font-bold tracking-[-0.02em] text-[#0A2540]">
+                  <span className="inline-flex items-center rounded-full border border-[#BAE6FD] bg-[#EFF8FF] px-3 py-1 font-sans text-[12px] font-semibold text-[#0284C7] tabular-nums mb-4">
+                    Model {activeModel + 1} of {DELIVERY_MODELS.length}
+                  </span>
+                  <h3 className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.025em] leading-[1.14] text-[#0A2540]">
                     {currentModel.name}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-[1.65] text-[#475569] max-w-lg">
+                  <p className="mt-3 font-sans text-[15.5px] leading-[1.65] text-[#475569] max-w-lg">
                     {currentModel.description}
                   </p>
                 </motion.div>
@@ -1048,34 +1153,34 @@ export function ServicesPageContent() {
               <div className="mt-8">
                 <Link
                   href="/contact-us#contact-form"
-                  className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-5 py-2.5 text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-[#0A2540] hover:to-[#013163] transition-all"
+                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-3 font-sans text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(2,132,199,0.55)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
                 >
                   <span>Discuss Engagement</span>
                   <ArrowRight
                     className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
+                    strokeWidth={1.9}
                   />
                 </Link>
               </div>
             </div>
 
-            {/* Right Clean Mini-UI Specification Canvas */}
-            <div className="lg:col-span-6 relative bg-[#061527] p-6 sm:p-8 flex items-center justify-center min-h-[240px] overflow-hidden">
+            {/* Right Elevated Dark-Sapphire Visual Stage */}
+            <div className="lg:col-span-6 relative bg-[#041223] p-6 sm:p-9 flex items-center justify-center min-h-[290px] overflow-hidden">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(circle at 60% 45%, rgba(0,212,255,0.16) 0%, transparent 65%)",
+                    "radial-gradient(ellipse 70% 70% at 65% 30%, rgba(0,212,255,0.20) 0%, transparent 65%), radial-gradient(ellipse 60% 60% at 15% 85%, rgba(27,28,94,0.45) 0%, transparent 65%)",
                 }}
               />
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeModel}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
+                  initial={{ opacity: 0, scale: 0.96, y: 6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: -6 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   className="relative z-10 w-full flex items-center justify-center"
                 >
                   <DeliveryModelIllustration index={activeModel} />
@@ -1086,7 +1191,7 @@ export function ServicesPageContent() {
         </div>
       </section>
 
-      {/* 5. INDUSTRIES WE SERVE */}
+      {/* 5. INDUSTRIES WE SERVE — Balanced 4×3 Full-Bleed Photo Grid */}
       <section className="bg-[#F6F9FC] border-b border-[#E2E8F0] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-9">
@@ -1104,33 +1209,82 @@ export function ServicesPageContent() {
 
             <Link
               href="/industries"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-[#0A2540] hover:to-[#013163] transition-all"
+              className="group shrink-0 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 font-sans text-[14px] font-medium text-white shadow-[0_10px_24px_-12px_rgba(2,132,199,0.55)] hover:from-[#0A2540] hover:to-[#013163] transition-all"
             >
               <span>Explore Industries</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                strokeWidth={1.75}
+                strokeWidth={1.9}
               />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {INDUSTRIES.map((industry) => {
               const Icon = industry.icon;
               return (
-                <div
+                <Link
                   key={industry.name}
-                  className="group flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-4 hover:border-[#0284C7]/50 hover:shadow-[0_12px_28px_-14px_rgba(1,49,99,0.16)] transition-all"
+                  href="/industries"
+                  className="group relative overflow-hidden rounded-xl border border-[#CBD5E1]/70 bg-[#041223] h-[142px] sm:h-[154px] flex items-end shadow-[0_10px_26px_-18px_rgba(10,37,64,0.35)] hover:border-[#0284C7]/70 hover:shadow-[0_18px_36px_-16px_rgba(1,49,99,0.38)] transition-all duration-300"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#F6F9FC] border border-[#E2E8F0] text-[#013163] group-hover:bg-gradient-to-br group-hover:from-[#013163] group-hover:to-[#0284C7] group-hover:text-white group-hover:border-transparent transition-all">
-                    <Icon className="h-4 w-4" strokeWidth={1.75} />
-                  </span>
-                  <span className="font-display text-[14px] font-semibold text-[#0A2540] leading-snug">
-                    {industry.name}
-                  </span>
-                </div>
+                  <Image
+                    src={industry.image}
+                    alt={industry.name}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.07]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#040D19]/92 via-[#041326]/42 to-transparent transition-opacity duration-300 group-hover:from-[#013163]/92"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300"
+                  />
+                  <div className="relative z-10 flex w-full items-center justify-between gap-2.5 p-4">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/14 backdrop-blur-md border border-white/20 text-[#7DD3FC] group-hover:bg-[#00D4FF] group-hover:text-[#040D19] group-hover:border-transparent transition-colors">
+                        <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
+                      </span>
+                      <span className="font-display text-[14.5px] font-semibold text-white leading-snug truncate">
+                        {industry.name}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-white/60 -translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:text-[#00D4FF] transition-all"
+                      strokeWidth={2}
+                    />
+                  </div>
+                </Link>
               );
             })}
+
+            {/* 12th slot — fills the 4×3 grid symmetrically */}
+            <Link
+              href="/industries"
+              className="group relative overflow-hidden rounded-xl border border-[#0284C7]/45 bg-gradient-to-br from-[#041223] via-[#013163] to-[#0284C7] h-[142px] sm:h-[154px] p-5 flex flex-col justify-between text-white shadow-[0_14px_32px_-16px_rgba(1,49,99,0.5)] hover:shadow-[0_20px_42px_-14px_rgba(2,132,199,0.55)] transition-all duration-300"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#00D4FF]/22 blur-2xl group-hover:bg-[#00D4FF]/34 transition-colors"
+              />
+              <span className="relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 backdrop-blur-sm">
+                <ArrowRight
+                  className="h-4 w-4 text-[#00D4FF] transition-transform group-hover:translate-x-0.5"
+                  strokeWidth={2}
+                />
+              </span>
+              <div className="relative z-10">
+                <p className="font-display text-[17px] font-bold leading-snug text-white">
+                  Explore Industries
+                </p>
+                <p className="mt-0.5 font-sans text-[12.5px] text-slate-200/85">
+                  View all sector solutions
+                </p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -1145,58 +1299,81 @@ export function ServicesPageContent() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden border border-[#E2E8F0] bg-white">
+          <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[#E2E8F0] bg-white shadow-[0_22px_50px_-24px_rgba(10,37,64,0.12)]">
             {/* Left Dark Spotlight Panel */}
-            <div className="lg:col-span-5 relative overflow-hidden bg-[#061527] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[300px]">
+            <div className="lg:col-span-5 relative overflow-hidden bg-[#041223] text-white p-8 sm:p-10 flex flex-col justify-between min-h-[340px]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-40"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 80% 70% at 85% 15%, rgba(0,212,255,0.20) 0%, transparent 62%), radial-gradient(ellipse 65% 65% at 10% 90%, rgba(27,28,94,0.48) 0%, transparent 65%)",
+                }}
               />
-              <div
+              <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-[#00D4FF]/15 blur-[80px]"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
               />
 
-              <div className="relative z-10 flex items-center justify-between border-b border-white/12 pb-5">
-                <span className="font-mono text-[11px] font-semibold tracking-[0.12em] text-[#00D4FF]">
-                  {String(activeWhy + 1).padStart(2, "0")}{" "}
-                  <span className="text-slate-500">
-                    / {String(WHY_TIS.length).padStart(2, "0")}
-                  </span>
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3 py-1 font-sans text-[12px] font-medium text-[#7DD3FC] tabular-nums">
+                  {activeWhy + 1} of {WHY_TIS.length}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400">
+                <span className="font-sans text-[12px] font-medium text-slate-300">
                   Core Advantage
                 </span>
               </div>
 
               <AnimatePresence mode="wait">
-                <motion.div
-                  key={WHY_TIS[activeWhy].title}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative z-10 py-8"
-                >
-                  <p className="text-[48px] font-light leading-none tracking-[-0.04em] text-[#00D4FF]/35 mb-4 tabular-nums">
-                    {String(activeWhy + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="font-display text-[24px] sm:text-[27px] font-bold leading-[1.18] tracking-[-0.02em] text-white">
-                    {WHY_TIS[activeWhy].title}
-                  </h3>
-                  <p className="mt-4 text-[15px] leading-[1.65] text-slate-300">
-                    {WHY_TIS[activeWhy].description}
-                  </p>
-                </motion.div>
+                {(() => {
+                  const ActiveIcon = WHY_TIS[activeWhy].icon;
+                  return (
+                    <motion.div
+                      key={WHY_TIS[activeWhy].title}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="relative z-10 py-8"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#00D4FF]/85 text-[#040D19] shadow-[0_14px_34px_-10px_rgba(0,212,255,0.45)]"
+                      >
+                        <ActiveIcon className="h-6 w-6 text-white" strokeWidth={1.9} />
+                      </span>
+                      <h3 className="font-display text-[26px] sm:text-[30px] font-bold leading-[1.14] tracking-[-0.025em] text-white">
+                        {WHY_TIS[activeWhy].title}
+                      </h3>
+                      <p className="mt-3.5 font-sans text-[15.5px] leading-[1.65] text-slate-200/90 max-w-[38ch]">
+                        {WHY_TIS[activeWhy].description}
+                      </p>
+                    </motion.div>
+                  );
+                })()}
               </AnimatePresence>
 
-              <div className="relative z-10 h-[2px] w-16 bg-gradient-to-r from-[#0284C7] to-[#00D4FF]" />
+              {/* Clean 6-segment indicator */}
+              <div aria-hidden="true" className="relative z-10 grid grid-cols-6 gap-1.5">
+                {WHY_TIS.map((seg, segIdx) => (
+                  <span
+                    key={seg.title}
+                    className={cn(
+                      "h-[3px] rounded-full transition-colors duration-300",
+                      segIdx === activeWhy
+                        ? "bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                        : "bg-white/15"
+                    )}
+                  />
+                ))}
+              </div>
             </div>
 
             {/* Right Interactive 6-Row Index */}
             <div className="lg:col-span-7 divide-y divide-[#E2E8F0] border-t lg:border-t-0 lg:border-l border-[#E2E8F0]">
               {WHY_TIS.map((item, idx) => {
                 const isActive = idx === activeWhy;
+                const Icon = item.icon;
                 return (
                   <button
                     key={item.title}
@@ -1204,8 +1381,8 @@ export function ServicesPageContent() {
                     onMouseEnter={() => setActiveWhy(idx)}
                     onClick={() => setActiveWhy(idx)}
                     className={cn(
-                      "relative w-full text-left flex items-center justify-between gap-5 px-6 sm:px-8 py-5 transition-colors cursor-pointer",
-                      isActive ? "bg-[#F6F9FC]" : "hover:bg-[#FAFBFD]"
+                      "relative w-full text-left flex items-center justify-between gap-5 px-6 sm:px-8 py-4.5 transition-colors cursor-pointer",
+                      isActive ? "bg-[#F4FAFF]" : "hover:bg-[#FAFBFD]"
                     )}
                   >
                     {isActive && (
@@ -1215,18 +1392,20 @@ export function ServicesPageContent() {
                         className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-[#013163] to-[#00D4FF]"
                       />
                     )}
-                    <div className="flex items-baseline gap-4 min-w-0">
+                    <div className="flex items-center gap-4 min-w-0">
                       <span
                         className={cn(
-                          "font-mono text-[11px] font-semibold tabular-nums shrink-0",
-                          isActive ? "text-[#0284C7]" : "text-slate-400"
+                          "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-300",
+                          isActive
+                            ? "bg-gradient-to-br from-[#013163] to-[#0284C7] text-white shadow-[0_8px_18px_-8px_rgba(2,132,199,0.55)]"
+                            : "bg-[#F1F5F9] text-[#475569]"
                         )}
                       >
-                        {String(idx + 1).padStart(2, "0")}
+                        <Icon className="h-4 w-4" strokeWidth={1.85} />
                       </span>
                       <span
                         className={cn(
-                          "text-[16px] font-semibold truncate transition-colors",
+                          "font-display text-[16px] font-semibold tracking-[-0.015em] truncate transition-colors",
                           isActive ? "text-[#0A2540]" : "text-[#475569]"
                         )}
                       >

@@ -249,23 +249,18 @@ export const COMPANY_INFO = {
 } as const;
 
 export const CLIENT_LOGOS = [
-  { id: "powergrid", name: "POWERGRID", src: "/images/clients/powergrid.png", width: 194, height: 121 },
-  { id: "drdo", name: "DRDO", src: "/images/clients/drdo.webp", width: 206, height: 200 },
-  { id: "iit-kharagpur", name: "IIT Kharagpur", src: "/images/clients/iit-kharagpur.webp", width: 184, height: 200 },
-  { id: "iit-patna", name: "IIT Patna", src: "/images/clients/iit-patna.webp", width: 200, height: 200 },
-  { id: "iiser-kolkata", name: "IISER Kolkata", src: "/images/clients/iiser-kolkata.webp", width: 190, height: 200 },
-  { id: "ils", name: "Institute of Life Sciences", src: "/images/clients/ils.webp", width: 251, height: 140 },
-  { id: "nit-trichy", name: "NIT Trichy", src: "/images/clients/nit-trichy.webp", width: 203, height: 200 },
-  { id: "adelaide", name: "University of Adelaide", src: "/images/clients/adelaide.webp", width: 200, height: 200 },
-  { id: "sail", name: "SAIL", src: "/images/clients/sail.webp", width: 249, height: 200 },
-  { id: "lic", name: "LIC", src: "/images/clients/lic.webp", width: 229, height: 200 },
+  { id: "sbi", name: "State Bank of India", src: "/images/clients/sbi.webp", width: 228, height: 200 },
   { id: "tcs", name: "Tata Consultancy Services", src: "/images/clients/tcs.png", width: 300, height: 147 },
+  { id: "infosys", name: "Infosys", src: "/images/clients/infosys.svg", width: 220, height: 80 },
+  { id: "cognizant", name: "Cognizant", src: "/images/clients/cognizant.svg", width: 240, height: 60 },
   { id: "deloitte", name: "Deloitte", src: "/images/clients/deloitte.webp", width: 300, height: 122 },
-  { id: "siemens", name: "Siemens", src: "/images/clients/siemens.webp", width: 300, height: 200 },
   { id: "capgemini", name: "Capgemini", src: "/images/clients/capgemini.webp", width: 300, height: 200 },
+  { id: "siemens", name: "Siemens", src: "/images/clients/siemens.webp", width: 300, height: 200 },
   { id: "samsung", name: "Samsung", src: "/images/clients/samsung.webp", width: 300, height: 158 },
-  { id: "yotta", name: "Yotta", src: "/images/clients/yotta.webp", width: 300, height: 188 },
-  { id: "crimson-cloud", name: "Crimson Cloud", src: "/images/clients/crimson-cloud.webp", width: 150, height: 150 },
+  { id: "nokia", name: "Nokia", src: "/images/clients/nokia.webp", width: 200, height: 200 },
+  { id: "airtel", name: "Airtel", src: "/images/clients/airtel.svg", width: 220, height: 80 },
+  { id: "mercedes-benz", name: "Mercedes-Benz", src: "/images/clients/mercedes-benz.svg", width: 200, height: 120 },
+  { id: "hyundai", name: "Hyundai", src: "/images/clients/hyundai.webp", width: 225, height: 200 },
 ] as const;
 
 export const CREDIBILITY_STATS = [

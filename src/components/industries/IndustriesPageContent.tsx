@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { CapabilitiesConstellation } from "./CapabilitiesConstellation";
 
 const INDUSTRIES_LIST = [
   {
@@ -170,20 +171,6 @@ const INDUSTRIES_LIST = [
   },
 ] as const;
 
-const TECH_CAPABILITIES = [
-  "High-Performance Computing & AI Infrastructure",
-  "Linux & Enterprise Systems",
-  "Private, Hybrid & Multi-Cloud Infrastructure",
-  "Virtualization & Container Platforms",
-  "Enterprise Storage & Data Management",
-  "Networking & Connectivity",
-  "Cybersecurity & Compliance",
-  "Database & Data Platforms",
-  "Automation & Observability",
-  "Enterprise Applications & Integration",
-  "Managed Infrastructure & Technical Support",
-] as const;
-
 const DELIVERY_STEPS = [
   {
     step: "01",
@@ -254,6 +241,7 @@ function SectionEyebrow({
 
 export function IndustriesPageContent() {
   const [activeStep, setActiveStep] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <>
@@ -436,49 +424,8 @@ export function IndustriesPageContent() {
         </div>
       </section>
 
-      {/* 3. TECHNOLOGY CAPABILITIES ACROSS INDUSTRIES */}
-      <section className="bg-[#061527] text-white border-b border-white/10">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <SectionEyebrow
-                label="Technology Capabilities Across Industries"
-                dark
-              />
-              <h2 className="text-[32px] sm:text-[38px] lg:text-[42px] font-medium leading-[1.12] tracking-[-0.03em] text-white">
-                One integrated portfolio backing every sector.
-              </h2>
-              <p className="mt-4 text-[16px] leading-[1.6] text-slate-300/90">
-                Our industry solutions are supported by a broad portfolio of
-                enterprise technologies and services.
-              </p>
-            </div>
-            <Link
-              href="/services"
-              className="group shrink-0 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-6 py-2.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15 hover:from-[#0A2540] hover:to-[#013163] transition-all"
-            >
-              <span>View All Services</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/12">
-            {TECH_CAPABILITIES.map((cap, idx) => (
-              <div
-                key={cap}
-                className="border-r border-b border-white/12 p-6 hover:bg-white/[0.04] transition-colors flex items-baseline gap-4"
-              >
-                <span className="font-mono text-[11px] text-[#00D4FF] tabular-nums shrink-0">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[15px] font-medium text-slate-100 leading-snug">
-                  {cap}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 3. TECHNOLOGY CAPABILITIES ACROSS INDUSTRIES — Animated Constellation */}
+      <CapabilitiesConstellation />
 
       {/* 4. HOW WE DELIVER */}
       <section className="bg-white border-b border-[#E2E8F0]">
@@ -552,114 +499,228 @@ export function IndustriesPageContent() {
         </div>
       </section>
 
-      {/* 5. WHY TIS LABS? + GEOGRAPHIES */}
-      <section className="bg-[#FAFBFD] border-b border-[#E2E8F0]">
-        <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <SectionEyebrow label="Why TIS Labs?" />
-              <h2 className="text-[30px] sm:text-[36px] font-medium leading-[1.14] tracking-[-0.03em] text-[#0A2540]">
-                Engineering depth across every sector we serve.
-              </h2>
+      {/* 5. WHY TIS LABS? + GEOGRAPHIES — Full-Bleed Atmospheric Frosted-Glass Showcase */}
+      <section className="relative overflow-hidden bg-[#040D19] text-white border-b border-white/10 py-16 sm:py-20">
+        {/* Unique macro precision engineering backdrop with subtle Ken Burns breath */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion ? undefined : { scale: [1.02, 1.06, 1.02] }
+          }
+          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/industries/why-engineering-bg.jpg"
+            alt="Precision enterprise hardware engineering close-up"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </motion.div>
 
-              <div className="mt-8 pt-6 border-t border-[#E2E8F0]">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#0284C7] mb-2">
-                  Supporting Organizations Across Different Geographies
-                </p>
-                <p className="text-[15px] leading-[1.65] text-[#475569]">
+        {/* Directional sapphire vignette preserving crisp readability & moody hardware texture */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(105deg, rgba(4,13,25,0.92) 0%, rgba(4,19,38,0.82) 48%, rgba(4,13,25,0.78) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_60%_at_78%_20%,rgba(0,212,255,0.14)_0%,transparent_65%)]"
+        />
+
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 space-y-6"
+            >
+              <div>
+                <SectionEyebrow label="Why TIS Labs?" dark />
+                <h2 className="font-display text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.09] tracking-[-0.03em] text-white text-balance">
+                  Engineering depth across every sector we serve.
+                </h2>
+              </div>
+
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#041326]/60 backdrop-blur-xl p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+                />
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#00D4FF]/14 text-[#00D4FF]">
+                    <Globe className="h-4 w-4" strokeWidth={1.85} />
+                  </span>
+                  <p className="font-display text-[13.5px] font-semibold text-[#7DD3FC]">
+                    Supporting Organizations Across Different Geographies
+                  </p>
+                </div>
+                <p className="font-sans text-[14.5px] leading-[1.62] text-slate-200/90">
                   TIS Labs works with organizations across India and
                   international markets, helping businesses build technology
                   infrastructure that supports their industry-specific
                   requirements and growth ambitions.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-7 border-t border-[#E2E8F0] divide-y divide-[#E2E8F0] bg-white border-x border-b">
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 relative overflow-hidden rounded-2xl border border-white/15 bg-[#041326]/62 backdrop-blur-xl divide-y divide-white/10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.68)]"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+              />
               {WHY_TIS_POINTS.map((point, idx) => (
-                <div
+                <motion.div
                   key={point}
-                  className="flex items-baseline gap-5 px-6 sm:px-7 py-5 hover:bg-[#F6F9FC] transition-colors"
+                  initial={prefersReducedMotion ? undefined : { opacity: 0, x: 10 }}
+                  whileInView={prefersReducedMotion ? undefined : { opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group flex items-center gap-4 px-6 sm:px-7 py-4.5 hover:bg-white/[0.06] transition-colors"
                 >
-                  <span className="font-mono text-[11px] font-semibold text-[#0284C7] tabular-nums shrink-0">
-                    {String(idx + 1).padStart(2, "0")}
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#00D4FF]/25 bg-[#00D4FF]/10 text-[#00D4FF] group-hover:bg-[#00D4FF] group-hover:text-[#040D19] transition-colors">
+                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} />
                   </span>
-                  <p className="text-[15.5px] font-medium text-[#0A2540] leading-snug">
+                  <p className="font-sans text-[15px] sm:text-[15.5px] font-medium text-slate-100 leading-snug">
                     {point}
                   </p>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 6. CREATIVE FINAL CTA — Full-Bleed Unique Atmospheric Image Backdrop */}
-      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[460px] flex items-center">
-        {/* Unique high-resolution earth-horizon network photograph */}
-        <Image
-          src="/images/industries/cta-horizon.jpg"
-          alt="Global connected technology infrastructure horizon at night"
-          fill
-          sizes="100vw"
-          className="object-cover object-center scale-[1.02]"
-        />
-        {/* Sculpted directional navy-teal editorial scrim */}
+      {/* 6. CREATIVE FINAL CTA — Full-Bleed Horizon Backdrop with Frosted Action Panel */}
+      <section className="relative overflow-hidden bg-[#040D19] text-white min-h-[420px] sm:min-h-[460px] flex items-center">
+        {/* Unique high-resolution earth-horizon network photograph with gentle Ken Burns breath */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion ? undefined : { scale: [1.02, 1.065, 1.02] }
+          }
+          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/industries/cta-horizon.jpg"
+            alt="Global connected technology infrastructure horizon at night"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </motion.div>
+
+        {/* Sculpted directional sapphire vignette preserving crisp left legibility & luminous earth curve */}
         <div
           aria-hidden="true"
-          className="absolute inset-0"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(108deg, rgba(4, 13, 25, 0.92) 0%, rgba(1, 49, 99, 0.72) 52%, rgba(4, 13, 25, 0.85) 100%)",
+              "linear-gradient(100deg, rgba(4,13,25,0.92) 0%, rgba(4,19,38,0.72) 46%, rgba(1,49,99,0.28) 78%, rgba(4,13,25,0.56) 100%)",
           }}
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 tis-grid-overlay opacity-35"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#040D19]/60 via-transparent to-[#040D19]/30"
         />
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-20 sm:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-            <div className="lg:col-span-8">
-              <div className="flex items-center gap-3 mb-5">
+        {/* Soft luminous cyan drift glow */}
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: [0.3, 0.55, 0.3], x: [0, 18, 0] }
+          }
+          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute -top-24 right-[16%] h-[280px] w-[420px] rounded-full bg-[#00D4FF]/18 blur-3xl"
+        />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 md:px-8 lg:px-12 py-16 sm:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
+            >
+              <div className="flex items-center gap-2.5 mb-4">
                 <span
                   aria-hidden="true"
-                  className="h-[2px] w-8 bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
+                  className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#0284C7] to-[#00D4FF]"
                 />
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00D4FF]">
+                <span className="font-sans text-[12.5px] font-semibold tracking-[0.04em] text-[#00D4FF]">
                   Start the Conversation
                 </span>
               </div>
 
-              <h2 className="text-[36px] sm:text-[48px] lg:text-[54px] font-medium leading-[1.05] tracking-[-0.035em] text-white max-w-[16ch]">
+              <h2 className="font-display text-[34px] sm:text-[44px] lg:text-[50px] font-bold leading-[1.06] tracking-[-0.03em] text-white text-balance max-w-[16ch]">
                 Build the Right Infrastructure for Your Industry
               </h2>
 
-              <p className="mt-5 text-[16.5px] sm:text-[18px] leading-[1.6] text-slate-200/90 max-w-xl">
+              <p className="mt-5 font-sans text-[15.5px] sm:text-[17px] leading-[1.62] text-slate-200/92 max-w-[52ch]">
                 Whether you are modernizing existing systems, building new
                 infrastructure or looking for a reliable technology partner, TIS
                 Labs can help.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-4 lg:flex lg:flex-col lg:items-end gap-3.5">
-              <div className="flex flex-wrap lg:flex-col gap-3 w-full sm:w-auto lg:w-[240px]">
-                <Link
-                  href="/#contact"
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg bg-white px-7 py-3.5 text-[14.5px] font-medium text-[#040D19] hover:bg-[#E2E8F0] transition-colors shadow-xl"
-                >
-                  <span>Book a Consultation</span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </Link>
-                <Link
-                  href="/#contact"
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/[0.08] backdrop-blur-md px-7 py-3.5 text-[14.5px] font-medium text-white hover:bg-white/18 transition-colors"
-                >
-                  <span>Contact Us</span>
-                  <ArrowRight className="h-4 w-4 opacity-85 transition-transform group-hover:translate-x-0.5" />
-                </Link>
+            <motion.div
+              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 20 }}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5 lg:flex lg:justify-end"
+            >
+              <div className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/18 bg-[#041326]/58 backdrop-blur-xl p-6 sm:p-7 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.72)]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0284C7] via-[#00D4FF] to-transparent"
+                />
+
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href="/contact-us#contact-form"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-sans text-[14.5px] font-semibold text-[#040D19] shadow-[0_14px_30px_-14px_rgba(0,212,255,0.45)] hover:bg-[#E0F2FE] transition-all"
+                  >
+                    <span>Book a Consultation</span>
+                    <ArrowRight
+                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={2}
+                    />
+                  </Link>
+                  <Link
+                    href="/contact-us"
+                    className="group flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/[0.08] px-6 py-3.5 font-sans text-[14.5px] font-medium text-white hover:bg-white/[0.16] transition-all"
+                  >
+                    <span>Contact Us</span>
+                    <ArrowRight
+                      className="h-4 w-4 opacity-80 transition-transform group-hover:translate-x-0.5"
+                      strokeWidth={1.9}
+                    />
+                  </Link>
+                </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
