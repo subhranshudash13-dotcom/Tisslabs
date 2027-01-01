@@ -144,6 +144,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, deployment, migration, optimization and administration",
     image: "/images/services/database.jpg",
     icon: Database,
+    href: "/services/database-data-platforms",
   },
   {
     id: "automation-observability",
@@ -155,6 +156,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, automation implementation, integration and monitoring",
     image: "/images/services/automation.jpg",
     icon: Activity,
+    href: "/services/automation-observability",
   },
   {
     id: "enterprise-applications",
@@ -172,6 +174,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Consulting, deployment, customization, integration and support",
     image: "/images/services/enterprise-apps.jpg",
     icon: AppWindow,
+    href: "/services/enterprise-applications",
   },
   {
     id: "managed-services",
@@ -190,6 +193,7 @@ const SERVICE_DOMAINS: ServiceDomain[] = [
     deliveryModel: "Managed services, AMC, 24×7 support, staff augmentation and training",
     image: "/images/services/managed-services.jpg",
     icon: Headphones,
+    href: "/services/managed-services",
   },
 ];
 
