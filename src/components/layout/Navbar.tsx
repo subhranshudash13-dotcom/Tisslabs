@@ -22,18 +22,27 @@ import { cn } from "@/lib/utils";
 
 type DrawerPanel = "services" | "solutions" | "security" | "support" | null;
 
-const SERVICE_ANCHORS: Record<string, string> = {
-  security: "security-compliance",
-  linux: "linux-enterprise-systems",
-  virtualization: "virtualization-cloud",
-  "cloud-native": "cloud-native-containers",
-  "hpc-ai": "hpc-ai-infrastructure",
-  storage: "enterprise-storage",
-  network: "network-connectivity",
-  database: "database-data-platforms",
-  automation: "automation-observability",
-  "enterprise-apps": "enterprise-applications",
-  "managed-services": "managed-services",
+const SERVICE_ROUTES: Record<string, string> = {
+  security: "/services/security",
+  linux: "/services/linux-enterprise-systems",
+  virtualization: "/services/virtualization-cloud",
+  "cloud-native": "/services/cloud-native-containers",
+  "hpc-ai": "/services/hpc-ai-infrastructure",
+  storage: "/services/enterprise-storage",
+  network: "/services/network-connectivity",
+  database: "/services/database-data-platforms",
+  automation: "/services/automation-observability",
+  "enterprise-apps": "/services/enterprise-applications",
+  "managed-services": "/services/managed-services",
+};
+
+const INDUSTRY_ROUTES: Record<string, string> = {
+  "research-academia": "/industries/research-education",
+  "government-public-sector": "/industries/government-public-sector",
+  "enterprise-technology": "/industries/technology-it-telecom",
+  manufacturing: "/industries/manufacturing",
+  "banking-financial-services": "/industries#banking-financial-services",
+  "healthcare-life-sciences": "/industries/healthcare-life-sciences",
 };
 
 const SOLUTIONS_MENU = [
@@ -63,22 +72,22 @@ const SECURITY_MENU = [
   {
     title: "Security Assessments & VAPT",
     desc: "Comprehensive vulnerability testing and remediation",
-    href: "/services#security-compliance",
+    href: "/services/security",
   },
   {
     title: "Infrastructure Hardening",
     desc: "Linux, cloud and network baseline security controls",
-    href: "/services#security-compliance",
+    href: "/services/security",
   },
   {
     title: "Zero-Trust & Compliance",
     desc: "Identity controls, segmentation and audit readiness",
-    href: "/services#security-compliance",
+    href: "/services/security",
   },
   {
     title: "Proactive Security Operations",
     desc: "Continuous monitoring and incident response",
-    href: "/services#managed-services",
+    href: "/services/managed-services",
   },
 ];
 
@@ -281,7 +290,7 @@ export function Navbar() {
                         {searchResults.services.map((s) => (
                           <Link
                             key={s.id}
-                            href={`/#service-${s.id}`}
+                            href={SERVICE_ROUTES[s.id] ?? "/services"}
                             onClick={() => setSearchFocused(false)}
                             className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] text-[#0A2540] hover:bg-[#F6F9FC] transition-colors"
                           >
@@ -302,7 +311,7 @@ export function Navbar() {
                         {searchResults.industries.map((i) => (
                           <Link
                             key={i.id}
-                            href="/#industries"
+                            href={INDUSTRY_ROUTES[i.id] ?? "/industries"}
                             onClick={() => setSearchFocused(false)}
                             className="block rounded-lg px-2.5 py-1.5 text-[13.5px] text-[#334155] hover:bg-[#F6F9FC] hover:text-[#0A2540] transition-colors"
                           >
@@ -547,7 +556,7 @@ export function Navbar() {
                         {SERVICES.map((service) => (
                           <Link
                             key={service.id}
-                            href={`/services#${SERVICE_ANCHORS[service.id] ?? service.id}`}
+                            href={SERVICE_ROUTES[service.id] ?? "/services"}
                             onClick={closeDrawer}
                             className="group flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-white transition-colors"
                           >
