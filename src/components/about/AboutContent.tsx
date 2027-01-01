@@ -247,13 +247,16 @@ export function AboutContent() {
 
         {/* Integrated Compact Stats Bar right inside the hero fold */}
         <div className="relative z-10 border-t border-white/15 bg-[#0A2540]/65 backdrop-blur-md">
-          <div className="mx-auto max-w-7xl px-6 md:px-8 lg:px-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-white/10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-white/10 lg:divide-x">
             {STATS.map((stat) => (
-              <div key={stat.label} className="px-4 py-4 sm:py-5 text-center sm:text-left first:pl-0">
-                <p className="font-display text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-none text-white">
+              <div
+                key={stat.label}
+                className="px-3 sm:px-4 py-4 sm:py-5 text-center sm:text-left lg:first:pl-0 border-b border-white/10 lg:border-b-0 odd:border-r sm:odd:border-r-0 lg:odd:border-r"
+              >
+                <p className="font-display text-[24px] sm:text-[30px] font-bold tracking-[-0.03em] leading-none text-white">
                   {stat.value}
                 </p>
-                <p className="mt-1.5 text-[12px] text-slate-300 leading-snug">
+                <p className="mt-1.5 text-[11.5px] sm:text-[12px] text-slate-300 leading-snug">
                   {stat.label}
                 </p>
               </div>

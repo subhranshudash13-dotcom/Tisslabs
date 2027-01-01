@@ -210,7 +210,7 @@ export function Navbar() {
             : "border-b border-[#E2E8F0]/70"
         )}
       >
-        <div className="mx-auto h-full max-w-7xl px-6 md:px-8 lg:px-12 flex items-center justify-between gap-4">
+        <div className="mx-auto h-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-12 flex items-center justify-between gap-2.5 sm:gap-4">
           {/* Left cluster: Drawer toggle + Horizontal Logo + Search bar */}
           <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0">
             <button
@@ -361,9 +361,10 @@ export function Navbar() {
 
             <Link
               href="/book-an-appointment"
-              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-4 sm:px-5 py-2 text-[13px] sm:text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all whitespace-nowrap"
+              className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#013163] to-[#0284C7] px-3.5 sm:px-5 py-2 text-[12.5px] sm:text-[13.5px] font-medium text-white ring-1 ring-inset ring-white/15 shadow-[0_6px_16px_-6px_rgba(1,49,99,0.45)] hover:from-[#0A2540] hover:to-[#013163] hover:shadow-[0_10px_22px_-8px_rgba(1,49,99,0.55)] transition-all whitespace-nowrap"
             >
-              <span>Book a Consultation</span>
+              <span className="hidden sm:inline">Book a Consultation</span>
+              <span className="sm:hidden">Book Call</span>
               <ArrowRight
                 className="h-3.5 w-3.5 hidden sm:block transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.75}
@@ -399,10 +400,15 @@ export function Navbar() {
                   : "w-[calc(100vw-24px)] max-w-[320px]"
               )}
             >
-              {/* Primary Drawer Column — exact match to wireframe */}
-              <div className="w-full lg:w-[320px] shrink-0 flex flex-col h-full bg-white px-6 py-7">
+              {/* Primary Drawer Column — drills down cleanly on mobile */}
+              <div
+                className={cn(
+                  "w-full lg:w-[320px] shrink-0 flex-col lg:h-full bg-white px-5 sm:px-6 py-6 sm:py-7 overflow-y-auto",
+                  activePanel ? "hidden lg:flex" : "flex h-full"
+                )}
+              >
                 {/* Drawer Header: Logo + X */}
-                <div className="flex items-center justify-between mb-7 px-1">
+                <div className="flex items-center justify-between mb-5 px-1">
                   <Link href="/" onClick={closeDrawer} className="flex items-center gap-2">
                     <TisLogo variant="color" layout="horizontal" size="sm" />
                   </Link>
@@ -414,6 +420,62 @@ export function Navbar() {
                   >
                     <X className="h-5 w-5" strokeWidth={1.6} />
                   </button>
+                </div>
+
+                {/* Mobile-only Search inside Drawer */}
+                <div className="sm:hidden mb-4 px-1">
+                  <div className="flex items-center gap-2.5 h-10 rounded-lg border-[1.5px] border-[#94A3B8] bg-[#F6F9FC] px-3 focus-within:border-[#0284C7] focus-within:bg-white transition-colors">
+                    <Search className="h-4 w-4 text-[#475569] shrink-0" strokeWidth={1.75} />
+                    <input
+                      type="text"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search services, industries..."
+                      aria-label="Search TIS Labs"
+                      className="w-full bg-transparent text-[14px] text-[#0A2540] placeholder:text-[#475569]/75 focus:outline-none"
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery("")}
+                        aria-label="Clear search"
+                        className="text-[#475569] hover:text-[#0A2540] cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" strokeWidth={1.75} />
+                      </button>
+                    )}
+                  </div>
+                  {query.trim().length > 0 && (
+                    <div className="mt-2 max-h-48 overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white p-2 space-y-1 shadow-sm">
+                      {searchResults.services.map((s) => (
+                        <Link
+                          key={s.id}
+                          href={SERVICE_ROUTES[s.id] ?? "/services"}
+                          onClick={closeDrawer}
+                          className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13.5px] text-[#0A2540] hover:bg-[#F6F9FC]"
+                        >
+                          <ServiceIcon name={s.icon} className="h-4 w-4 text-[#0284C7] shrink-0" />
+                          <span className="truncate">{s.title}</span>
+                        </Link>
+                      ))}
+                      {searchResults.industries.map((i) => (
+                        <Link
+                          key={i.id}
+                          href={INDUSTRY_ROUTES[i.id] ?? "/industries"}
+                          onClick={closeDrawer}
+                          className="block rounded-lg px-2.5 py-1.5 text-[13px] text-[#334155] hover:bg-[#F6F9FC]"
+                        >
+                          {i.title}
+                        </Link>
+                      ))}
+                      {searchResults.services.length === 0 &&
+                        searchResults.industries.length === 0 && (
+                          <p className="py-2 text-center text-xs text-[#475569]">
+                            No results for &ldquo;{query}&rdquo;
+                          </p>
+                        )}
+                    </div>
+                  )}
                 </div>
 
                 {/* Drawer Items matching uploaded wireframe exactly */}
@@ -537,7 +599,25 @@ export function Navbar() {
 
               {/* Clean Expandable Flyout Panel (appears when hovering/clicking an item with >) */}
               {activePanel && (
-                <div className="flex-1 border-t lg:border-t-0 lg:border-l border-[#E2E8F0] bg-[#F8FAFC] p-7 overflow-y-auto">
+                <div className="flex-1 lg:border-l border-[#E2E8F0] bg-[#F8FAFC] p-5 sm:p-7 overflow-y-auto h-full">
+                  <div className="flex lg:hidden items-center justify-between mb-4 pb-3 border-b border-[#E2E8F0]">
+                    <button
+                      type="button"
+                      onClick={() => setActivePanel(null)}
+                      className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#013163] cursor-pointer"
+                    >
+                      <ChevronRight className="h-4 w-4 rotate-180" strokeWidth={1.75} />
+                      <span>Back to Menu</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={closeDrawer}
+                      aria-label="Close navigation menu"
+                      className="rounded-lg p-1.5 text-[#334155] hover:bg-white cursor-pointer"
+                    >
+                      <X className="h-5 w-5" strokeWidth={1.6} />
+                    </button>
+                  </div>
                   {activePanel === "services" && (
                     <div>
                       <div className="flex items-center justify-between mb-5">
